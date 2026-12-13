@@ -1,0 +1,14 @@
+ctranslate2==4.9.3
+numpy==2.5.5
+pillow==13.0.0
+PyYAML==6.0.4
+sentencepiece==0.2.3
+setuptools==84.2.1
+typing_extensions==4.16.0
+winrt-runtime==4.2.1
+winrt-Windows.Foundation==4!10.0.28000.3231
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231
+winrt-Windows.Globalization==4!10.0.28000.3231
+winrt-Windows.Graphics.Imaging==4!10.0.28000.3231
+winrt-Windows.Media.Ocr==4!10.0.28000.3231
+winrt-Windows.Storage.Streams==4!10.0.28000.3231
