@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 from zipfile import ZipFile
 from dataclasses import dataclass
@@ -38,10 +39,17 @@ class Recognizer:
             raise RuntimeError("请在 Windows 语言设置中安装英语（美国）的基本键入和 OCR，再重开工具。")
         self.limit = OcrEngine.max_image_dimension
 
+    def regions(self, lines, scale):
+        from regions import split_lines
+        return split_lines(lines,scale)
+
     async def read(self, image):
         from winrt.windows.graphics.imaging import BitmapPixelFormat, SoftwareBitmap
         from winrt.windows.storage.streams import Buffer
         # Small subtitles benefit from enlarging the input, not the reported coordinates.
+        multi = isinstance(image,tuple)
+        if multi:
+            image,_ = image
         scale = min(2 if image.height < 130 else 1, self.limit/max(image.size))
         if scale != 1:
             image = image.resize(tuple(max(1, round(n*scale)) for n in image.size))
@@ -51,7 +59,7 @@ class Recognizer:
         with SoftwareBitmap(BitmapPixelFormat.GRAY8,*image.size) as bitmap:
             bitmap.copy_from_buffer(data)
             result = await self.engine.recognize_async(bitmap)
-            return combine(result.lines, scale)
+            return self.regions(result.lines,scale) if multi else combine(result.lines, scale)
 
     def __call__(self, image):
         return asyncio.run(self.read(image))
@@ -66,6 +74,22 @@ ORDER = re.compile(r"^(Look|Follow|Turn|Take|Save|Find|Leave|Check|Cross|Open|Cl
                    r"Light|Enter|Stop|Move|Search|Return|Collect|Read|Go|Walk|Stay) "
                    r"(?:the|a|an|your|my|at|in|behind|to|through|towards?|by|left|right) ")
 KEEP = re.compile(r"Keep (the [a-z]+(?<!s)) (lit|dry|open|closed|warm|safe|hidden|clean|alive)[.!]?")
+
+# Short negated clauses can trigger repeated or contradictory model output.
+# Only match a complete grammatical form; never truncate a compound sentence.
+SUBJECT = {"i":"我","you":"你","he":"他","she":"她","we":"我们","they":"他们"}
+OBJECT = {"me":"我","you":"你","him":"他","her":"她","us":"我们","them":"他们"}
+ACTION = {"trust":"信任","believe":"相信","blame":"怪","know":"认识","hate":"恨",
+          "like":"喜欢","love":"爱","need":"需要","understand":"理解","remember":"记得",
+          "fear":"怕","support":"支持","respect":"尊重","recognize":"认得"}
+
+
+def negative_clause(text):
+    match=re.fullmatch(r"(\w+) (?:do not|does not) (\w+) (\w+)([.!]?)",text.casefold())
+    if match:
+        who,verb,obj,mark=match.groups()
+        if who in SUBJECT and verb in ACTION and obj in OBJECT:
+            return SUBJECT[who]+"不"+ACTION[verb]+OBJECT[obj]+("！" if mark=="!" else "。")
 
 
 def protected(text):
@@ -97,40 +121,100 @@ class Translator:
             files = {p.split("/")[-1]:z.read(p) for p in z.namelist()
                      if "/model/" in p and not p.endswith("/")}
             self.model = ctranslate2.Translator("model",files=files,device="cpu",
-                                   compute_type="int8",intra_threads=4)
+                                   compute_type="int8",intra_threads=3)
 
-    def translate(self, text):
-        pieces = self.tokenizer.encode(text, out_type=str)
-        if len(pieces) > 240:
-            raise RuntimeError("文字过多，请缩小框选范围。")
-        result = self.model.translate_batch([pieces], beam_size=4, max_decoding_length=300,
-                                            no_repeat_ngram_size=4)
-        output = "".join(result[0].hypotheses[0]).replace("▁"," ").strip()
-        if not output or "<unk>" in output:
-            raise RuntimeError("未获得有效翻译，请重新框选。")
-        return re.sub(r"\.$", "。", output)
+        self.words=json.loads(ARCHIVE.parent.parent.joinpath("glossary.json").read_text("utf-8"))
 
-    def __call__(self, text):
-        if len(text) > 600:
+    def infer(self, texts):
+        pieces=[self.tokenizer.encode(t,out_type=str) for t in texts]
+        if any(len(p)>240 for p in pieces):
             raise RuntimeError("文字过多，请缩小框选范围。")
-        source, mapping = protected(text)
-        if state := KEEP.fullmatch(source):
-            result = self.translate(f"Make sure {state[1]} remains {state[2]}.")
+        result=self.model.translate_batch(pieces,beam_size=4,max_decoding_length=300,
+                                          no_repeat_ngram_size=4)
+        outputs=[]
+        for r in result:
+            text="".join(r.hypotheses[0]).replace("▁"," ").strip()
+            if not text or "<unk>" in text:
+                raise RuntimeError("未获得有效翻译，请重新框选。")
+            outputs.append(re.sub(r"\.$","。",text))
+        return outputs
+
+    def translate(self,text):
+        return self.infer([text])[0]
+
+    def prepare(self,text):
+        if len(text)>600:
+            raise RuntimeError("文字过多，请缩小框选范围。")
+        # Preserve the original key prompts and any speaker label verbatim.
+        speaker=re.match(r"^([A-Z][a-zA-Z '-]{1,22}):\s+(.+)",text)
+        prefix=(speaker[1]+"：") if speaker else ""
+        body=speaker[2] if speaker else text
+        body=body.replace("’","'")
+        for old,new in (("won't","will not"),("can't","cannot"),("don't","do not"),
+                        ("doesn't","does not"),("didn't","did not"),("isn't","is not"),
+                        ("aren't","are not"),("wouldn't","would not")):
+            body=re.sub(r"\b"+old+r"\b",lambda m:new.capitalize() if m[0][0].isupper() else new,body,flags=re.I)
+        source,mapping=protected(body)
+        order=False
+        feed=source
+        if state:=KEEP.fullmatch(source):
+            feed=f"Make sure {state[1]} remains {state[2]}."
         elif ORDER.match(source) and not re.search(r"[.?!].",source):
-            candidate = self.translate("You must " + source[0].lower()+source[1:])
-            result,n = re.subn(r"^你(?:必须|一定要|得|需要)\s*", "", candidate)
+            feed="You must "+source[0].lower()+source[1:]
+            order=True
+        return feed,(body,source,mapping,prefix,order)
+
+    def finish(self,result,meta):
+        body,source,mapping,prefix,order=meta
+        negative=negative_clause(body)
+        if negative:
+            return prefix+negative
+        if order:
+            result,n=re.subn(r"^你(?:必须|一定要|得|需要)\s*","",result)
             if not n or not result:
-                result = self.translate(source)
-        else:
-            result = self.translate(source)
+                result=self.translate(source)
         if mapping:
-            if all(result.count(key)==1 for key in mapping):
-                result = re.sub("|".join(map(re.escape, mapping)), lambda m:mapping[m[0]], result)
-            if sorted(TOKEN.findall(text)) != sorted(TOKEN.findall(result)):
-                # Some models spell out digits or drop keys. Translate the spans around them.
-                parts = re.split("("+TOKEN.pattern+")", text)
-                result = " ".join(self.translate(s) if i%2==0 and re.search("[a-zA-Z]",s)
-                                  else s.strip() for i,s in enumerate(parts)).strip()
-                if sorted(TOKEN.findall(text)) != sorted(TOKEN.findall(result)):
+            if all(result.count(k)==1 for k in mapping):
+                result=re.sub("|".join(map(re.escape,mapping)),lambda m:mapping[m[0]],result)
+            if sorted(TOKEN.findall(body))!=sorted(TOKEN.findall(result)):
+                parts=re.split("("+TOKEN.pattern+")",body)
+                result=" ".join(self.translate(s) if i%2==0 and re.search("[a-zA-Z]",s)
+                                else s.strip() for i,s in enumerate(parts)).strip()
+                if sorted(TOKEN.findall(body))!=sorted(TOKEN.findall(result)):
                     raise RuntimeError("按键或数值无法可靠保留，请缩小选区重试。")
-        return result
+        result=re.sub(r"(?<=[一-鿿])\?", "？",result)
+        result=re.sub(r"(?<=[一-鿿]),\s*", "，",result)
+        if re.search(r"\bleft[.!]?$",body,re.I):
+            result=re.sub(r"^尚有(.+?)残存([。.！]?)$",r"还剩\1\2",result)
+        result=re.sub(r"^(按(?:住|下)?)\s*(\[[^\]]+\])\s*来?",r"\1\2",result)
+        return prefix+result
+
+    def __call__(self,text):
+        if isinstance(text,str):
+            fixed=getattr(self,"words",{}).get(text.casefold())
+            if fixed:
+                return fixed
+            feed,meta=self.prepare(text)
+            return self.finish(self.translate(feed),meta)
+        # Batch distinct uncached blocks. Isolate bad blocks from healthy neighbours.
+        out=[None]*len(text)
+        work=[]
+        for i,s in enumerate(text):
+            if s.casefold() in self.words:
+                out[i]=self.words[s.casefold()]
+            else:
+                try:
+                    work.append((i,*self.prepare(s)))
+                except RuntimeError:
+                    pass
+        if work:
+            try:
+                values=self.infer([w[1] for w in work])
+            except RuntimeError:
+                values=[None]*len(work)
+            for (i,feed,meta),value in zip(work,values):
+                try:
+                    out[i]=self.finish(value or self.translate(feed),meta)
+                except RuntimeError:
+                    pass
+        return out

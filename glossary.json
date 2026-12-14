@@ -1,0 +1,12 @@
+{
+  "play": "开始游戏", "resume": "继续", "resume game": "继续游戏", "continue": "继续",
+  "start": "开始", "new game": "新游戏", "load game": "读取存档", "save game": "保存游戏",
+  "main menu": "主菜单", "settings": "设置", "options": "选项", "controls": "操作设置",
+  "sound": "声音", "audio": "音频", "sound effects": "音效", "graphics": "画面",
+  "subtitles": "字幕", "display": "显示", "resolution": "分辨率", "brightness": "亮度",
+  "language": "语言", "video": "视频", "music": "音乐", "volume": "音量",
+  "on": "开", "off": "关", "yes": "是", "no": "否", "ok": "确定", "confirm": "确认",
+  "back": "返回", "apply": "应用", "cancel": "取消", "exit": "退出", "quit": "退出",
+  "quit game": "退出游戏", "episodes": "章节", "credits": "制作人员", "inventory": "物品栏",
+  "objectives": "任务目标", "achievements": "成就", "rewind": "回溯", "extras": "额外内容"
+}

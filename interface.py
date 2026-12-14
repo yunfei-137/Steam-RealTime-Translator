@@ -3,6 +3,7 @@ import ctypes as c
 from queue import SimpleQueue
 from threading import Thread
 import tkinter as tk
+from functools import lru_cache
 import desktop as d
 
 
@@ -26,6 +27,113 @@ def layout(text, box, size, reserve, px, alpha):
             if image.height <= b-t:
                 return image,l,t
     raise RuntimeError("没有足够空间，请在原文外设置更大的备用区或缩小字号。")
+
+
+@lru_cache(maxsize=64)
+def cached_panel(text,px,alpha,width):
+    return d.panel(text,px,alpha,width)
+
+
+def arrange(items,reserved,size,px,alpha,previous=None):
+    """Pack captions near the source. Keep neighbours fixed across local changes."""
+    w,h=size
+    occupied=[(l-4,t-4,r+4,b+4) for l,t,r,b in reserved]
+    previous=previous or {}
+    out={}
+
+    def fits(x,y,img):
+        area=(x,y,x+img.width,y+img.height)
+        if x<1 or y<1 or area[2]>=w or area[3]>=h:
+            return False
+        if any(intersects(area,other) for other in occupied):
+            return False
+        occupied.append(area)
+        return True
+
+    for i,reading,text in items:
+        if i in previous:
+            old,box,style=previous[i]
+            img,x,y=old
+            if box==reading.box and style==(text,px,alpha) and fits(x,y,img):
+                out[i]=old
+    for i,reading,text in items:
+        if i in out:
+            continue
+        l,t,r,b=reading.box
+        for font_size in dict.fromkeys([px,min(px,20),min(px,16),14]):
+            width=min(w-6,max(260,min(780,max(r-l+48,w//3))))
+            img=cached_panel(text,font_size,alpha,width)
+            a=max(2,min(l-12,w-img.width-2))
+            mid=(t+b-img.height)//2
+            places=[(a,b+8),(r+14,mid),(l-img.width-14,mid),(a,t-img.height-8)]
+            if font_size<=16:
+                # Tight menu rows can share a side column while preserving row alignment.
+                places.extend((x,mid) for x in range(r+22,w-img.width,24))
+            for x,y in places:
+                if fits(x,y,img):
+                    out[i]=(img,x,y)
+                    break
+            if i in out:
+                break
+    return out
+
+
+class Layers:
+    def __init__(self):
+        self.windows={}
+        self.spare=[]
+        self.previous={}
+        self.drawn={}
+        self.signature=None
+
+    def handles(self):
+        return {win.hwnd for win in self.windows.values()}
+
+    def release(self,i):
+        layer=self.windows.pop(i)
+        layer.hide()
+        if len(self.spare)<12:
+            self.spare.append(layer)
+        else:
+            layer.close()
+        self.drawn.pop(i,None)
+
+    def update(self,items,reserved,size,origin,px,alpha):
+        key=(tuple(items),reserved,size,origin,px,alpha)
+        if self.signature==key:
+            return 0
+        plans=arrange(items,reserved,size,px,alpha,self.previous)
+        for i in self.windows.keys()-plans.keys():
+            self.release(i)
+        self.previous={}
+        count=0
+        for i,reading,text in items:
+            if i not in plans:
+                continue
+            image,x,y=plans[i]
+            if i not in self.windows:
+                self.windows[i]=self.spare.pop() if self.spare else d.Overlay()
+            target=(id(image),x+origin[0],y+origin[1])
+            if target!=self.drawn.get(i):
+                self.windows[i].show(image,*target[1:])
+                self.drawn[i]=target
+                count+=1
+            self.previous[i]=(plans[i],reading.box,(text,px,alpha))
+        self.signature=key
+        return count
+
+    def clear(self):
+        for i in list(self.windows):
+            self.release(i)
+        self.previous.clear()
+        self.drawn.clear()
+        self.signature=None
+
+    def close(self):
+        self.clear()
+        for layer in self.spare:
+            layer.close()
+        self.spare.clear()
 
 
 class Selection(tk.Toplevel):
