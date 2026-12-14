@@ -26,7 +26,7 @@ def split_lines(lines,scale,repairs=None):
         # Do not submit a ticking clock with each new frame of a choice.
         s=re.sub(r"\s+\d{1,2}:\d{2}$","",s)
         if (len(re.findall('[A-Za-z]',s))<2 or
-                re.fullmatch(r"[\[\(]?\w{1,2}[\]\)]?",s) and s.lower() not in {"go","no","on","ok","up","do"}):
+                re.fullmatch(r"[\[\(]?\w{1,2}[\]\)]?",s) and s.lower() not in {"go","no","on","ok","up","do","ui","aa","rv"}):
             obstacles.append(box)
         else:
             blocks.append(Reading(s,box))
@@ -95,3 +95,39 @@ def split_lines(lines,scale,repairs=None):
         else:
             groups.append(line)
     return Scene(tuple(groups),tuple(obstacles))
+
+
+def value_gaps(scene,size):
+    """Infer missing right-column slots from repeated, aligned pairs of boxes."""
+    width,height=size
+    if len(scene.blocks)<5:
+        return []
+    # Adjacent words in the same caption are much closer than two menu columns.
+    columns=[]
+    for item in sorted(scene.blocks,key=lambda r:r.box[0]):
+        x,y,a,b=item.box
+        if not columns or x-columns[-1][0].box[0]>max(9,b-y):
+            columns.append([])
+        columns[-1].append(item)
+    gaps=[]
+    for left,right in zip(columns,columns[1:]):
+        if min(len(left),len(right))<3:
+            continue
+        anchor=min(r.box[0] for r in right)
+        matched=0
+        candidates=[]
+        for item in left:
+            x,y,a,b=item.box
+            h=max(12,b-y)
+            if anchor-a<2*h:
+                continue
+            if any(abs((top+bottom)-(y+b))<h for l,top,r,bottom in
+                   (v.box for v in right)):
+                matched+=1
+            elif not any(l<=anchor+h and r>=anchor-h and top<b and bottom>y
+                         for l,top,r,bottom in scene.obstacles):
+                candidates.append((max(0,anchor-h//2),max(0,y-h//2),
+                                   min(width,anchor+10*h),min(height,b+h//2)))
+        if matched>=3:
+            gaps.extend(candidates)
+    return gaps

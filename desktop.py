@@ -207,6 +207,19 @@ def covered_by(hwnd,area,other):
             and rect.left<r and rect.top<b and other in higher(hwnd))
 
 
+def covering_layer(hwnd,area,ignore):
+    """Describe a full-area occlusion without exposing another app's title."""
+    l,t,r,b=area
+    for win in higher(hwnd):
+        if win in ignore or not visible(win):
+            continue
+        z=w.RECT()
+        if (user.GetWindowRect(win,c.byref(z)) and z.left<=l and z.top<=t
+                and z.right>=r and z.bottom>=b):
+            return True
+    return False
+
+
 def clear_view(hwnd, area, overlay=None, *, practice=False):
     """Reject off-screen areas and any overlapping top-level windows above the target."""
     # An automated practice window can be started from a background terminal.

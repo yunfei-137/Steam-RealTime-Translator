@@ -7,7 +7,9 @@ from tkinter import ttk, messagebox
 import desktop as d
 from interface import Selection, Hotkey, layout, Layers
 from pipeline import Pipeline
-from diagnostics import Timeline, STATES
+from diagnostics import Timeline
+from input_mode import LayoutGuard
+from window_mode import Borderless
 
 BG, INK, GREEN, MUTED = "#f1f5f5", "#172f39", "#08786b", "#506672"
 
@@ -28,7 +30,13 @@ class App:
         self.last_stats=0
         self.capture_seconds=self.paint_seconds=0
         self.pipe = Pipeline()
-        self.hotkey = Hotkey()
+        self.border=Borderless()
+        self.language=LayoutGuard()
+        self.english=tk.BooleanVar(value=False)
+        self.hotkey=self.badge=self.freeze=self.snapshot=None
+        self.badge_until=self.snapshot_until=0
+        self.passive=False
+        self.preset=tk.StringVar(value="Ctrl+F8")
         self.windows = {}
         self.identities = {}
         self.viewport = None
@@ -46,7 +54,7 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v1.1  ·  Steam实时翻译工具")
+        root.title("映词 v2  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
@@ -105,6 +113,17 @@ class App:
         self.pick_btn.pack(side="left",fill="x",expand=True)
         self.reserve_btn = button(picks,"设置备用字幕区（可选）",lambda:self.pick(True))
         self.reserve_btn.pack(side="left",fill="x",expand=True,padx=(10,0))
+        modebar=row(card,"white",padx=17,pady=(0,10))
+        self.window_btn=button(modebar,"无边框全屏",self.switch_window)
+        self.window_btn.pack(side="left")
+        tk.Checkbutton(modebar,text="游戏前台英文布局",variable=self.english,
+                       activebackground="white",bg="white",fg=INK).pack(side="left",padx=(7,3))
+        label(modebar,"快捷键",14,MUTED,side="left",padx=(4,4))
+        choice=ttk.Combobox(modebar,state="readonly",width=9,textvariable=self.preset,
+                            values=("Ctrl+F8","Ctrl+F5","Alt+F8","Alt+F5","关闭"))
+        choice.bind("<MouseWheel>",lambda event:"break")
+        choice.pack(side="left")
+        button(modebar,"默认",lambda:self.preset.set("Ctrl+F8")).pack(side="right")
         look = row(root,"white",padx=18,pady=(12,0))
         line = row(look,"white",padx=17,pady=(9,5))
         self.px,self.alpha = tk.IntVar(value=26),tk.IntVar(value=78)
@@ -124,15 +143,18 @@ class App:
         self.start_btn.pack(side="left",fill="x",expand=True)
         button(actions,"退出",self.close).pack(side="right",padx=(10,0))
         checks=row(root,padx=18,pady=(0,6))
-        button(checks,"单帧诊断",lambda:self.probe("probe")).pack(side="left")
+        self.check_button=button(checks,"单帧诊断",self.check_click)
+        self.check_button.pack(side="left")
         button(checks,"测试蒙版",lambda:self.probe("test")).pack(side="left",padx=8)
         tk.Checkbutton(checks,text="游戏内状态条",variable=self.hud_enabled,
                        bg=BG,fg=INK,activebackground=BG).pack(side="left")
         button(checks,"复制脱敏报告",self.copy_report).pack(side="right")
         self.status_text = label(root,"",14,GREEN,True,fill="x",padx=18,pady=(3,4))
         self.status_text.configure(wraplength=510,justify="left")
-        self.key_label=label(root,"Ctrl + Shift + F8   暂停 / 继续     ·     切出游戏自动隐藏",
+        self.key_label=label(root,"",
                              13,MUTED,fill="x",padx=18,pady=(0,16))
+        self.key_hint()
+        self.preset.trace_add("write",self.key_hint)
         label(self.sidebar,"实时诊断",20,bold=True,anchor="w",padx=16,pady=(20,6))
         self.info=label(self.sidebar,"",14,INK,fill="x",padx=16)
         self.info.configure(justify="left",width=36,anchor="nw")
@@ -143,7 +165,8 @@ class App:
         if self.stats.get():
             if not self.sidebar.winfo_manager():
                 self.sidebar.pack(side="left",fill="both")
-            self.info.configure(text=self.timeline.report(self.pipe,self.layer_count(),time.perf_counter(),5))
+            self.info.configure(text=self.language.message+"\n"+
+                self.timeline.report(self.pipe,self.layer_count(),time.perf_counter(),5))
         else:
             self.sidebar.pack_forget()
 
@@ -184,6 +207,8 @@ class App:
         self.pause()
         self.target=self.windows.get(self.combo.get())
         self.process=self.identities.get(self.combo.get())
+        self.clear_snapshot()
+        self.window_label()
         self.viewport=None
         self.timeline=Timeline()
         self.close_viewer()
@@ -243,6 +268,7 @@ class App:
         if reserve and not self.region:
             self.status("请先框选对白，再选备用区。")
             return
+        resume=self.running and not self.check_mode
         self.pause()
         geometry = d.client(self.target)
         if self.size and self.size!=geometry[2:]:
@@ -262,6 +288,8 @@ class App:
                 self.assign(area,reserve)
             else:
                 self.status("已取消框选。")
+            if resume and self.region and self.valid():
+                self.toggle()
         try:
             self.selector=Selection(self.root,self.target,"备用字幕区" if reserve else "对白区",done)
         except (OSError,tk.TclError):
@@ -286,6 +314,121 @@ class App:
         self.region_label.configure(text="需要重选")
         self.reserve_btn.configure(text="设置备用字幕区（可选）")
         self.pause("窗口大小已改变，请重新框选对白。")
+
+    def window_label(self):
+        self.window_btn.configure(text="还原窗口" if self.border.matches(self.target,self.process)
+                                  else "无边框全屏")
+
+    def switch_window(self):
+        if self.selector or not self.valid():
+            self.status("请先选择已打开的游戏窗口。")
+            return
+        resume=self.running and not self.check_mode
+        self.pause()
+        try:
+            if self.border.matches(self.target,self.process):
+                if not self.border.restore(self.target,self.process):
+                    raise RuntimeError("窗口已失效，请重新选择。")
+                msg="已还原原始窗口。"
+            else:
+                if d.user.IsIconic(self.target):
+                    d.user.ShowWindow(self.target,9)
+                _,_,w,h=self.border.enable(self.target,self.process)
+                msg=f"已按比例调整为 {w} × {h}。可随时点「还原窗口」。"
+            self.region=self.reserve=self.size=None
+            if self.mode.get()=="global":
+                self.start_btn.configure(text="开始全局翻译")
+                if resume:
+                    self.toggle()  # revalidate the selected process and acquire a fresh client area
+                else:
+                    self.status(msg+" 点开始翻译。")
+            else:
+                self.region_label.configure(text="请重新框选")
+                self.reserve_btn.configure(text="设置备用字幕区（可选）")
+                self.status(msg+" 请重新框选。")
+        except RuntimeError as exc:
+            self.status(str(exc))
+        except (OSError,ValueError):
+            self.status("无法调整游戏窗口。请先切为普通窗口，确认映词和游戏权限一致。")
+        finally:
+            self.window_label()
+
+    def key_hint(self,*args):
+        self.stop_keys()
+        self.busy_keys=set()
+        preset=self.preset.get()
+        if preset=="关闭":
+            hint="快捷键已关闭，可用面板按钮操作"
+        else:
+            mod,num=preset.split("+F")
+            hint=f"游戏前台   {preset} 暂停/继续    {mod}+F{int(num)+1} 试显    {mod}+F{int(num)+2} 单帧"
+        self.key_label.configure(text=hint)
+
+    def stop_keys(self):
+        if self.hotkey:
+            self.hotkey.close()
+            self.hotkey=None
+
+    def actions(self):
+        front=bool(self.valid() and d.user.GetForegroundWindow()==self.target
+                   and not self.selector and d.visible(self.target))
+        assist=self.english.get() and self.process!=d.os.getpid()
+        self.language.tick(self.target,self.process,front and self.running and not self.check_mode,assist)
+        if not front or self.preset.get()=="关闭" or self.passive:
+            self.stop_keys()
+            return
+        if not self.hotkey:
+            self.hotkey=Hotkey(self.preset.get())
+        while not self.hotkey.events.empty():
+            kind,name=self.hotkey.events.get()
+            if kind=="busy":
+                self.busy_keys.add({"toggle":"暂停","test":"试显","probe":"单帧"}[name])
+                self.key_label.configure(text="、".join(sorted(self.busy_keys))+" 快捷键被占用。请改选组合或使用按钮。")
+            elif self.check_mode:
+                if name=="toggle":
+                    self.pause()
+            elif name=="toggle":
+                self.toggle()
+            elif self.running and self.tracking:
+                if name=="test":
+                    self.badge_until=time.perf_counter()+3
+                elif self.freeze is None:
+                    self.freeze="request"
+
+    def inspect_live(self,now,area):
+        if self.badge_until>now:
+            if not self.badge:
+                self.badge=d.Overlay()
+            l,t,r,b=area
+            if not self.badge.shown and r-l>=250 and b-t>80:
+                img=d.panel("试显 · 中英对照",20,78,246)
+                self.badge.show(img,(l+r-img.width)//2,t+12)
+        elif self.badge:
+            self.badge.hide()
+        p=self.pipe
+        if self.freeze=="pending" and (now>self.freeze_until or p.black_since is not None or (
+                p.ocr_started is None and p.batch is None and
+                all(t.output or t.failed for t in p.live().values() if t.reading))):
+            self.freeze=None
+            results=[(t.reading,t.output) for t in p.live().values()
+                     if t.reading and t.missing is None]
+            if p.last is not None and p.ocr_started is None:
+                self.snapshot=(p.last.copy(),results)
+                self.snapshot_until=now+60
+                self.check_button.configure(text="查看单帧")
+
+    def clear_snapshot(self):
+        self.snapshot=None
+        self.check_button.configure(text="单帧诊断")
+
+    def check_click(self):
+        if self.snapshot:
+            from inspection import show_frame
+            frame,results=self.snapshot
+            self.clear_snapshot()
+            show_frame(self,frame,results)
+        else:
+            self.probe("probe")
 
     def toggle(self):
         if self.selector:
@@ -313,23 +456,28 @@ class App:
     def hide(self):
         if self.hud:
             self.hud.hide()
+        if self.badge:
+            self.badge.hide()
         self.overlay.hide()
         self.layers.clear()
         self.rendered=None
 
     def suspend(self):
+        self.freeze=None
+        self.badge_until=0
         self.hide()
         if self.tracking:
             self.tracking=False
             self.pipe.reset()
             self.next_frame=0
 
-    def pause(self,why="已暂停。点击继续翻译，或按 Ctrl + Shift + F8。"):
+    def pause(self,why="已暂停。点继续翻译，或在游戏中使用已设置的快捷键。"):
         if self.check_mode:
             self.root.deiconify()
         self.shot=self.check_mode=None
         self.test_until=0
         self.running=False
+        self.language.release()
         self.timeline.change("pause",time.perf_counter())
         self.suspend()
         self.start_btn.configure(text="继续翻译" if self.region else
@@ -462,10 +610,17 @@ class App:
             return
         area=d.offset(self.region,x,y)
         self.viewport=area
+        l,t,r,b=area
+        mode="无边框" if self.border.matches(self.target,self.process) else "可见区"
+        self.timeline.area=f"{mode} {r-l}×{b-t}"
+        exceptions=self.layers.handles()|{self.overlay.hwnd}
+        if self.hud:
+            exceptions.add(self.hud.hwnd)
+        if self.badge:
+            exceptions.add(self.badge.hwnd)
+        if self.badge:
+            exceptions.add(self.badge.hwnd)
         def available():
-            exceptions=self.layers.handles()|{self.overlay.hwnd}
-            if self.hud:
-                exceptions.add(self.hud.hwnd)
             return self.valid() and d.clear_view(self.target,area,exceptions)
         if not available():
             if d.user.GetForegroundWindow()!=self.target:
@@ -474,6 +629,8 @@ class App:
                 self.blocked("outside","选区超出屏幕，请移动窗口或重新框选。")
             elif d.covered_by(self.target,area,d.handle(self.root)):
                 self.blocked("tool","面板挡住游戏。请收起映词并切回游戏。")
+            elif d.covering_layer(self.target,area,exceptions):
+                self.blocked("full_cover","整个区域被覆盖。请收起悬浮层，或将游戏切为窗口化再点「无边框全屏」。")
             else:
                 self.blocked("covered","有窗口遮挡采集区。请收起悬浮窗或改用手动框选。")
             return
@@ -486,7 +643,7 @@ class App:
             self.timeline.change("capture",now)
         self.tracking=True
         p=self.pipe
-        if self.shot is None and now>=self.next_frame and p.ocr_started is None:
+        if self.shot is None and self.freeze!="pending" and now>=self.next_frame and p.ocr_started is None:
             self.next_frame=now+.12
             before=time.perf_counter()
             pixels=d.capture(area).convert("L")
@@ -499,6 +656,10 @@ class App:
             if self.check_mode=="probe":
                 self.shot=pixels
             now=time.perf_counter()
+            if self.freeze=="request":
+                self.freeze="pending"
+                self.freeze_until=now+2
+                p.recheck=True
             p.frame(pixels,now)
             if p.black_since is None:
                 self.timeline.frames.append(now)
@@ -528,6 +689,7 @@ class App:
         if last_count!=self.paint_count:
             self.timeline.paint_ms=duration*1000
         self.live_status(now,area)
+        self.inspect_live(now,area)
 
     def tick(self):
         if self.closed:
@@ -536,11 +698,9 @@ class App:
             if self.stats.get() and time.perf_counter()-self.last_stats>.5:
                 self.last_stats=time.perf_counter()
                 self.diagnostics()
-            while not self.hotkey.events.empty():
-                if self.hotkey.events.get()=="toggle":
-                    self.toggle()
-                else:
-                    self.key_label.configure(text="快捷键被占用，请使用窗口内的暂停按钮。")
+            self.actions()
+            if self.snapshot and time.perf_counter()>=self.snapshot_until:
+                self.clear_snapshot()
             if self.pipe.ready:
                 if self.ready_label["text"]!="●  离线引擎就绪":
                     self.ready_label.configure(text="●  离线引擎就绪")
@@ -566,13 +726,20 @@ class App:
         if self.closed:
             return
         self.closed=True
-        self.shot=None
+        self.language.release()
+        try:
+            self.border.close()
+        except (RuntimeError,OSError,ValueError):
+            messagebox.showwarning("还原未完成","已保留恢复信息。重新打开映词，选择原窗口并点还原窗口。")
+        self.snapshot=self.shot=None
+        if self.badge:
+            self.badge.close()
         self.close_viewer()
         if self.hud:
             self.hud.close()
         self.layers.close()
         self.overlay.close()
-        self.hotkey.close()
+        self.stop_keys()
         self.pipe.close()
         self.root.destroy()
 

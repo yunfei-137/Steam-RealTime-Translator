@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+from functools import lru_cache
 from zipfile import ZipFile
 from dataclasses import dataclass
 
@@ -65,10 +66,12 @@ class Recognizer:
             if not multi:
                 return combine(result.lines,scale)
             scene=self.regions(result.lines,scale)
-        if not self.repairs:
+        from regions import Scene,value_gaps
+        slots=value_gaps(scene,source.size)
+        if not self.repairs and not slots:
             return scene
-        from regions import Scene
         blocks=list(scene.blocks)
+        obstacles=list(scene.obstacles)
         # Restrict the second pass to fragmented single rows. Bound extra work.
         for i,block in sorted(enumerate(blocks),key=lambda p:-len(p[1].text)):
             if block.box not in self.repairs[:3]:
@@ -84,7 +87,24 @@ class Recognizer:
             new=iter(tokens(reading.text))
             if all(s in new for s in tokens(block.text)):
                 blocks[i]=Reading(reading.text,block.box)
-        return Scene(tuple(blocks),scene.obstacles)
+        # WinRT sometimes drops an entire column of small numbers/keys. Use
+        # the image to protect occupied cells, even when OCR cannot name them.
+        for n,(l,t,r,b) in enumerate(slots):
+            roi=source.crop((l,t,r,b))
+            low,high=roi.getextrema()
+            if high-low<14:
+                continue
+            if n<4:
+                try:
+                    reading=await self.read(roi)
+                except OSError:
+                    reading=None
+                if reading and term(reading.text) and re.search(r"[a-zA-Z]{2}",reading.text):
+                    x,y,a,z=reading.box
+                    blocks.append(Reading(reading.text,(x+l,y+t,a+l,z+t)))
+                    continue
+            obstacles.append((l,t,r,b))
+        return Scene(tuple(blocks),tuple(obstacles))
 
     def __call__(self, image):
         return asyncio.run(self.read(image))
@@ -134,6 +154,39 @@ def protected(text):
     return TOKEN.sub(replace, text), mapping
 
 
+@lru_cache(maxsize=1)
+def glossary():
+    return json.loads(ARCHIVE.parent.parent.joinpath("glossary.json").read_text("utf-8"))
+
+
+def term(text,words=None):
+    """Only whole labels and label/value pairs. Avoid substituting dialogue fragments."""
+    words=glossary() if words is None else words
+    clean=" ".join(text.split())
+    key=clean.casefold()
+    if key in words:
+        return words[key]
+    if re.fullmatch(r"(?:\d+(?:[.,]\d+)?(?:\s*%|\s*[x×]\s*\d+|\s*Hz)?|\[[A-Za-z0-9 +]+\])",clean,re.I):
+        return clean
+    if key.endswith(" volume") and key[:-7] in words:
+        return words[key[:-7]]+"音量"
+    # OCR may read a label and an adjacent value as a single run.
+    pair=re.fullmatch(r"(.+?)\s+(\d+(?:[.,]\d+)?%?|\d+\s*[x×]\s*\d+|on|off|enabled|disabled|windowed|fullscreen)",clean,re.I)
+    if pair and ":" not in clean and pair[1].casefold().endswith(
+            ("volume","resolution","mode","subtitles","brightness","vibration","sync","sensitivity")):
+        label=term(pair[1],words)
+        value=term(pair[2],words)
+        if label and value:
+            return label+"："+value
+    if clean.count(":")==1:
+        label,option=clean.split(":")
+        left=term(label,words)
+        right=term(option,words)
+        if left and label.strip()[:1].isalpha() and (right or not option.strip()):
+            return left+"："+(right or "")
+    return None
+
+
 class Translator:
     def __init__(self):
         if not verified():
@@ -148,7 +201,7 @@ class Translator:
             self.model = ctranslate2.Translator("model",files=files,device="cpu",
                                    compute_type="int8",intra_threads=3)
 
-        self.words=json.loads(ARCHIVE.parent.parent.joinpath("glossary.json").read_text("utf-8"))
+        self.words=glossary()
 
     def infer(self, texts):
         pieces=[self.tokenizer.encode(t,out_type=str) for t in texts]
@@ -231,7 +284,7 @@ class Translator:
 
     def __call__(self,text):
         if isinstance(text,str):
-            fixed=getattr(self,"words",{}).get(text.casefold())
+            fixed=term(text,getattr(self,"words",{}))
             if fixed:
                 return fixed
             feed,meta=self.prepare(text)
@@ -240,8 +293,9 @@ class Translator:
         out=[None]*len(text)
         work=[]
         for i,s in enumerate(text):
-            if s.casefold() in self.words:
-                out[i]=self.words[s.casefold()]
+            fixed=term(s,self.words)
+            if fixed:
+                out[i]=fixed
             else:
                 try:
                     work.append((i,*self.prepare(s)))

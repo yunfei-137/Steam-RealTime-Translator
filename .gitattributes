@@ -1,0 +1,2 @@
+# Keep Windows launchers usable in GitHub source archives as well as checkouts.
+*.cmd -text whitespace=cr-at-eol

@@ -4,7 +4,8 @@ from queue import Queue, Empty
 from threading import Thread
 from time import perf_counter
 
-from engines import Recognizer, Translator, Reading, TOKEN
+from engines import Recognizer, Translator, Reading, TOKEN, term
+import re
 
 
 class Worker:
@@ -134,8 +135,13 @@ class Track(Dialogue):
             if self.output and self.candidate!=value.text:
                 # Wait for a second observation of a likely single-letter OCR slip.
                 from difflib import SequenceMatcher
+                first,second=signature(old.text),signature(value.text)
+                shortened=(len(second)>=.55*len(first) and first.startswith(second+" ")
+                           and not value.text.endswith((".","?","!")) and value.box[2]<old.box[2])
+                crucial=r"\b(?:no|not|never|can't|cannot|left|right|on|off|up|down)\b"
                 if (len(old.text)>=12 and TOKEN.findall(value.text)==TOKEN.findall(old.text)
-                        and SequenceMatcher(None,old.text,value.text).ratio()>.90):
+                        and re.findall(crucial,first)==re.findall(crucial,second)
+                        and (shortened or SequenceMatcher(None,first,second).ratio()>.90)):
                     self.candidate=value.text
                     return
         self.candidate=None
@@ -167,7 +173,7 @@ class Pipeline:
 
     def new_session(self):
         self.frames=self.ocr_count=self.translation_count=0
-        self.returned=self.success=self.hits=self.discarded=0
+        self.returned=self.success=self.hits=self.discarded=self.direct=0
         self.ocr_ms=self.translation_ms=0
         self.last_frame=None
         self.cache.clear()
@@ -179,7 +185,7 @@ class Pipeline:
 
     def reset(self):
         self.epoch+=1
-        self.reused=False
+        self.reused=self.menu=False
         self.blocks=self.filtered=0
         self.last=self.ocr_started=self.black_since=self.batch=None
         self.dialogue.reset()
@@ -242,6 +248,7 @@ class Pipeline:
         else:
             self.obstacles=value.obstacles
             blocks=value.blocks
+            self.menu=any(" " in item.text and term(item.text) for item in blocks)
             # Assign each ID at most once. Prefer matching text near its old position.
             pairs=[]
             for i,track in self.tracks.items():
@@ -337,8 +344,12 @@ class Pipeline:
                 self.hits+=1
                 t.output=self.cache[text]
                 self.cache.move_to_end(text)
+            elif self.menu and (match:=term(text)):
+                t.output=match
+                self.direct+=1
             elif (self.batch is None and (len(pending)<8 or text in pending)
-                  and self.ocr_started is None and now-t.since>=.115):
+                  and self.ocr_started is None and
+                  (now-t.since>=.115 or (text.endswith((".","!","?")) and not text.endswith("..") and len(text)>=6))):
                 t.requested=now
                 pending.setdefault(text,[]).append((i,t.serial))
         if pending:

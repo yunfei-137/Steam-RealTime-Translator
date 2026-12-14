@@ -7,6 +7,7 @@ from main import App
 
 
 def run(app):
+    app.passive=True
     games=[key for key,hwnd in app.windows.items()
            if key.startswith("Telltale Games  ·  ")
            and d.process_name(d.pid(hwnd)).casefold()=="walkingdead101.exe"]

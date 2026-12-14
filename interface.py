@@ -227,30 +227,49 @@ class Selection(tk.Toplevel):
         self.done(rect)
 
 
+def bindings(preset):
+    if preset=="关闭":
+        return []
+    modifier,first=preset.split("+F")
+    if modifier not in ("Ctrl","Alt") or first not in ("5","8"):
+        raise ValueError("无效快捷键")
+    return [(name,0x4000 | (2 if modifier=="Ctrl" else 1),0x6f+int(first)+offset)
+            for offset,name in enumerate(("toggle","test","probe"))]
+
+
 class Hotkey:
-    """Register a single shortcut on its own message queue, without a keyboard hook."""
-    def __init__(self):
-        self.events = SimpleQueue()
-        self.thread_id = None
-        self.thread = Thread(target=self.listen,daemon=True)
+    """Own a message queue only while the selected game has the foreground."""
+    def __init__(self,preset):
+        from threading import Event
+        self.events=SimpleQueue()
+        self.thread_id=None
+        self.stop=Event()
+        self.keys=bindings(preset)
+        self.thread=Thread(target=self.listen,daemon=True)
         self.thread.start()
 
     def listen(self):
-        user = d.user
-        msg = d.w.MSG()
-        # MOD_NOREPEAT | MOD_SHIFT | MOD_CONTROL, VK_F8
-        if not user.RegisterHotKey(None,1,0x4006,0x77):
-            self.events.put("busy")
-            return
-        self.thread_id = c.windll.kernel32.GetCurrentThreadId()
+        user=d.user
+        msg=d.w.MSG()
+        registered={}
         try:
-            while user.GetMessageW(c.byref(msg),None,0,0)>0:
-                if msg.message == 0x312:
-                    self.events.put("toggle")
+            user.PeekMessageW(c.byref(msg),None,0,0,0)
+            self.thread_id=c.windll.kernel32.GetCurrentThreadId()
+            for i,(name,mod,key) in enumerate(self.keys,1):
+                if user.RegisterHotKey(None,i,mod,key):
+                    registered[i]=name
+                else:
+                    self.events.put(("busy",name))
+            while registered and not self.stop.is_set() and user.GetMessageW(c.byref(msg),None,0,0)>0:
+                if msg.message==0x312 and msg.wParam in registered:
+                    self.events.put(("action",registered[msg.wParam]))
         finally:
-            user.UnregisterHotKey(None,1)
+            for i in registered:
+                user.UnregisterHotKey(None,i)
+            self.thread_id=None
 
     def close(self):
+        self.stop.set()
         if self.thread_id:
             d.user.PostThreadMessageW(self.thread_id,0x12,0,0)
-            self.thread.join(.25)
+        self.thread.join(.3)
