@@ -2,7 +2,7 @@
 
 在 Windows 上选择一个游戏窗口，点击 **开始全局翻译**。映词在本机识别英文，将简体中文放在对应原文旁边。一次可以翻译多处对白、选项和菜单。无需账号或翻译 API 密钥。
 
-[下载 v1.1 源码 ZIP](https://github.com/yunfei-137/Steam-RealTime-Translator/archive/refs/tags/v1.1.zip) · [v1.1 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
+[下载 v1.1 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v1.1/Yingci-v1.1-Windows.zip) · [v1.1 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
 
 **已知限制**　推荐窗口化。部分全屏模式下无法看到译文，菜单和对白可能漏读、误译或闪烁。中文输入法可能干扰操作，建议切回游戏后确认输入状态。工具不更改系统语言。
 
@@ -23,7 +23,7 @@
 
 1. 在 Windows 11 x64 上安装 [Python 3.12 x64](https://www.python.org/downloads/windows/)，保留 Tcl/Tk 和 Python Launcher。安装时可勾选将 Python 加入 PATH。
 2. 在「设置 → 时间和语言 → 语言和区域」里添加英语（美国）。如识别引擎无法加载，检查语言选项的基本键入和英语 OCR 组件，必要时请设备管理员安装。
-3. 下载 ZIP，**先完整解压**。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
+3. 下载上方 Windows 源码包（GitHub 自动生成的 Source code 可能导致批处理换行错误），**先完整解压**。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
 4. 双击「启动翻译.cmd」。右上角出现「离线引擎就绪」即可使用。以后只需启动这一个脚本，首次安装后允许断网使用。
 
 从 v0 升级时请把两个版本解压到不同文件夹，各自安装，保留原目录。可把已下载的 `models/translate-en_zh-1_9.argosmodel` 复制到新版同名位置复用，安装脚本会重新校验。切换版本前先退出映词，避免快捷键冲突。
