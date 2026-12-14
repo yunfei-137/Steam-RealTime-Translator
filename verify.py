@@ -57,6 +57,8 @@ def run(app,started):
                     translation=pipe.dialogue.output,ms=elapsed)
 
     root.update()
+    app.mode.set("manual")
+    app.select()
     app.open_practice()
     demo=app.practice
     win=demo.window
@@ -195,7 +197,7 @@ def run(app,started):
         cpu=winreg.QueryValueEx(key,"ProcessorNameString")[0].strip()
     summary=dict(os=platform.platform(),cpu=cpu,screen=[d.user.GetSystemMetrics(n) for n in (0,1)],
                  region=AREA,client=app.size,capture="BitBlt",
-                 engine="en-US Windows OCR, Argos en_zh 1.9 int8 CPU 4 threads",
+                 engine="en-US Windows OCR, Argos en_zh 1.9 int8 CPU 3 threads",
                  first=first,second=second,held_out=held,retained_10s=True,
                  first_foreground=real_focus,focus_change=focus_change,
                  ready_ms=ready,cold_ms=cold,failed=failures,count=len(results),
@@ -204,7 +206,7 @@ def run(app,started):
                  under_1s=sum(t<1000 for t in timings),samples=results)
     dest=Path(__file__).parent/"reports"
     dest.mkdir(exist_ok=True)
-    out=dest/"latest.json"
+    out=dest/"v1-desktop.json"
     out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(out,summary["median_ms"],summary["p95_ms"],"failures",failures)
     win.geometry("900x400")

@@ -79,7 +79,7 @@ def windows():
 
     @enumproc
     def visit(hwnd, _):
-        if visible(hwnd) and pid(hwnd) != os.getpid():
+        if (visible(hwnd) or user.IsIconic(hwnd)) and pid(hwnd) != os.getpid():
             buf = c.create_unicode_buffer(512)
             if user.GetWindowTextW(hwnd, buf, len(buf)) and buf.value != "Program Manager":
                 result[f"{buf.value}  ·  {hwnd:X}"] = hwnd
@@ -116,7 +116,7 @@ def clear_view(hwnd, area, overlay=None, *, practice=False):
         current = user.GetWindow(current, 3)  # GW_HWNDPREV
         if not current:
             return True
-        if current == overlay or not visible(current):
+        if (current in overlay if isinstance(overlay,set) else current==overlay) or not visible(current):
             continue
         z = w.RECT()
         if user.GetWindowRect(current, c.byref(z)):
@@ -203,7 +203,8 @@ class Overlay:
             blend = (c.c_ubyte*4)(0,0,255,1)
             check(user.UpdateLayeredWindow(self.hwnd,dc,c.byref(w.POINT(x,y)),
                     c.byref(w.SIZE(width,height)),mem,c.byref(w.POINT()),0,blend,2))
-        check(user.SetWindowPos(self.hwnd,-1, x,y,width,height,0x10|0x40))
+        if not self.shown:
+            check(user.SetWindowPos(self.hwnd,-1,x,y,width,height,0x10|0x40))
         self.shown = True
 
     def hide(self):
