@@ -38,10 +38,12 @@ class Recognizer:
         if self.engine is None:
             raise RuntimeError("请在 Windows 语言设置中安装英语（美国）的基本键入和 OCR，再重开工具。")
         self.limit = OcrEngine.max_image_dimension
+        self.repairs=[]
 
     def regions(self, lines, scale):
         from regions import split_lines
-        return split_lines(lines,scale)
+        self.repairs=[]
+        return split_lines(lines,scale,self.repairs)
 
     async def read(self, image):
         from winrt.windows.graphics.imaging import BitmapPixelFormat, SoftwareBitmap
@@ -50,6 +52,7 @@ class Recognizer:
         multi = isinstance(image,tuple)
         if multi:
             image,_ = image
+        source=image
         scale = min(2 if image.height < 130 else 1, self.limit/max(image.size))
         if scale != 1:
             image = image.resize(tuple(max(1, round(n*scale)) for n in image.size))
@@ -59,7 +62,29 @@ class Recognizer:
         with SoftwareBitmap(BitmapPixelFormat.GRAY8,*image.size) as bitmap:
             bitmap.copy_from_buffer(data)
             result = await self.engine.recognize_async(bitmap)
-            return self.regions(result.lines,scale) if multi else combine(result.lines, scale)
+            if not multi:
+                return combine(result.lines,scale)
+            scene=self.regions(result.lines,scale)
+        if not self.repairs:
+            return scene
+        from regions import Scene
+        blocks=list(scene.blocks)
+        # Restrict the second pass to fragmented single rows. Bound extra work.
+        for i,block in sorted(enumerate(blocks),key=lambda p:-len(p[1].text)):
+            if block.box not in self.repairs[:3]:
+                continue
+            l,t,r,b=block.box
+            pad=max(4,(b-t)//3)
+            area=(max(0,l-pad),max(0,t-pad),min(source.width,r+pad),min(source.height,b+pad))
+            reading=await self.read(source.crop(area))
+            if not reading or len(reading.text)>len(block.text)*1.5+3:
+                continue
+            # A second pass may supply missing words, never remove known ones.
+            tokens=lambda s:re.findall(r"[a-z0-9]+",s.lower())
+            new=iter(tokens(reading.text))
+            if all(s in new for s in tokens(block.text)):
+                blocks[i]=Reading(reading.text,block.box)
+        return Scene(tuple(blocks),scene.obstacles)
 
     def __call__(self, image):
         return asyncio.run(self.read(image))
@@ -157,8 +182,19 @@ class Translator:
         source,mapping=protected(body)
         order=False
         feed=source
-        if state:=KEEP.fullmatch(source):
+        # Resolve common ambiguities before inference. Leave preference
+        # questions ("What does X like?") and negated directions untouched.
+        if re.fullmatch(r"What(?:'s| is) (?:everyone|everybody|he|she|it|the .+?) like(?: [^?]+)?\?",source,re.I):
+            feed=re.sub(r"^What's ","What is ",source,flags=re.I)
+        elif move:=re.fullmatch(r"Go back (inside|outside|upstairs|downstairs)([.!]?)",source,re.I):
+            direction={"inside":"indoors","outside":"outdoors"}.get(move[1].lower(),move[1].lower())
+            feed="Go back "+direction+(move[2] or ".")
+        elif re.search(r"\bso (we|they|you|I) can get out there\b",source,re.I):
+            feed=re.sub(r"\bcan get out there\b","can go out there",source,flags=re.I)
+        elif state:=KEEP.fullmatch(source):
             feed=f"Make sure {state[1]} remains {state[2]}."
+        elif peek:=PEEK.fullmatch(source):
+            feed=peek[1]
         elif ORDER.match(source) and not re.search(r"[.?!].",source):
             feed="You must "+source[0].lower()+source[1:]
             order=True
@@ -166,9 +202,13 @@ class Translator:
 
     def finish(self,result,meta):
         body,source,mapping,prefix,order=meta
+        if peek:=PEEK.fullmatch(body):
+            return prefix+"探头看看"+result.rstrip("。")+"另一边"+(peek[2] or "")
         negative=negative_clause(body)
         if negative:
             return prefix+negative
+        if re.match(r"^What(?:'s| is) .+ like\b",body,re.I):
+            result=result.replace("像什么样","怎么样")
         if order:
             result,n=re.subn(r"^你(?:必须|一定要|得|需要)\s*","",result)
             if not n or not result:
@@ -218,3 +258,8 @@ class Translator:
                 except RuntimeError:
                     pass
         return out
+
+
+# HUD icons sometimes look like a capital A. Only strip one in a
+# clearly imperative prompt with a trailing control. Translate the noun.
+PEEK = re.compile(r"(?:A )?Peek over ((?:the |a )?[a-zA-Z-]+(?: [a-zA-Z-]+){0,2})( \([A-Z0-9]+\))",re.I)

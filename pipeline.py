@@ -158,11 +158,19 @@ class Pipeline:
         self.translate=Worker(Translator,"本地翻译")
         self.cache=OrderedDict()
         self.dialogue=Track(self.cache)
-        self.frames=self.ocr_count=self.translation_count=self.epoch=0
+        self.epoch=0
         self.next_id=0
         self.global_mode=False
         self.last_ocr=0
         self.failed=None
+        self.new_session()
+
+    def new_session(self):
+        self.frames=self.ocr_count=self.translation_count=0
+        self.returned=self.success=self.hits=self.discarded=0
+        self.ocr_ms=self.translation_ms=0
+        self.last_frame=None
+        self.cache.clear()
         self.reset()
 
     @property
@@ -171,6 +179,8 @@ class Pipeline:
 
     def reset(self):
         self.epoch+=1
+        self.reused=False
+        self.blocks=self.filtered=0
         self.last=self.ocr_started=self.black_since=self.batch=None
         self.dialogue.reset()
         self.tracks={}
@@ -189,18 +199,22 @@ class Pipeline:
                 raise RuntimeError("持续黑屏，请切换窗口模式或重新框选后继续。")
             return
         self.black_since=None
+        self.last_frame=now
+        self.reused=False
         if self.ocr_started is None:
             # Exact frame comparison before OCR. Check a second time on uncertain input.
             if not self.recheck and self.last is not None and self.last.size==image.size:
                 from PIL import ImageChops
                 change=ImageChops.difference(image,self.last).getbbox()
                 if not change:
+                    self.reused=True
                     return
                 # Only defer small changes entirely within a non-dialogue region.
                 l,t,r,b=change
                 if self.global_mode and now-self.last_ocr<.45 and any(
                     x-3<=l and y-3<=t and a+3>=r and z+3>=b
                     for x,y,a,z in self.obstacles):
+                    self.reused=True
                     return
             self.last=image
             self.ocr_started=self.last_ocr=now
@@ -217,6 +231,9 @@ class Pipeline:
         return tuple(t.reading.box for t in self.live().values() if t.reading)+self.obstacles
 
     def observe(self,value,now):
+        self.returned+=1
+        self.blocks=len(value.blocks) if self.global_mode else int(value is not None)
+        self.filtered=len(value.obstacles) if self.global_mode else 0
         if not self.global_mode:
             if value is None:
                 self.dialogue.lost(now)
@@ -262,10 +279,19 @@ class Pipeline:
                 self.failed=error
                 raise RuntimeError(error)
             if key==self.epoch:
+                sampled=self.ocr_started if self.ocr_started is not None else now
+                self.ocr_ms=(now-sampled)*1000
                 self.ocr_started=None
                 if error:
                     raise RuntimeError(error)
                 self.observe(value,now)
+                # Include recognition time in the age of newly observed text.
+                # Keep dropout/expiry timestamps on the result clock.
+                for track in self.live().values():
+                    if track.since==now:
+                        track.since=sampled
+            else:
+                self.discarded+=1
         if self.ocr_started is not None and now-self.ocr_started>4:
             raise RuntimeError("识别超时，请缩小选区后继续。")
         live=self.live()
@@ -281,11 +307,14 @@ class Pipeline:
                 raise RuntimeError(error)
             epoch,submitted=key
             if epoch!=self.epoch:
+                self.discarded+=1
                 continue
+            self.translation_ms=(now-self.batch)*1000 if self.batch is not None else 0
             self.batch=None
             if error:
                 raise RuntimeError(error)
             for tickets,output in zip(submitted,values):
+                self.success+=int(bool(output))
                 for i,version in tickets:
                     t=live.get(i)
                     if t and version==t.serial:
@@ -305,6 +334,7 @@ class Pipeline:
                 continue
             text=t.reading.text
             if text in self.cache:
+                self.hits+=1
                 t.output=self.cache[text]
                 self.cache.move_to_end(text)
             elif (self.batch is None and (len(pending)<8 or text in pending)

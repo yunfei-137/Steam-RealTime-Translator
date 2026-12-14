@@ -14,7 +14,7 @@ def union(a,b):
     return min(a[0],b[0]),min(a[1],b[1]),max(a[2],b[2]),max(a[3],b[3])
 
 
-def split_lines(lines,scale):
+def split_lines(lines,scale,repairs=None):
     from engines import Reading
     blocks,obstacles=[],[]
     def emit(run,box):
@@ -31,17 +31,53 @@ def split_lines(lines,scale):
         else:
             blocks.append(Reading(s,box))
 
+    # Retain short words until same-baseline fragments have been reassembled.
+    # WinRT can return each word of a coloured subtitle as a different line.
+    runs=[]
     for line in lines:
         run,box=[],None
         for word in line.words:
             w=word.bounding_rect
             b=tuple(round(v/scale) for v in (w.x,w.y,w.x+w.width,w.y+w.height))
             if box and b[0]-box[2] > max(14,1.4*max(box[3]-box[1],b[3]-b[1])):
-                emit(run,box)
+                runs.append((box,run))
                 run,box=[],None
             run.append(word.text)
             box=union(box,b) if box else b
-        emit(run,box)
+        if run:
+            runs.append((box,run))
+
+    rows=[]
+    for box,words in sorted(runs,key=lambda pair:pair[0][0]):
+        l,t,r,b=box
+        options=[]
+        for row in rows:
+            x,y,a,z=row[0]
+            h=max(z-y,b-t,1)
+            gap=l-a
+            if (-.15*h<=gap<=2.9*h and abs(b-z)<.36*h and
+                    min(z-y,b-t)>.45*h and not words[0].isdigit() and
+                    not row[1][-1].isdigit()):
+                options.append((gap,row))
+        if not options:
+            rows.append([box,words,[(box,words)],0])
+        else:
+            gap,row=min(options,key=lambda p:p[0])
+            row[0]=union(row[0],box)
+            row[1]=row[1]+words
+            row[2].append((box,words))
+            row[3]=max(row[3],gap)
+    for box,words,parts,gap in rows:
+        count=len(parts)
+        # Do not join two separated menu labels solely on vertical proximity.
+        if count==2 and gap>1.25*(box[3]-box[1]):
+            for part,original in parts:
+                emit(original,part)
+            continue
+        before=len(blocks)
+        emit(words,box)
+        if repairs is not None and count>=3 and len(blocks)>before:
+            repairs.append(box)
 
     groups=[]
     for line in sorted(blocks,key=lambda v:(v.box[1],v.box[0])):

@@ -7,6 +7,7 @@ from tkinter import ttk, messagebox
 import desktop as d
 from interface import Selection, Hotkey, layout, Layers
 from pipeline import Pipeline
+from diagnostics import Timeline, STATES
 
 BG, INK, GREEN, MUTED = "#f1f5f5", "#172f39", "#08786b", "#506672"
 
@@ -18,11 +19,19 @@ class App:
         self.layers=Layers()
         self.mode=tk.StringVar(value="global")
         self.stats=tk.BooleanVar(value=False)
+        self.hud_enabled=tk.BooleanVar(value=False)
+        self.hud=None
+        self.last_hud=0
+        self.timeline=Timeline()
+        self.check_mode=self.shot=self.viewer=None
+        self.check_time=self.test_until=0
         self.last_stats=0
         self.capture_seconds=self.paint_seconds=0
         self.pipe = Pipeline()
         self.hotkey = Hotkey()
         self.windows = {}
+        self.identities = {}
+        self.viewport = None
         self.target = self.process = self.region = self.reserve = self.size = None
         self.running = self.tracking = False
         self.practice = self.selector = self.rendered = None
@@ -37,7 +46,7 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v1  ·  Steam实时翻译工具")
+        root.title("映词 v1.1  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
@@ -62,6 +71,9 @@ class App:
                 activebackground="#095e57" if primary else "#ccdfdc",
                 activeforeground="white" if primary else INK,
                 cursor="hand2",padx=16,pady=8)
+        self.sidebar=tk.Frame(root,bg="white")
+        root=tk.Frame(root,bg=BG)
+        root.pack(side="left",fill="y")
         title = row(root,"#15323d")
         label(title,"映词",27,"#f6faf9",True,side="left",padx=(23,12),pady=14)
         label(title,"游戏实时翻译   /   EN → 简中",15,"#c5d9dc",side="left")
@@ -71,10 +83,11 @@ class App:
         label(head,"01    选择窗口",17,bold=True,side="left")
         button(head,"打开练习场",self.open_practice).pack(side="right")
         choose = row(card,"white",padx=17,pady=(0,10))
-        self.combo = ttk.Combobox(choose,state="readonly",width=43,
+        self.combo = ttk.Combobox(choose,state="readonly",width=51,
                                    font=("Microsoft YaHei UI",-15))
         self.combo.pack(side="left",fill="x",expand=True,padx=(0,9))
         self.combo.bind("<<ComboboxSelected>>",self.select)
+        self.combo.bind("<MouseWheel>",lambda e:"break")
         button(choose,"刷新",self.refresh).pack(side="right")
         area = row(card,"white",padx=17,pady=(6,10))
         label(area,"02    翻译范围",17,bold=True,side="left")
@@ -84,7 +97,7 @@ class App:
             tk.Radiobutton(modes,text=name,variable=self.mode,value=value,command=self.select,
                 bg="white",fg=INK,activebackground="white",selectcolor="#d2eee6",
                 cursor="hand2").pack(side="left",padx=(0,16))
-        tk.Checkbutton(modes,text="诊断计数",variable=self.stats,command=self.diagnostics,
+        tk.Checkbutton(modes,text="实时诊断",variable=self.stats,command=self.diagnostics,
                bg="white",fg=MUTED,activebackground="white").pack(side="right")
         self.picks=picks = row(card,"white",padx=17,pady=(0,15))
         picks.pack_forget()
@@ -103,28 +116,44 @@ class App:
                      command=self.preview).pack(side="left",expand=True)
         self.sample = tk.Label(look,bg="#364759",anchor="w",padx=12)
         self.sample.pack(fill="x",padx=17,pady=(0,14))
+        tk.Label(self.sample,text="样式示例",bg="#364759",fg="#d2e6e9",
+                 font=("Microsoft YaHei UI",-13)).place(relx=1,x=-12,y=8,anchor="ne")
         self.preview()
         actions = row(root,padx=18,pady=(16,8))
         self.start_btn = button(actions,"开始全局翻译",self.toggle,True)
         self.start_btn.pack(side="left",fill="x",expand=True)
         button(actions,"退出",self.close).pack(side="right",padx=(10,0))
-        self.status_text = label(root,"",14,INK,fill="x",padx=18,pady=(3,4))
+        checks=row(root,padx=18,pady=(0,6))
+        button(checks,"单帧诊断",lambda:self.probe("probe")).pack(side="left")
+        button(checks,"测试蒙版",lambda:self.probe("test")).pack(side="left",padx=8)
+        tk.Checkbutton(checks,text="游戏内状态条",variable=self.hud_enabled,
+                       bg=BG,fg=INK,activebackground=BG).pack(side="left")
+        button(checks,"复制脱敏报告",self.copy_report).pack(side="right")
+        self.status_text = label(root,"",14,GREEN,True,fill="x",padx=18,pady=(3,4))
         self.status_text.configure(wraplength=510,justify="left")
         self.key_label=label(root,"Ctrl + Shift + F8   暂停 / 继续     ·     切出游戏自动隐藏",
                              13,MUTED,fill="x",padx=18,pady=(0,16))
-        self.info=label(root,"",13,MUTED,fill="x",padx=18)
-        self.info.pack_forget()
+        label(self.sidebar,"实时诊断",20,bold=True,anchor="w",padx=16,pady=(20,6))
+        self.info=label(self.sidebar,"",14,INK,fill="x",padx=16)
+        self.info.configure(justify="left",width=36,anchor="nw")
+        self.notice=label(self.sidebar,"仅本机内存 · 报告不含截图与原文",13,MUTED,
+                          anchor="w",padx=16,pady=(8,14))
 
     def diagnostics(self):
         if self.stats.get():
-            self.info.pack(fill="x",padx=18,pady=(0,10))
-            p=self.pipe
-            self.info.configure(text=f"采集 {p.frames}    识别 {p.ocr_count}    翻译 {p.translation_count}"
-                f"    重绘 {self.paint_count}    活动译文 {len(p.outputs())}\n"
-                f"累计秒数    采集 {self.capture_seconds:.2f}    OCR {p.recognize.seconds:.2f}"
-                f"    翻译 {p.translate.seconds:.2f}    绘制 {self.paint_seconds:.2f}")
+            if not self.sidebar.winfo_manager():
+                self.sidebar.pack(side="left",fill="both")
+            self.info.configure(text=self.timeline.report(self.pipe,self.layer_count(),time.perf_counter(),5))
         else:
-            self.info.pack_forget()
+            self.sidebar.pack_forget()
+
+    def layer_count(self):
+        return len(self.layers.windows)+int(self.overlay.shown and self.check_mode!="test")
+
+    def copy_report(self):
+        self.root.clipboard_clear()
+        self.root.clipboard_append(self.timeline.report(self.pipe,self.layer_count(),time.perf_counter(),480))
+        self.status("已复制状态和计数，不含截图、窗口标题或游戏文字。")
 
     def preview(self,*args):
         from PIL import Image,ImageTk
@@ -143,6 +172,7 @@ class App:
         if self.practice and self.practice.window.winfo_exists():
             self.windows["字幕练习场 · 本地测试"] = d.handle(self.practice.window)
         self.combo["values"]=tuple(self.windows)
+        self.identities={k:d.pid(v) for k,v in self.windows.items()}
         key=next((k for k,v in self.windows.items() if v==self.target),None)
         if key and d.pid(self.target)==self.process:
             self.combo.set(key)
@@ -153,13 +183,16 @@ class App:
     def select(self,*args):
         self.pause()
         self.target=self.windows.get(self.combo.get())
-        self.process=d.pid(self.target) if self.target else None
+        self.process=self.identities.get(self.combo.get())
+        self.viewport=None
+        self.timeline=Timeline()
+        self.close_viewer()
+        self.paint_count=0
         self.size=self.region=self.reserve=None
         self.region_label.configure(text="尚未框选")
         self.reserve_btn.configure(text="设置备用字幕区（可选）")
         self.pipe.global_mode=self.mode.get()=="global"
-        self.pipe.reset()
-        self.pipe.cache.clear()
+        self.pipe.new_session()
         if self.pipe.global_mode:
             self.picks.pack_forget()
             self.start_btn.configure(text="开始全局翻译")
@@ -266,14 +299,20 @@ class App:
         elif not self.pipe.global_mode and not self.region:
             self.status("请先框选对白。")
         else:
+            self.close_viewer()
             self.running=True
+            self.timeline.change("wait",time.perf_counter())
             self.start_btn.configure(text="暂停翻译")
             if d.user.IsIconic(self.target):
                 d.user.ShowWindow(self.target,9)
             d.user.SetForegroundWindow(self.target)
+            if self.process!=d.os.getpid() and self.root.state()=="normal":
+                self.root.iconify()
             self.status("等待游戏窗口到前台…")
 
     def hide(self):
+        if self.hud:
+            self.hud.hide()
         self.overlay.hide()
         self.layers.clear()
         self.rendered=None
@@ -286,80 +325,209 @@ class App:
             self.next_frame=0
 
     def pause(self,why="已暂停。点击继续翻译，或按 Ctrl + Shift + F8。"):
+        if self.check_mode:
+            self.root.deiconify()
+        self.shot=self.check_mode=None
+        self.test_until=0
         self.running=False
+        self.timeline.change("pause",time.perf_counter())
         self.suspend()
         self.start_btn.configure(text="继续翻译" if self.region else
                                  "开始全局翻译" if self.pipe.global_mode else "开始翻译")
         self.status(why)
 
+    def close_viewer(self):
+        if self.viewer:
+            self.viewer.destroy()
+            self.viewer=None
+
+    def probe(self,kind):
+        if self.running:
+            self.pause()
+        self.toggle()
+        if self.running:
+            self.check_mode=kind
+            self.check_time=time.perf_counter()+2
+            self.test_until=0
+            self.timeline.change(kind,time.perf_counter())
+            self.status("请在两秒内切回游戏。检查结束将返回面板并暂停翻译。")
+
+    def finish_check(self,message,results=None):
+        frame=self.shot
+        self.pause(message)
+        self.timeline.change("done",time.perf_counter())
+        self.root.deiconify()
+        self.root.lift()
+        if results is not None:
+            from inspection import show_frame
+            show_frame(self,frame,results)
+
+    def blocked(self,code,message):
+        self.suspend()
+        now=time.perf_counter()
+        self.timeline.change(code,now)
+        self.status(message)
+        if self.check_mode and (self.shot is not None or self.test_until or now>self.check_time+6):
+            self.finish_check("检查已取消。"+message)
+
+    def run_test(self,now,area):
+        if now<self.check_time:
+            return
+        if not self.test_until:
+            l,t,r,b=area
+            if r-l<260 or b-t<80:
+                self.finish_check("窗口太小，请放大后再测。")
+                return
+            img=d.panel("蒙版测试 · 中文示例",20,80,r-l-6)
+            self.overlay.show(img,(l+r-img.width)//2,t+12)
+            self.test_until=now+3
+        elif now>=self.test_until:
+            self.finish_check("测试结束。若未看到中文示例，请用窗口化模式再试。")
+
+    def single_result(self,now):
+        p=self.pipe
+        if self.shot is None:
+            return
+        if p.black_since is not None:
+            self.finish_check("这一帧为黑屏，请切换窗口化后重试。",[])
+        elif p.ocr_started is None and p.batch is None and all(
+                tr.output or tr.failed for tr in p.live().values() if tr.reading):
+            results=[(tr.reading,tr.output) for tr in p.live().values() if tr.reading]
+            self.timeline.last_good=self.timeline.describe(p,0,now)
+            self.finish_check(f"单帧识别 {len(results)} 块。预览仅在本机保留，已暂停。",results)
+        elif now>self.check_time+20:
+            self.finish_check("诊断超时，请缩小区域后再试。")
+
+    def live_status(self,now,area):
+        p=self.pipe
+        n=self.layer_count()
+        total=len(p.outputs())
+        if p.black_since is not None:
+            code,msg="black","游戏画面为黑屏，请切换窗口化模式。"
+        elif any(t.failed for t in p.live().values()):
+            code,msg="failed","部分文字翻译失败，请点单帧诊断或缩小选区。"
+        elif n<total:
+            code,msg="layout",f"已译 {total} 条，仅放下 {n} 条。请减小字号。"
+        elif n:
+            code,msg="live",f"已提交 {n} 条译文。看不到时请点「测试蒙版」。"
+        elif p.batch is not None:
+            code,msg="translate","已识别英文，正在本机翻译。"
+        elif p.blocks:
+            code,msg="stable","已读到英文，正在确认文字是否稳定。"
+        elif p.last is None or not p.returned:
+            code,msg="ocr","已采集画面，正在识别英文。"
+        elif p.filtered:
+            code,msg="filtered","只读到数字或短标记。若有对白请点「单帧诊断」。"
+        else:
+            code,msg="empty","画面已采集，未读到英文。有字幕时请点「单帧诊断」。"
+        self.timeline.change(code,now)
+        self.status(msg)
+        if p.black_since is None and p.last_frame is not None:
+            self.timeline.last_good=self.timeline.describe(p,n,now)
+        from inspection import show_hud
+        try:
+            show_hud(self,area,now)
+        except OSError:
+            self.hud_enabled.set(False)
+            if self.hud:
+                self.hud.hide()
+            self.status("状态条不可用，已关闭。可在「实时诊断」查看记录。")
+
     def track(self,now):
         if not self.valid():
             self.pause("目标窗口已关闭，请点击刷新重新选择。")
+            self.timeline.change("invalid",now)
             return
         if not d.visible(self.target):
-            self.suspend()
-            self.status("已隐藏，等待游戏恢复。")
+            self.blocked("hidden","游戏已隐藏或最小化。恢复游戏窗口后自动继续。")
             return
         x,y,width,height = geometry = d.client(self.target)
-        if self.pipe.global_mode and (not self.region or (width,height)!=self.size):
-            self.suspend()
-            self.size=width,height
-            self.region=0,0,width,height
+        if self.pipe.global_mode:
+            area=d.game_area(self.target,geometry)
+            if not area:
+                self.blocked("outside","游戏在屏幕外，请将游戏移回显示器。")
+                return
+            region=d.offset(area,-x,-y)
+            if region!=self.region or (width,height)!=self.size:
+                if self.shot is not None or self.test_until:
+                    self.finish_check("检查时游戏尺寸发生变化，请重试。")
+                    return
+                if self.tracking:
+                    self.timeline.change("reset",now)
+                self.suspend()
+                self.size=width,height
+                self.region=region
         elif (width,height)!=self.size:
             self.invalidate()
             return
         area=d.offset(self.region,x,y)
+        self.viewport=area
         def available():
-            return d.clear_view(self.target,area,self.layers.handles()|{self.overlay.hwnd})
+            exceptions=self.layers.handles()|{self.overlay.hwnd}
+            if self.hud:
+                exceptions.add(self.hud.hwnd)
+            return self.valid() and d.clear_view(self.target,area,exceptions)
         if not available():
-            self.suspend()
-            self.status("请点击游戏窗口或用 Alt + Tab 切回游戏，前台时自动翻译。" if
-                        d.user.GetForegroundWindow()!=self.target else
-                        "选区被遮挡或超出屏幕。请移开挡住对白的窗口。")
+            if d.user.GetForegroundWindow()!=self.target:
+                self.blocked("wait","已暂停采集。请用 Alt + Tab 切回游戏，前台时自动继续。")
+            elif d.visible_area(area,d.screens())!=area:
+                self.blocked("outside","选区超出屏幕，请移动窗口或重新框选。")
+            elif d.covered_by(self.target,area,d.handle(self.root)):
+                self.blocked("tool","面板挡住游戏。请收起映词并切回游戏。")
+            else:
+                self.blocked("covered","有窗口遮挡采集区。请收起悬浮窗或改用手动框选。")
             return
+        if self.check_mode=="test":
+            self.run_test(now,area)
+            return
+        if self.check_mode and now<self.check_time:
+            return
+        if not self.tracking and not self.check_mode:
+            self.timeline.change("capture",now)
         self.tracking=True
-        if now>=self.next_frame and self.pipe.ocr_started is None:
+        p=self.pipe
+        if self.shot is None and now>=self.next_frame and p.ocr_started is None:
             self.next_frame=now+.12
             before=time.perf_counter()
             pixels=d.capture(area).convert("L")
-            self.capture_seconds+=time.perf_counter()-before
+            duration=time.perf_counter()-before
+            self.capture_seconds+=duration
+            self.timeline.capture_ms=duration*1000
             if not available() or d.client(self.target)!=geometry:
-                self.suspend()
+                self.blocked("moved","窗口变化，已丢弃本帧。保持游戏在前台即可继续。")
                 return
-            self.pipe.frame(pixels,now)
-        self.pipe.pump(now)
-        if self.pipe.global_mode:
-            p=self.pipe
-            items=p.outputs()
-            before=time.perf_counter()
-            self.paint_count+=self.layers.update(items,p.reserved(),self.size,(x,y),
-                                                   self.px.get(),self.alpha.get())
-            self.paint_seconds+=time.perf_counter()-before
-            n=len(self.layers.windows)
-            if p.black_since is not None:
-                self.status("游戏窗口为黑屏，请确认使用窗口化模式。")
-            elif any(t.failed for t in p.tracks.values()):
-                self.status("部分文字无法翻译，请尝试手动框选。")
-            elif n<len(items):
-                self.status(f"已显示 {n} 处，剩余空间不足。请减小字号或使用手动框选。")
-            else:
-                self.status(f"已显示 {n} 处翻译。切出游戏会自动隐藏。" if n else "正在识别窗口中的英文…")
+            if self.check_mode=="probe":
+                self.shot=pixels
+            now=time.perf_counter()
+            p.frame(pixels,now)
+            if p.black_since is None:
+                self.timeline.frames.append(now)
+        p.pump(now)
+        if self.check_mode=="probe":
+            self.single_result(now)
             return
-        state=self.pipe.dialogue
-        if not state.output:
+        before=time.perf_counter()
+        last_count=self.paint_count
+        if p.global_mode:
+            l,t,r,b=area
+            self.paint_count+=self.layers.update(p.outputs(),p.reserved(),(r-l,b-t),(l,t),
+                                                self.px.get(),self.alpha.get())
+        elif not p.dialogue.output:
             self.hide()
-            self.status("当前文字翻译失败，请缩小选区。" if state.failed else
-                        "选区为黑屏，请检查窗口模式。" if self.pipe.black_since is not None else
-                        "正在翻译…" if state.reading else "正在识别，等待清晰的英文对白。")
-            return
-        box=d.offset(state.reading.box,*self.region[:2])
-        key=(state.output,box,x,y,self.px.get(),self.alpha.get())
-        if self.rendered!=key:
-            img,left,top=layout(state.output,box,self.size,self.reserve,*key[-2:])
-            self.overlay.show(img,x+left,y+top)
-            self.rendered=key
-            self.paint_count+=1
-        self.status("正在翻译，切出游戏会自动隐藏。")
+        else:
+            state=p.dialogue
+            box=d.offset(state.reading.box,*self.region[:2])
+            key=(state.output,box,x,y,self.px.get(),self.alpha.get())
+            if self.rendered!=key:
+                img,left,top=layout(state.output,box,self.size,self.reserve,*key[-2:])
+                self.overlay.show(img,x+left,y+top)
+                self.rendered=key
+                self.paint_count+=1
+        duration=time.perf_counter()-before
+        self.paint_seconds+=duration
+        if last_count!=self.paint_count:
+            self.timeline.paint_ms=duration*1000
+        self.live_status(now,area)
 
     def tick(self):
         if self.closed:
@@ -374,8 +542,8 @@ class App:
                 else:
                     self.key_label.configure(text="快捷键被占用，请使用窗口内的暂停按钮。")
             if self.pipe.ready:
-                if self.ready_label["text"]!="●  本地离线":
-                    self.ready_label.configure(text="●  本地离线")
+                if self.ready_label["text"]!="●  离线引擎就绪":
+                    self.ready_label.configure(text="●  离线引擎就绪")
             if not self.running or not self.pipe.ready:
                 self.pipe.pump()
                 if self.pipe.failed:
@@ -385,16 +553,23 @@ class App:
                 self.track(time.perf_counter())
         except RuntimeError as error:
             self.pause(str(error))
+            self.timeline.change("error",time.perf_counter())
         except (OSError,ValueError,tk.TclError):
             self.pause("无法采集或绘制。请切回窗口化模式并重新框选。")
+            self.timeline.change("error",time.perf_counter())
         finally:
             if not self.closed:
-                self.root.after(32,self.tick)
+                busy=self.pipe.batch is not None or self.pipe.ocr_started is not None
+                self.root.after(16 if busy else 32,self.tick)
 
     def close(self):
         if self.closed:
             return
         self.closed=True
+        self.shot=None
+        self.close_viewer()
+        if self.hud:
+            self.hud.close()
         self.layers.close()
         self.overlay.close()
         self.hotkey.close()

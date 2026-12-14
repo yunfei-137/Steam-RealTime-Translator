@@ -2,6 +2,7 @@
 from time import perf_counter as clock,sleep,process_time
 from pathlib import Path
 import json
+import sys
 from statistics import median
 import tkinter as tk
 from PIL import Image
@@ -59,6 +60,8 @@ def run(app,fixture=False):
     app.start_btn.invoke()
     restart()
     wait(ready)
+    if app.hud_enabled.get():
+        wait(lambda:app.hud is not None and app.hud.shown)
     verify_layout()
     # Reconstruct the practice view from the clean client crop and the exact rendered
     # RGBA layers. Display affinity deliberately excludes overlays from screen capture.
@@ -66,7 +69,7 @@ def run(app,fixture=False):
     rect=x,y,x+w,y+h
     def clean():
         assert d.pid(app.target)==d.os.getpid() and app.target==d.handle(win)
-        assert d.clear_view(app.target,rect,app.layers.handles())
+        assert d.clear_view(app.target,rect,app.layers.handles() | ({app.hud.hwnd} if app.hud else set()))
     clean()
     original=d.capture(rect).convert("RGBA")
     clean()
@@ -74,7 +77,7 @@ def run(app,fixture=False):
         original.alpha_composite(img,(l,t))
     target=Path(__file__).parent/"reports"
     target.mkdir(exist_ok=True)
-    original.save(target/("playground-fixture.png" if fixture else "playground.png"))
+    original.save(target/"playground.png")
     print("PASS: global selection, 6 distinct labels",flush=True)
     # Real moving background, while retaining the same text and adjusting the timer.
     demo.moving=True
@@ -171,7 +174,7 @@ def run(app,fixture=False):
         times=sorted(r[k] for r in rows)
         summary[k]=dict(median=round(median(times),1),p95=times[18],under_1s=sum(x<1000 for x in times))
     print(summary,flush=True)
-    report="global-fixture.json" if fixture else "global-desktop.json"
+    report="v11-fixture.json" if fixture else ("v11-diagnostics.json" if app.stats.get() else "v11-global.json")
     (target/report).write_text(json.dumps(dict(**summary,samples=rows),
                                ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     assert not summary["fails"]
@@ -188,6 +191,10 @@ if __name__=="__main__":
     try:
         root.update()
         app.open_practice()
+        if "--diagnostics" in sys.argv:
+            app.stats.set(True)
+            app.hud_enabled.set(True)
+            app.diagnostics()
         run(app)
     finally:
         app.close()

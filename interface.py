@@ -50,7 +50,49 @@ def arrange(items,reserved,size,px,alpha,previous=None):
         occupied.append(area)
         return True
 
+    # Prefer a single aligned side column for dense, centred choice lists.
+    groups=[]
+    for item in sorted(items,key=lambda it:it[1].box[1]):
+        l,t,r,b=item[1].box
+        for group in groups:
+            x,y,a,z=group[-1][1].box
+            line_h=max(b-t,z-y)
+            if (0<=t-z<=1.35*line_h and min(b-t,z-y)>.55*line_h and
+                    (abs(l+r-x-a)<2*line_h or abs(x-l)<.5*line_h)):
+                group.append(item)
+                break
+        else:
+            groups.append([item])
+    for group in groups:
+        if len(group)<3:
+            continue
+        left=min(it[1].box[0] for it in group)
+        right=max(it[1].box[2] for it in group)
+        for space,side in ((w-right-20,1),(left-20,-1)):
+            if space<130:
+                continue
+            for font_size in dict.fromkeys([px,min(px,20),min(px,16),14]):
+                panels=[cached_panel(text,font_size,alpha,min(space,780))
+                        for _,_,text in group]
+                x=right+14 if side==1 else left-14-max(im.width for im in panels)
+                candidate={}
+                start=len(occupied)
+                for (i,reading,_),img in zip(group,panels):
+                    l,t,r,b=reading.box
+                    y=(t+b-img.height)//2
+                    if not fits(x,y,img):
+                        del occupied[start:]
+                        break
+                    candidate[i]=(img,x,y)
+                else:
+                    out.update(candidate)
+                    break
+            if group[0][0] in out:
+                break
+
     for i,reading,text in items:
+        if i in out:
+            continue
         if i in previous:
             old,box,style=previous[i]
             img,x,y=old
@@ -63,7 +105,7 @@ def arrange(items,reserved,size,px,alpha,previous=None):
         for font_size in dict.fromkeys([px,min(px,20),min(px,16),14]):
             width=min(w-6,max(260,min(780,max(r-l+48,w//3))))
             img=cached_panel(text,font_size,alpha,width)
-            a=max(2,min(l-12,w-img.width-2))
+            a=max(2,min((l+r-img.width)//2,w-img.width-2))
             mid=(t+b-img.height)//2
             places=[(a,b+8),(r+14,mid),(l-img.width-14,mid),(a,t-img.height-8)]
             if font_size<=16:

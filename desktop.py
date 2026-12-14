@@ -74,6 +74,33 @@ def visible(hwnd):
     return not cloaked.value
 
 
+kernel = c.WinDLL("kernel32", use_last_error=True)
+api(kernel,"OpenProcess",P,D,I,D)
+api(kernel,"QueryFullProcessImageNameW",I,P,D,w.LPWSTR,P)
+api(kernel,"CloseHandle",I,P)
+api(user,"GetClassNameW",I,P,w.LPWSTR,I)
+monitor_proc = c.WINFUNCTYPE(I,P,P,c.POINTER(w.RECT),w.LPARAM)
+api(user,"EnumDisplayMonitors",I,P,P,monitor_proc,w.LPARAM)
+
+
+def process_name(process):
+    handle = kernel.OpenProcess(0x1000,False,process)
+    if handle:
+        try:
+            path, size = c.create_unicode_buffer(1024), D(1024)
+            if kernel.QueryFullProcessImageNameW(handle,0,path,c.byref(size)):
+                return Path(path.value).name
+        finally:
+            kernel.CloseHandle(handle)
+    return "进程未知"
+
+
+def selectable(title,minimized,geometry):
+    return bool(title.strip() and title.casefold() not in
+                {"program manager","dwm notification window","default ime","msctfime ui"}
+                and (minimized or min(geometry[2:])>0))
+
+
 def windows():
     result = {}
 
@@ -81,12 +108,82 @@ def windows():
     def visit(hwnd, _):
         if (visible(hwnd) or user.IsIconic(hwnd)) and pid(hwnd) != os.getpid():
             buf = c.create_unicode_buffer(512)
-            if user.GetWindowTextW(hwnd, buf, len(buf)) and buf.value != "Program Manager":
-                result[f"{buf.value}  ·  {hwnd:X}"] = hwnd
+            if user.GetWindowTextW(hwnd, buf, len(buf)):
+                try:
+                    rect = client(hwnd)
+                except OSError:
+                    return True
+                minimized = user.IsIconic(hwnd)
+                if selectable(buf.value,minimized,rect):
+                    size = "已最小化" if minimized else f"{rect[2]}×{rect[3]}"
+                    exe = process_name(pid(hwnd))
+                    result[f"{buf.value[:40]}  ·  {exe}  ·  {size}  ·  {hwnd:X}"] = hwnd
         return True
 
     user.EnumWindows(visit, 0)
-    return result
+    return dict(sorted(result.items(),key=lambda it:(
+        "walkingdead" not in it[0].lower() and "telltale games" not in it[0].lower(),
+        "已最小化" in it[0])))
+
+
+def screens():
+    rects=[]
+    @monitor_proc
+    def collect(mon, dc, ptr, data):
+        r=ptr.contents
+        rects.append((r.left,r.top,r.right,r.bottom))
+        return True
+    check(user.EnumDisplayMonitors(None,None,collect,0))
+    return rects
+
+
+def visible_area(area, monitors):
+    """Clip in physical screen coordinates, avoid holes between monitors."""
+    l,t,r,b=area
+    parts=[(max(l,x),max(t,y),min(r,a),min(b,z)) for x,y,a,z in monitors
+           if x<r and y<b and a>l and z>t]
+    if not parts or r<=l or b<=t:
+        return None
+    def pixels(rect):
+        x,y,a,z=rect
+        return (a-x)*(z-y)
+    left,top,right,bottom=zip(*parts)
+    union=min(left),min(top),max(right),max(bottom)
+    return union if pixels(union)==sum(map(pixels,parts)) else max(parts,key=pixels)
+
+
+def game_area(hwnd,geometry):
+    x,y,wid,ht=geometry
+    area=visible_area((x,y,x+wid,y+ht),screens())
+    if not area:
+        return None
+    # A visible taskbar may cover the bottom of a full-size windowed game.
+    # Trim that edge only. Other overlapping windows still block capture.
+    l,t,r,b=area
+    for win in higher(hwnd):
+        name=c.create_unicode_buffer(64)
+        user.GetClassNameW(win,name,len(name))
+        if name.value not in ("Shell_TrayWnd","Shell_SecondaryTrayWnd"):
+            continue
+        z=w.RECT()
+        if visible(win) and user.GetWindowRect(win,c.byref(z)):
+            if z.left<=l and z.right>=r:
+                if z.top<=t<z.bottom: t=z.bottom
+                if z.top<b<=z.bottom: b=z.top
+            elif z.top<=t and z.bottom>=b:
+                if z.left<=l<z.right: l=z.right
+                if z.left<r<=z.right: r=z.left
+    return (l,t,r,b) if r>l and b>t else None
+
+
+def higher(hwnd):
+    current=hwnd
+    for _ in range(500):
+        current=user.GetWindow(current,3)
+        if not current:
+            return
+        yield current
+    raise RuntimeError("窗口层级变化，请切回游戏重试。")
 
 
 def client(hwnd):
@@ -101,6 +198,15 @@ def offset(rect, x, y):
     return l+x, t+y, r+x, b+y
 
 
+def covered_by(hwnd,area,other):
+    if not visible(other):
+        return False
+    l,t,r,b=area
+    rect=w.RECT()
+    return (user.GetWindowRect(other,c.byref(rect)) and rect.right>l and rect.bottom>t
+            and rect.left<r and rect.top<b and other in higher(hwnd))
+
+
 def clear_view(hwnd, area, overlay=None, *, practice=False):
     """Reject off-screen areas and any overlapping top-level windows above the target."""
     # An automated practice window can be started from a background terminal.
@@ -111,18 +217,14 @@ def clear_view(hwnd, area, overlay=None, *, practice=False):
     x,y,sx,sy = [user.GetSystemMetrics(i) for i in (76,77,78,79)]
     if not (x <= l < r <= x+sx and y <= t < b <= y+sy):
         return False
-    current = hwnd
-    for _ in range(500):
-        current = user.GetWindow(current, 3)  # GW_HWNDPREV
-        if not current:
-            return True
+    for current in higher(hwnd):
         if (current in overlay if isinstance(overlay,set) else current==overlay) or not visible(current):
             continue
         z = w.RECT()
         if user.GetWindowRect(current, c.byref(z)):
             if z.right > l and z.bottom > t and z.left < r and z.top < b:
                 return False
-    return False
+    return True
 
 
 @contextmanager
