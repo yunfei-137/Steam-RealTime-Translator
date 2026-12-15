@@ -114,7 +114,20 @@ ALIASES={
 TARGETS={"window":"窗户","door":"门","lock":"锁","fence":"围栏","car":"汽车"}
 
 
+DEVICES={
+    "radio":("台","收音机|无线电"),"generator":("台","发电机"),"engine":("台","发动机"),
+    "phone":("部","手机|电话"),"flashlight":("支","手电筒"),"car":("辆","汽车|车"),
+}
+WORKING_DEVICE=re.compile(r"\bworking ("+"|".join(DEVICES)+r")s?\b",re.I)
+
+
 def with_terms(source,result):
+    # A functioning device, not a job. Only correct a literal mistranslation
+    # when both the noun and its English modifier can be verified.
+    for match in WORKING_DEVICE.finditer(source):
+        unit,device=DEVICES[match[1].lower()]
+        result=re.sub(r"(一个)?工作("+device+r")",lambda m:
+                      ("一"+unit if m[1] else "")+"能用的"+m[2],result,count=1)
     for start,end,zh in spans(source):
         if zh in result:
             continue

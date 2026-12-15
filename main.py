@@ -641,7 +641,11 @@ class App:
             self.timeline.change("capture",now)
         self.tracking=True
         p=self.pipe
-        if self.shot is None and self.freeze!="pending" and now>=self.next_frame and p.ocr_started is None:
+        # A desktop read can cost another 50 ms. Render a completed translation
+        # before starting that read, then service the due capture on the next tick.
+        ready_text=p.batch is not None and not p.translate.results.empty()
+        if (self.shot is None and self.freeze!="pending" and now>=self.next_frame
+                and p.ocr_started is None and not ready_text):
             self.next_frame=now+p.sample_interval()
             before=time.perf_counter()
             pixels=d.capture(area).convert("L")
@@ -671,14 +675,15 @@ class App:
             l,t,r,b=area
             self.paint_count+=self.layers.update(p.outputs(),p.reserved(),(r-l,b-t),(l,t),
                                                 self.px.get(),self.alpha.get())
-        elif not p.dialogue.output:
+        elif not p.dialogue.shown():
             self.hide()
         else:
             state=p.dialogue
+            _,caption=state.shown()
             box=d.offset(state.reading.box,*self.region[:2])
-            key=(state.output,box,x,y,self.px.get(),self.alpha.get())
+            key=(caption,box,x,y,self.px.get(),self.alpha.get())
             if self.rendered!=key:
-                img,left,top=layout(state.output,box,self.size,self.reserve,*key[-2:])
+                img,left,top=layout(caption,box,self.size,self.reserve,*key[-2:])
                 self.overlay.show(img,x+left,y+top)
                 self.rendered=key
                 self.paint_count+=1
@@ -717,8 +722,15 @@ class App:
             self.timeline.change("error",time.perf_counter())
         finally:
             if not self.closed:
-                busy=self.pipe.batch is not None or self.pipe.ocr_started is not None
-                self.root.after(16 if busy else 32,self.tick)
+                self.root.after(self.poll_interval(),self.tick)
+
+    def poll_interval(self):
+        if not self.running or not self.tracking:
+            return 32
+        if self.pipe.ocr_started is None and self.shot is None and self.freeze!="pending":
+            due=max(1,round(1000*(self.next_frame-time.perf_counter())))
+            return min(10 if self.pipe.batch is not None else 24,due)
+        return 10
 
     def close(self):
         if self.closed:

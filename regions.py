@@ -15,15 +15,21 @@ def union(a,b):
     return min(a[0],b[0]),min(a[1],b[1]),max(a[2],b[2]),max(a[3],b[3])
 
 
+def normalize_punctuation(text):
+    """Join only observed marks, with no guesses about missing letters."""
+    text=re.sub(r"\s+([?.!,;:%\]}])",r"\1",text)
+    text=re.sub(r"([\[{])\s+",r"\1",text)
+    text=re.sub(r"(?<=[a-zA-Z])\s*['’]\s*(?=(?:m|d|ll|ve|re|s|t)\b)","'",text,flags=re.I)
+    return re.sub(r'"\s*([^"\n]+?)\s*"',r'"\1"',text)
+
+
 def split_lines(lines,scale,repairs=None):
     from engines import Reading
     blocks,obstacles=[],[]
     def emit(run,box):
         if not run:
             return
-        s=" ".join(run).strip()
-        s=re.sub(r"\s+([?.!,;:%\]}])",r"\1",s)
-        s=re.sub(r"([\[{])\s+",r"\1",s)
+        s=normalize_punctuation(" ".join(run).strip())
         # Do not submit a ticking clock with each new frame of a choice.
         s=re.sub(r"\s+\d{1,2}:\d{2}$","",s)
         if (len(re.findall('[A-Za-z]',s))<2 or
@@ -81,23 +87,36 @@ def split_lines(lines,scale,repairs=None):
             repairs.append(box)
 
     groups=[]
+    tails=[]
     for line in sorted(blocks,key=lambda v:(v.box[1],v.box[0])):
         l,t,r,b=line.box
         h=b-t
         for i in reversed(range(len(groups))):
             prev=groups[i]
-            a,u,c,v=prev.box
+            # Measure spacing from the immediately preceding row. A combined
+            # rectangle grows with each line and would absorb unrelated text.
+            a,u,c,v=tails[i]
             # Only join tight, aligned continuations. Never concatenate a list of choices.
             # Split subjects and auxiliary verbs lose negation when translated
             # independently. Only join closely aligned, lower-case continuations.
             fragment=re.fullmatch(r"(?:I|You|We|He|She|They|It|Do|Don['’]t|Can['’]t|Won['’]t)",prev.text,re.I)
-            if (0 <= t-v < .85*h and (abs(l-a)<h or abs(l+r-a-c)<2*h)
+            aligned=abs(l-a)<h or abs(l+r-a-c)<2*h
+            # A short lowercase auxiliary often has no ascenders, so its ink
+            # starts further down than the next line's normal cap height.
+            auxiliary=re.match(r"^(can|could|will|would|must|have|are|should|do|did)\b",line.text)
+            linker=re.search(r"\b(where|why|what|whether|because|unless|when|if|until|"
+                             r"before|after|while|that|how|think|said|told|asked|and|but|so)$",prev.text,re.I)
+            subject=linker and re.match(r"^(?:I(?:['’]\w+)?\s|[A-Z][a-z]+\s+[a-z])",line.text)
+            spacing=1.3 if auxiliary and abs(l-a)<h else (1.1 if linker else .9)
+            if (0 <= t-v < spacing*max(h,v-u) and aligned
                     and (len(prev.text)>16 or fragment) and not re.search(r"[.!?:;]$",prev.text)
-                    and re.match(r"[a-z]",line.text) and not re.match(r"^[\[\d•>-]",prev.text)):
+                    and (re.match(r"[a-z]",line.text) or subject) and not re.match(r"^[\[\d•>-]",prev.text)):
                 groups[i]=Reading(prev.text+" "+line.text,union(prev.box,line.box))
+                tails[i]=line.box
                 break
         else:
             groups.append(line)
+            tails.append(line.box)
     return Scene(tuple(groups),tuple(obstacles))
 
 

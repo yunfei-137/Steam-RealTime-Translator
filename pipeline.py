@@ -4,7 +4,7 @@ from queue import Queue, Empty
 from threading import Thread
 from time import perf_counter
 
-from engines import Recognizer, Translator, Reading, TOKEN, term, negative_clause
+from engines import Recognizer, Translator, Reading, TOKEN, term, negative_clause, dialogue_punctuation
 from vocabulary import item
 import re
 
@@ -114,6 +114,56 @@ def signature(s):
     return " ".join(s.casefold().replace("’","'").split()).rstrip(".,… ")
 
 
+def finished(text):
+    return bool(re.search(r"""(?<!\.)[.!?]["'’”)]*$""",text))
+
+
+# English function words at the end of a changing line are evidence that the
+# sentence is still being painted. This is not a delay for complete replies.
+DANGLING=re.compile(r"(?:[,….]|\b(?:a|an|the|and|or|to|of|your|my|we|they|he|she|I|"
+                     r"can|could|shall|should|would|will|must|have to|in|with|until|before|"
+                     r"because|if|that|but|our|some))$",re.I)
+LEAD=re.compile(r"^(?:i|you|we|she|he|they|it|the|if|that|this|there|do|did|are|"
+                r"where|why|what|when|can|could|would|will|how)\s+\S+(?:\s+\S+)?$",re.I)
+BOUNDARY=re.compile(r"[,;]\s+|\s+(?=(?:before|after|because|until|while|when|and|but|so|unless|if|"
+                    r"or\s+(?:they|we|she|he|you|I|it))\b)",re.I)
+INTRO=re.compile(r"^(?:well|hey|look|listen|okay|yeah|so),\s+",re.I)
+SPOKEN=re.compile(r"^(?:I|you|we|he|she|it|they|that|there)['’](?:m|s|d|ll|ve|re)\s+\w",re.I)
+REVERSAL=re.compile(r"\b(?:no|not|never|\w+n['’]t|cannot|instead|except|if|unless|rather)\b",re.I)
+BARE_AUX=re.compile(r"(?:I|we|you|he|she|they|it)\s+(?:have|had|has|do|did|does|"
+                    r"could|would|might|should|will|can|must)(?:n['’]t)?",re.I)
+CLAUSE_START=re.compile(r"^(?:I|you|we|he|she|it|they)\s+(?:\w+ed|can|could|must|might|"
+                        r"(?:do|does|did)n['’]t\s+have|"
+                        r"would|will|should|need|want|think|thought|have|has|know|see|"
+                        r"believe|feel|found|am|are|is|was|were)\b",re.I)
+
+
+def preview_clause(text,confirmed=None):
+    """Only an independent clause with an observed boundary, never a guessed next word."""
+    intro=INTRO.match(text)
+    offset=intro.end() if intro else 0
+    body=text[offset:]
+    def has_subject(clause):
+        return CLAUSE_START.match(clause) or SPOKEN.match(clause)
+    # The next sentence may itself be negative. Its polarity does not
+    # change a preceding complete sentence in the same growing caption.
+    first=re.match(r"([^.!?]+[.!?])\s+[A-Z]",body)
+    if (first and 4<=len(first[1].split())<=14 and has_subject(first[1])
+            and not re.search(r"\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|[A-Z])\.$",first[1])
+            and not TOKEN.search(first[1])):
+        return text[:offset+len(first[1])]
+    head=text[:offset]+BOUNDARY.split(body,maxsplit=1)[0]
+    # "to" alone is ambiguous. It may continue an already translated
+    # noun phrase, but should never trigger extra speculative model work.
+    if confirmed and text.startswith(confirmed) and re.match(r" to\b",text[len(confirmed):]):
+        head=confirmed
+    if (head==text or not 5<=len(head[offset:].split())<=14 or DANGLING.search(head)
+            or REVERSAL.search(text[len(head):]) or TOKEN.search(head)
+            or not has_subject(head[offset:])):
+        return None
+    return head
+
+
 def adjacent_row(a,b):
     """A possible reflow, considered only after matching all visible neighbours."""
     l,t,r,u=a
@@ -135,40 +185,90 @@ class Track(Dialogue):
     def update(self,value,now):
         self.missing=None
         old=self.reading
+        extending=False
         if old:
-            same=signature(value.text)==signature(old.text)
-            if same:
+            first,second=signature(old.text),signature(value.text)
+            if first==second:
+                self.observations+=1
                 self.candidate=None
+                if finished(value.text) and not finished(old.text):
+                    self.reading=value
+                    if self.output:
+                        self.output=dialogue_punctuation(value.text,self.output)
                 # Avoid repainting every time the OCR rectangle shifts a pixel.
                 if max(abs(a-b) for a,b in zip(old.box,value.box))>5:
-                    self.reading=Reading(old.text,value.box)
+                    self.reading=Reading(self.reading.text,value.box)
                 return
-            if self.output and self.candidate!=value.text:
+            # An extending caption is not a spelling correction. Let the final
+            # punctuation and the whole line bypass fragment suppression.
+            extending=bool(first and not finished(old.text) and
+                (second.startswith(first) or (len(first.split())>=3 and
+                 second.startswith(first.rsplit(" ",1)[0]+" ") and len(second)>len(first))))
+            if (self.output or self.requested is not None) and self.candidate!=value.text and not extending:
                 # Wait for a second observation of a likely single-letter OCR slip.
                 from difflib import SequenceMatcher
-                first,second=signature(old.text),signature(value.text)
                 shortened=(len(second)>=.55*len(first) and first.startswith(second+" ")
                            and not value.text.endswith((".","?","!")) and value.box[2]<old.box[2])
+                # A disappearing top row is different from the next speaker:
+                # the remaining words and their row must both belong to the old box.
+                l,t,r,b=value.box
+                x,y,z,v=old.box
+                partial=(len(first)>=40 and len(second.split())>=3 and v-y>1.35*(b-t)
+                         and l>=x-5 and r<=z+5 and (
+                         (first.endswith(" "+second) and abs(b-v)<=5
+                          and not re.search(r"[.?!]\s*$",first[:-len(second)])) or
+                         (first.startswith(second+" ") and abs(t-y)<=5 and not finished(value.text))))
                 crucial=r"\b(?:no|not|never|\w+n't|cannot|left|right|on|off|up|down|in|out)\b"
                 names=r"\b[A-Z][a-z]+\b"
                 if (len(old.text)>=12 and TOKEN.findall(value.text)==TOKEN.findall(old.text)
-                        and re.findall(names,old.text)==re.findall(names,value.text)
-                        and re.findall(crucial,first)==re.findall(crucial,second)
-                        and (shortened or SequenceMatcher(None,first,second).ratio()>.90)):
+                        and not (finished(value.text) and not finished(old.text))
+                        and (partial or re.findall(names,old.text)==re.findall(names,value.text))
+                        and (partial or re.findall(crucial,first)==re.findall(crucial,second))
+                        and (shortened or partial or SequenceMatcher(None,first,second).ratio()>.90)):
                     self.candidate=value.text
                     return
+        # Keep only an unchanged leading clause of this very utterance.
+        # Its ticket is independent from the full translation's generation.
+        preview=self.preview
+        preliminary=self.preliminary
+        if self.output and self.growing and extending and preview_clause(value.text,old.text)==old.text:
+            preview=(self.serial,old.text)
+            preliminary=self.output.rstrip("。.!！…")+"…"
+        keep=bool(preview and extending and preview_clause(value.text,preview[1])==preview[1])
         self.candidate=None
         self.failed=False
         self.read(value,now)
+        if keep:
+            self.preview=preview
+            self.preliminary=preliminary
+        self.growing=extending
+        self.observations=1
 
     def lost(self,now):
         if self.missing is None:
             self.missing=now
 
+    def retention(self):
+        # Reading comfort only while the original area is empty. Replacements,
+        # preview text, short prompts and session resets never gain this grace.
+        if (self.output and self.reading and len(self.reading.text)>=40
+                and (finished(self.reading.text) or self.observations>=2)):
+            return .285
+        return .225
+
     def reset(self):
         super().reset()
         self.missing=self.candidate=None
         self.failed=False
+        self.observations=0
+        self.growing=False
+        self.preview=self.preliminary=None
+
+    def shown(self):
+        if self.output:
+            return self.reading,self.output
+        if self.preliminary and not self.failed and self.missing is None:
+            return Reading(self.preview[1],self.reading.box),self.preliminary
 
 
 class Pipeline:
@@ -187,6 +287,7 @@ class Pipeline:
     def new_session(self):
         self.frames=self.ocr_count=self.translation_count=0
         self.returned=self.success=self.hits=self.discarded=self.direct=0
+        self.previews=0
         self.ocr_ms=self.translation_ms=0
         self.last_frame=None
         self.cache.clear()
@@ -246,25 +347,37 @@ class Pipeline:
             return .12
         return max(.065,min(.12,self.ocr_ms*.0012))
 
-    @staticmethod
-    def due(track,now):
+    def due(self,track,now):
         text=track.reading.text
-        if text.endswith((".","!","?")) and not text.endswith(".."):
+        if finished(text):
             return True
-        fragment=re.search(r"(?:[,….]|\b(?:a|an|the|and|or|to|of|your|my))$",text,re.I)
-        return now-track.since >= (.115 if fragment else .045)
+        age=now-track.since
+        if BARE_AUX.fullmatch(text):
+            # "We have" often repeats while the next word is being painted.
+            # A complete short reply with punctuation bypasses this check above.
+            return track.observations>=3 or age>=.36
+        if track.growing or DANGLING.search(text) or LEAD.fullmatch(text):
+            # An unchanged follow-up frame is enough to confirm a caption even
+            # when the game uses no end punctuation. A single-frame probe has
+            # no follow-up, so keep a bounded fallback for it.
+            if track.growing:
+                return (track.observations>=3 or
+                        (age>=.19 and (track.observations>=2 or self.reused)) or age>=.32)
+            return track.observations>=2 or self.reused or age>=.24
+        return age>=.045
 
     def live(self):
         return self.tracks if self.global_mode else {0:self.dialogue}
 
     def outputs(self):
-        return [(i,t.reading,t.output) for i,t in self.live().items() if t.output]
+        return [(i,*display) for i,t in self.live().items() if (display:=t.shown())]
 
     def reserved(self):
         return tuple(t.reading.box for t in self.live().values() if t.reading)+self.obstacles
 
     def observe(self,value,now):
         self.returned+=1
+        self.reused=False
         self.blocks=len(value.blocks) if self.global_mode else int(value is not None)
         self.filtered=len(value.obstacles) if self.global_mode else 0
         if not self.global_mode:
@@ -345,7 +458,7 @@ class Pipeline:
             raise RuntimeError("识别超时，请缩小选区后继续。")
         live=self.live()
         for i,t in list(live.items()):
-            if t.missing is not None and now-t.missing>=.225 and (
+            if t.missing is not None and now-t.missing>=t.retention() and (
                     self.ocr_started is None or now-t.missing>=.34):
                 t.reset()
                 if self.global_mode:
@@ -366,9 +479,13 @@ class Pipeline:
                 self.success+=int(bool(output))
                 for i,version in tickets:
                     t=live.get(i)
-                    if t and version==t.serial:
+                    if isinstance(version,tuple) and t and t.preview==version and not t.output:
                         if output:
-                            t.accept(version,output)
+                            t.preliminary=output.rstrip("。.!！…")+"…"
+                            self.previews+=1
+                    elif t and version==t.serial:
+                        if output:
+                            t.accept(version,dialogue_punctuation(t.reading.text,output))
                         else:
                             t.failed=True
                             t.requested=None
@@ -393,10 +510,20 @@ class Pipeline:
                 t.output=match
                 self.direct+=1
             elif (self.batch is None and (len(pending)<8 or text in pending)
-                  and self.ocr_started is None and
-                  self.due(t,now)):
+                  and self.ocr_started is None and self.due(t,now)):
                 t.requested=now
                 pending.setdefault(text,[]).append((i,t.serial))
+        if not pending and self.batch is None and self.ocr_started is None:
+            # One speculative clause at most. Completed rows always go first.
+            for i,t in live.items():
+                if (not t.growing or t.preview or t.output or t.failed or t.missing is not None
+                        or not t.reading or finished(t.reading.text) or t.requested is not None):
+                    continue
+                head=preview_clause(t.reading.text)
+                if head:
+                    t.preview=(t.serial,head)
+                    pending[head]=[(i,t.preview)]
+                    break
         if pending:
             self.batch=now
             self.translation_count+=len(pending)

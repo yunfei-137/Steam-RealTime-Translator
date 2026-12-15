@@ -1,0 +1,252 @@
+{
+  "target": "The Walking Dead",
+  "mode": "passive",
+  "columns": [
+    "elapsed_s",
+    "stage",
+    "frames",
+    "ocr_returned",
+    "translation_success",
+    "active_layers",
+    "paints"
+  ],
+  "samples": [
+    [
+      0.0,
+      "ocr",
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      5.0,
+      "live",
+      31,
+      30,
+      24,
+      1,
+      18
+    ],
+    [
+      10.0,
+      "empty",
+      62,
+      62,
+      39,
+      0,
+      30
+    ],
+    [
+      15.1,
+      "live",
+      94,
+      93,
+      56,
+      2,
+      38
+    ],
+    [
+      20.1,
+      "live",
+      123,
+      123,
+      71,
+      2,
+      54
+    ],
+    [
+      25.1,
+      "translate",
+      149,
+      148,
+      77,
+      0,
+      65
+    ],
+    [
+      30.1,
+      "live",
+      181,
+      180,
+      95,
+      1,
+      72
+    ],
+    [
+      35.1,
+      "live",
+      207,
+      206,
+      109,
+      1,
+      87
+    ],
+    [
+      40.1,
+      "live",
+      234,
+      233,
+      119,
+      1,
+      96
+    ],
+    [
+      45.2,
+      "translate",
+      266,
+      265,
+      141,
+      0,
+      112
+    ],
+    [
+      50.2,
+      "live",
+      297,
+      297,
+      158,
+      1,
+      123
+    ],
+    [
+      55.2,
+      "translate",
+      331,
+      330,
+      176,
+      0,
+      132
+    ]
+  ],
+  "summary": {
+    "longest_active_s": 59.99,
+    "first_layer_s": 0.444,
+    "stream": {
+      "transitions": {
+        "no_lower_text": 82,
+        "appeared": 29,
+        "multiple_rows": 122,
+        "complete_mark": 71,
+        "long": 131,
+        "translated_lower": 128,
+        "queued": 216,
+        "different": 35,
+        "similar": 129,
+        "same": 52,
+        "prefix_grew": 29,
+        "prefix_shrank": 2
+      },
+      "length_count_median_p95": [
+        276,
+        36.5,
+        114
+      ],
+      "batch_count_median_p95_ms": [
+        154,
+        151.2,
+        398.8
+      ],
+      "discarded": 77,
+      "requests": 186
+    },
+    "frames": 358,
+    "peak": 4,
+    "peak_lower": 4,
+    "layer_overlap_samples": 0,
+    "reserved_overlap_samples": 0,
+    "capture_count_median_p95_ms": [
+      358,
+      48.5,
+      56.2
+    ],
+    "ocr_count_median_p95_ms": [
+      357,
+      83.4,
+      135.3
+    ],
+    "direct": 0,
+    "cache": 15,
+    "model": 185,
+    "visible_in_bounds": true,
+    "nonempty_to_empty": 61,
+    "gaps": {
+      "started": 61,
+      "initial_state": {
+        "translate": 47,
+        "empty": 12,
+        "stable": 2
+      },
+      "same_text_return": 2,
+      "other_text_return": 59,
+      "interrupted": 0,
+      "unfinished": 0,
+      "completed_gap_ms": [
+        107.8,
+        259.8,
+        145.4,
+        308.2,
+        372.1,
+        169.0,
+        396.4,
+        134.5,
+        1038.8,
+        77.3,
+        143.6,
+        112.0,
+        135.6,
+        52.8,
+        108.9,
+        107.6,
+        145.1,
+        443.7,
+        162.4,
+        712.7,
+        129.5,
+        1290.3,
+        108.7,
+        140.9,
+        1600.3,
+        424.5,
+        1020.1,
+        485.2,
+        82.7,
+        164.1,
+        116.9,
+        83.9,
+        2200.4,
+        76.7,
+        111.8,
+        115.5,
+        187.1,
+        2094.2,
+        432.2,
+        162.4,
+        386.0,
+        108.6,
+        276.4,
+        746.2,
+        371.9,
+        118.4,
+        138.5,
+        28.4,
+        80.6,
+        498.6,
+        773.5,
+        269.1,
+        267.4,
+        110.4,
+        563.4,
+        347.5,
+        579.4,
+        908.4,
+        109.8,
+        75.8,
+        139.6
+      ]
+    },
+    "paints": 142,
+    "hud": true
+  }
+}

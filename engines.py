@@ -20,6 +20,7 @@ class Reading:
 
 
 def combine(lines, scale):
+    from regions import normalize_punctuation
     # The user selects one dialogue block, not a whole menu.
     lines = [line for line in lines if line.text.strip() and len(line.words)]
     if not lines:
@@ -29,7 +30,7 @@ def combine(lines, scale):
            max(w.x+w.width for w in words), max(w.y+w.height for w in words))
     text = " ".join(" ".join(line.text.split()) for line in lines)
     text = re.sub(r"\[\s*([a-zA-Z0-9+ ]{1,16}?)\s*\]", r"[\1]", text)
-    text = re.sub(r"\s+([.?!,;:])", r"\1", text)
+    text = normalize_punctuation(text)
     return Reading(fix_key(text), tuple(round(n/scale) for n in box)) if re.search("[a-zA-Z]", text) else None
 
 
@@ -110,6 +111,22 @@ class Recognizer:
 
     def __call__(self, image):
         return asyncio.run(self.read(image))
+
+
+def dialogue_punctuation(body,zh):
+    if not re.search("[一-鿿]",zh):
+        return zh
+    # Recover one missing comma only where the model left a single clause gap.
+    gap=r"(?<=[一-鿿])\s+(?=[一-鿿])"
+    if (len(re.findall(r",\s+[A-Za-z]",body))==1 and not re.search("[，,。；？！]",zh[:-1])
+            and len(re.findall(gap,zh))==1):
+        zh=re.sub(gap,"，",zh)
+    match=re.search(r"(\.{3,}|…+|[!?]+|(?<!\.)\.)$",body)
+    if not match or not re.search(r"[一-鿿0-9。.!?！？…]$",zh):
+        return zh
+    mark=match[1]
+    ending="……" if "…" in mark or "..." in mark else mark.translate(str.maketrans(".!?","。！？"))
+    return zh.rstrip(" 。.!?！？…")+ending
 
 
 TOKEN = re.compile(r"\[[^\]\n]{1,32}\]|\{[^{}\n]{1,50}\}|%(?:\d+\$)?[-+.\d]*[sdif]|"
@@ -214,18 +231,27 @@ class Translator:
 
         self.words=glossary()
 
-    def infer(self, texts):
+    def infer(self, texts, *, isolate=False):
         pieces=[self.tokenizer.encode(t,out_type=str) for t in texts]
         if any(len(p)>240 for p in pieces):
             raise RuntimeError("文字过多，请缩小框选范围。")
-        result=self.model.translate_batch(pieces,beam_size=4,max_decoding_length=300,
+        # Guard against pathological repetition. Retry legitimate long outputs
+        # with the original budget rather than silently truncating a sentence.
+        limit=min(300,max(40,max(map(len,pieces))*3+12))
+        result=self.model.translate_batch(pieces,beam_size=4,max_decoding_length=limit,
                                           no_repeat_ngram_size=4)
         outputs=[]
-        for r in result:
-            text="".join(r.hypotheses[0]).replace("▁"," ").strip()
-            if not text or "<unk>" in text:
+        for tokens,r in zip(pieces,result):
+            decoded=r.hypotheses[0]
+            if len(decoded)>=limit and len(set(decoded))>len(decoded)*.35 and limit<300:
+                decoded=self.model.translate_batch([tokens],beam_size=4,max_decoding_length=300,
+                                                   no_repeat_ngram_size=4)[0].hypotheses[0]
+            text="".join(decoded).replace("▁"," ").strip()
+            invalid=(not text or "<unk>" in text or len(decoded)>=300 or
+                     (len(decoded)>=limit and len(set(decoded))<=len(decoded)*.35))
+            if invalid and not isolate:
                 raise RuntimeError("未获得有效翻译，请重新框选。")
-            outputs.append(re.sub(r"\.$","。",text))
+            outputs.append(None if invalid else re.sub(r"\.$","。",text))
         return outputs
 
     def translate(self,text):
@@ -246,6 +272,16 @@ class Translator:
         source,mapping=protected(body)
         order=False
         feed=re.sub(r"\b(battery is|batteries are) dead\b",r"\1 out of power",source,flags=re.I)
+        # Distinguish embedded questions from hypothetical conditions, and
+        # physical return with a group from other meanings of "get back".
+        feed=re.sub(r"\b(need(?:s)? to know) if\b",r"\1 whether",feed,flags=re.I)
+        feed=re.sub(r"\bgets back with (?=the (?:others|group|team|kids)\b)",
+                    "returns with ",feed,flags=re.I)
+        # Water motion in a river/flood context refers to level, not physical falling.
+        if re.search(r"\b(?:flood|river|creek|lake|tide)\b",source,re.I):
+            feed=re.sub(r"\bwater goes (down|up)\b",
+                        lambda m:"water level "+("falls" if m[1].lower()=="down" else "rises"),
+                        feed,flags=re.I)
         # Resolve common ambiguities before inference. Leave preference
         # questions ("What does X like?") and negated directions untouched.
         if re.fullmatch(r"What(?:'s| is) (?:everyone|everybody|he|she|it|the .+?) like(?: [^?]+)?\?",source,re.I):
@@ -305,17 +341,20 @@ class Translator:
                 result.casefold().strip(" !?.。！？")==body.casefold().strip(" !?.。！？")
                 and not re.fullmatch(r"(?:[A-Z]{2,5}|Steam|\[[^\]]+\])",body)):
             raise RuntimeError("未获得有效翻译，请重新框选。")
-        return prefix+result
+        return prefix+dialogue_punctuation(body,result)
 
-    def resolved(self,feed,meta,value):
+    def resolved(self,feed,meta,value,*,tried=False):
         try:
+            if tried and not value:
+                raise RuntimeError("未获得有效翻译，请重新框选。")
             return self.finish(value or self.translate(feed),meta)
         except RuntimeError:
             # One bounded second attempt. Do not cache an English echo as a success.
             retry=feed.rstrip(" .!?")
             if not retry:
                 raise
-            retry+=("." if feed.endswith(("!","?")) or feed==retry else "!")
+            if feed==retry:
+                retry+="."
             return self.finish(self.translate(retry),meta)
 
     def __call__(self,text):
@@ -339,12 +378,12 @@ class Translator:
                     pass
         if work:
             try:
-                values=self.infer([w[1] for w in work])
+                values=self.infer([w[1] for w in work],isolate=True)
             except RuntimeError:
                 values=[None]*len(work)
             for (i,feed,meta),value in zip(work,values):
                 try:
-                    out[i]=self.resolved(feed,meta,value)
+                    out[i]=self.resolved(feed,meta,value,tried=True)
                 except RuntimeError:
                     pass
         return out

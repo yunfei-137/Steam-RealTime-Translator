@@ -96,7 +96,10 @@ def arrange(items,reserved,size,px,alpha,previous=None):
         if i in previous:
             old,box,style=previous[i]
             img,x,y=old
-            if box==reading.box and style==(text,px,alpha) and fits(x,y,img):
+            l,t,r,b=reading.box
+            a,u,c,v=box
+            anchored=(abs(b-v)<=5 and min(abs(l-a),abs(l+r-a-c)/2)<=6)
+            if anchored and style==(text,px,alpha) and fits(x,y,img):
                 out[i]=old
     for i,reading,text in items:
         if i in out:

@@ -1,0 +1,414 @@
+{
+  "counts": {
+    "n": 40,
+    "ocr": 40,
+    "translated": 40,
+    "visible_plan": 40
+  },
+  "rows": [
+    {
+      "source": "Spark Plug",
+      "raw": "Spark Plug",
+      "zh": "火花塞",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] SPARK PLUG",
+      "raw": "[E] SPARK PLUG",
+      "zh": "[E] 火花塞",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Fire Hydrant",
+      "raw": "Fire Hydrant",
+      "zh": "消防栓",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] FIRE HYDRANT",
+      "raw": "[E] FIRE HYDRANT",
+      "zh": "[E] 消防栓",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Wrench",
+      "raw": "Wrench",
+      "zh": "扳手",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] WRENCH",
+      "raw": "[E] WRENCH",
+      "zh": "[E] 扳手",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Screwdriver",
+      "raw": "Screwdriver",
+      "zh": "螺丝刀",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] SCREWDRIVER",
+      "raw": "[E] SCREWDRIVER",
+      "zh": "[E] 螺丝刀",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Jumper Cables",
+      "raw": "Jumper Cables",
+      "zh": "搭电线",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] JUMPER CABLES",
+      "raw": "[E] JUMPER CABLES",
+      "zh": "[E] 搭电线",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Car Battery",
+      "raw": "Car Battery",
+      "zh": "汽车电瓶",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] CAR BATTERY",
+      "raw": "[E] CAR BATTERY",
+      "zh": "[E] 汽车电瓶",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Engine",
+      "raw": "Engine",
+      "zh": "发动机",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] ENGINE",
+      "raw": "[E] ENGINE",
+      "zh": "[E] 发动机",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Flashlight",
+      "raw": "Flashlight",
+      "zh": "手电筒",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] FLASHLIGHT",
+      "raw": "[E] FLASHLIGHT",
+      "zh": "[E] 手电筒",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Car Keys",
+      "raw": "Car Keys",
+      "zh": "车钥匙",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] CAR KEYS",
+      "raw": "[E] CAR KEYS",
+      "zh": "[E] 车钥匙",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Fuel Tank",
+      "raw": "Fuel Tank",
+      "zh": "油箱",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] FUEL TANK",
+      "raw": "[E] FUEL TANK",
+      "zh": "[E] 油箱",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Generator",
+      "raw": "Generator",
+      "zh": "发电机",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] GENERATOR",
+      "raw": "[E] GENERATOR",
+      "zh": "[E] 发电机",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "First Aid Kit",
+      "raw": "First Aid Kit",
+      "zh": "急救包",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] FIRST AID KIT",
+      "raw": "[E] FIRST AID KIT",
+      "zh": "[E] 急救包",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Walkie-Talkie",
+      "raw": "Walkie-Talkie",
+      "zh": "对讲机",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] WALKIE-TALKIE",
+      "raw": "[E] WALKIE-TALKIE",
+      "zh": "[E] 对讲机",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Backpack",
+      "raw": "Backpack",
+      "zh": "背包",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] BACKPACK",
+      "raw": "[E] BACKPACK",
+      "zh": "[E] 背包",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Padlock",
+      "raw": "Padlock",
+      "zh": "挂锁",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] PADLOCK",
+      "raw": "[E] PADLOCK",
+      "zh": "[E] 挂锁",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Fuse Box",
+      "raw": "Fuse Box",
+      "zh": "保险丝盒",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] FUSE BOX",
+      "raw": "[E] FUSE BOX",
+      "zh": "[E] 保险丝盒",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Spare Tire",
+      "raw": "Spare Tire",
+      "zh": "备胎",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] SPARE TIRE",
+      "raw": "[E] SPARE TIRE",
+      "zh": "[E] 备胎",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Toolbox",
+      "raw": "Toolbox",
+      "zh": "工具箱",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] TOOLBOX",
+      "raw": "[E] TOOLBOX",
+      "zh": "[E] 工具箱",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Bandage",
+      "raw": "Bandage",
+      "zh": "绷带",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] BANDAGE",
+      "raw": "[E] BANDAGE",
+      "zh": "[E] 绷带",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "Water Bottle",
+      "raw": "Water Bottle",
+      "zh": "水瓶",
+      "read": true,
+      "correct": true,
+      "planned": true
+    },
+    {
+      "source": "[E] WATER BOTTLE",
+      "raw": "[E] WATER BOTTLE",
+      "zh": "[E] 水瓶",
+      "read": true,
+      "correct": true,
+      "planned": true
+    }
+  ],
+  "review": [
+    [
+      "She left the spare tire by the well.",
+      "她把备胎丢在井边了"
+    ],
+    [
+      "I found the bandage in the car.",
+      "我在车里找到绷带了"
+    ],
+    [
+      "Did he bring the toolbox?",
+      "他带工具箱了吗？"
+    ],
+    [
+      "They forgot the flashlight.",
+      "他们忘了手电筒"
+    ],
+    [
+      "The generator is broken.",
+      "发电机坏了"
+    ],
+    [
+      "We cannot leave the backpack here.",
+      "我们不能把背包留在这"
+    ],
+    [
+      "Your car battery is dead.",
+      "你的汽车电瓶没电了"
+    ],
+    [
+      "There is a water bottle on the table.",
+      "桌上有个水瓶"
+    ],
+    [
+      "Kenny: Where did you put the car keys?",
+      "Kenny：你把车钥匙放哪儿了？"
+    ],
+    [
+      "Please give her the screwdriver.",
+      "请给她螺丝刀。"
+    ]
+  ],
+  "holdout": [
+    [
+      "Do you still have my flashlight?",
+      "你还有我的手电筒吗？"
+    ],
+    [
+      "The gate is open.",
+      "门已开。"
+    ],
+    [
+      "I can't find the car keys.",
+      "我找不到车钥匙了"
+    ],
+    [
+      "We left our water bottles at the motel.",
+      "我们把水瓶留在了汽车旅馆"
+    ],
+    [
+      "She needs a new spark plug.",
+      "她需要一个新的火花塞。"
+    ],
+    [
+      "Check the generator before we go.",
+      "检查发电机 在我们走之前。"
+    ],
+    [
+      "Have you seen a first aid kit?",
+      "你见过急救箱吗？"
+    ],
+    [
+      "Lee: Is the train station far from here?",
+      "Lee：火车站离这里很远吗？"
+    ],
+    [
+      "There are two ladders by the barn.",
+      "谷仓旁边有两个梯子。"
+    ],
+    [
+      "Don't touch the fuse box.",
+      "不要碰保险丝盒。"
+    ]
+  ]
+}
