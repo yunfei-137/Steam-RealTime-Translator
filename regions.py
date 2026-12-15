@@ -2,6 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 import re
+from vocabulary import fix_key
 
 
 @dataclass(frozen=True)
@@ -29,7 +30,7 @@ def split_lines(lines,scale,repairs=None):
                 re.fullmatch(r"[\[\(]?\w{1,2}[\]\)]?",s) and s.lower() not in {"go","no","on","ok","up","do","ui","aa","rv"}):
             obstacles.append(box)
         else:
-            blocks.append(Reading(s,box))
+            blocks.append(Reading(fix_key(s),box))
 
     # Retain short words until same-baseline fragments have been reassembled.
     # WinRT can return each word of a coloured subtitle as a different line.
@@ -87,8 +88,11 @@ def split_lines(lines,scale,repairs=None):
             prev=groups[i]
             a,u,c,v=prev.box
             # Only join tight, aligned continuations. Never concatenate a list of choices.
+            # Split subjects and auxiliary verbs lose negation when translated
+            # independently. Only join closely aligned, lower-case continuations.
+            fragment=re.fullmatch(r"(?:I|You|We|He|She|They|It|Do|Don['’]t|Can['’]t|Won['’]t)",prev.text,re.I)
             if (0 <= t-v < .85*h and (abs(l-a)<h or abs(l+r-a-c)<2*h)
-                    and len(prev.text)>16 and not re.search(r"[.!?:;]$",prev.text)
+                    and (len(prev.text)>16 or fragment) and not re.search(r"[.!?:;]$",prev.text)
                     and re.match(r"[a-z]",line.text) and not re.match(r"^[\[\d•>-]",prev.text)):
                 groups[i]=Reading(prev.text+" "+line.text,union(prev.box,line.box))
                 break

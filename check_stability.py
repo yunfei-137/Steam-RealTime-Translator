@@ -46,7 +46,7 @@ def run(duration=30):
         print("sampled",samples,"missing",holes,"moved",changes,"changed",mismatches,flush=True)
         data=dict(elapsed=round(clock()-start,2),samples=samples,frames=p.frames,ocr=p.returned,
                   holes=holes,moved=changes,wrong=mismatches)
-        Path("reports/v12-stability.json").write_text(json.dumps(data,indent=2)+"\n",encoding="utf8")
+        Path("reports/v21-stability.json").write_text(json.dumps(data,indent=2)+"\n",encoding="utf8")
         assert not (holes or changes or mismatches)
     finally:
         p.close()

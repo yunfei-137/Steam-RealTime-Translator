@@ -126,6 +126,7 @@ class Layers:
         self.spare=[]
         self.previous={}
         self.drawn={}
+        self.rects={}
         self.signature=None
 
     def handles(self):
@@ -139,6 +140,7 @@ class Layers:
         else:
             layer.close()
         self.drawn.pop(i,None)
+        self.rects.pop(i,None)
 
     def update(self,items,reserved,size,origin,px,alpha):
         key=(tuple(items),reserved,size,origin,px,alpha)
@@ -147,7 +149,8 @@ class Layers:
         plans=arrange(items,reserved,size,px,alpha,self.previous)
         for i in self.windows.keys()-plans.keys():
             self.release(i)
-        self.previous={}
+        pending={}
+        next_layout={}
         count=0
         for i,reading,text in items:
             if i not in plans:
@@ -155,12 +158,30 @@ class Layers:
             image,x,y=plans[i]
             if i not in self.windows:
                 self.windows[i]=self.spare.pop() if self.spare else d.Overlay()
-            target=(id(image),x+origin[0],y+origin[1])
+            x,y=x+origin[0],y+origin[1]
+            target=(id(image),x,y)
             if target!=self.drawn.get(i):
-                self.windows[i].show(image,*target[1:])
-                self.drawn[i]=target
-                count+=1
-            self.previous[i]=(plans[i],reading.box,(text,px,alpha))
+                pending[i]=(target,(x,y,x+image.width,y+image.height))
+            next_layout[i]=(plans[i],reading.box,(text,px,alpha))
+        # Even when both layouts fit, moving one panel through a neighbour's
+        # previous position can briefly show both. Vacate destinations first.
+        while pending:
+            for i,(target,rect) in pending.items():
+                if not any(j!=i and intersects(rect,old) for j,old in self.rects.items()):
+                    break
+            else:
+                # A cycle (such as a swap): hide one participant only.
+                j=next(k for k in pending if k in self.rects)
+                self.windows[j].hide()
+                self.rects.pop(j)
+                self.drawn.pop(j,None)
+                continue
+            self.windows[i].show(plans[i][0],*target[1:])
+            self.drawn[i]=target
+            self.rects[i]=rect
+            count+=1
+            del pending[i]
+        self.previous=next_layout
         self.signature=key
         return count
 

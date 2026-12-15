@@ -1,17 +1,19 @@
-# Steam实时翻译工具 · 映词 v2
+# Steam实时翻译工具 · 映词 v2.1 本地体验版
 
 在 Windows 上选择一个游戏窗口，点击 **开始全局翻译**。映词在本机识别英文，将简体中文放在对应原文旁边。一次可以翻译多处对白、选项和菜单。无需账号或翻译 API 密钥。
 
-**[下载 v2 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2/Yingci-v2-Windows.zip)** · [v2 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2) · [v1.1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
+**[回退到 v2 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2/Yingci-v2-Windows.zip)** · [v2 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2) · [v1.1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
 
-**首次使用**　下载并完整解压 Windows 源码包，按[第一次安装](#第一次安装)配置 Python 3.12 和本地模型。以后双击「启动翻译.cmd」即可。运行时可断网。
+**使用本地新版**　退出所有旧版映词，双击当前项目的「启动翻译.cmd」，核对标题为「映词 v2.1」。已有 v2 环境可直接复用，模型和依赖没有改变。v2.1 暂未公开，上方链接提供旧版。新机器请先按[第一次安装](#第一次安装)配置 Python 3.12 和本地模型。
+
+**快速检查**　让英文保持可见。中文应该紧邻当前句，换人讲话时上一句应退出，几条同时出现的选项各自保留。遇到漏译，在游戏前台按 Ctrl + F10，随后切回映词点「查看单帧」。检查是否读对英文、按键和物品名。如果英文正确但中文不合适，可只反馈该短词和对应译文。若面板显示已有图层却看不到中文，先用 Ctrl + F9 测试蒙版。无需上传游戏截图。
 
 **兼容性**　《The Walking Dead》已有玩家实测反馈，全屏时能看到实时双语蒙版。具体全屏模式未确认，建议优先用无边框全屏。快速换句可能漏译、闪烁或重叠，短物品名称有时误译或保留英文。游戏拒绝布局切换时请手动选择 ENG。
 
-## 第一次启动 v2
+## 第一次启动 v2.1
 
 1. 退出旧版映词。在游戏里开启英文字幕。先把游戏设为**窗口化**，尽量选择与显示器相同的宽高比。若游戏已有无边框选项，可直接选它。
-2. 双击本目录的 **启动翻译.cmd**。等右上角显示「离线引擎就绪」，点刷新，选 **Telltale Games · WalkingDead101.exe**，核对进程名。已有 v1.1 环境可以直接复用。
+2. 双击本目录的 **启动翻译.cmd**。等右上角显示「离线引擎就绪」，点刷新，选 **Telltale Games · WalkingDead101.exe**，核对进程名。若游戏进程名不同，请核对实际窗口后选择。
 3. 保持 **全局自动识别**。需要铺满屏幕时，点 **无边框全屏**。原本已是无边框则跳过。希望看到实时工作状态，可先勾选「游戏内状态条」。
 4. 点 **开始全局翻译**。面板收起后若游戏没有回到前台，按 Alt + Tab 切回。英文保留在原位，中文优先贴在下方或排成一列。切出会停采并隐藏译文，切回自动继续。
 5. 需要恢复时，从任务栏打开映词，选回同一个窗口，点 **还原窗口**。正在运行的全局翻译在窗口切换成功后自动继续。原先已暂停的保持暂停，手动模式需重新框选。正常退出会尝试还原本次调整过的窗口。异常退出后，重新打开映词并选回原进程的同一窗口，可点还原。原窗口已关闭时不会把旧记录套用到新进程。
@@ -27,12 +29,12 @@
 
 1. 在 Windows 11 x64 上安装 [Python 3.12 x64](https://www.python.org/downloads/windows/)，保留 Tcl/Tk 和 Python Launcher。安装时可勾选将 Python 加入 PATH。
 2. 在「设置 → 时间和语言 → 语言和区域」里添加英语（美国）。如识别引擎无法加载，检查语言选项的基本键入和英语 OCR 组件，必要时请设备管理员安装。
-3. 下载本页的 v2 Windows 源码包，**完整解压到一个新文件夹**。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
+3. 在当前本地 v2.1 文件夹操作。若使用独立下载的 v2 压缩包，请先完整解压。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
 4. 双击「启动翻译.cmd」。右上角出现「离线引擎就绪」即可使用。以后只需启动这一个脚本，首次安装后允许断网使用。
 
 从旧版升级时请把两个版本解压到不同文件夹，各自安装，保留原目录。可把已下载的 `models/translate-en_zh-1_9.argosmodel` 复制到新版同名位置复用，安装脚本会重新校验。切换版本前先退出映词，避免快捷键冲突。
 
-如需回退，退出 v2，打开保留的旧版目录或[下载 v1.1 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v1.1/Yingci-v1.1-Windows.zip)，在独立文件夹中安装。调整过无边框窗口时请先点击「还原窗口」。
+如需回退，退出 v2.1，打开保留的 v2 目录或[下载 v2 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2/Yingci-v2-Windows.zip)，在独立文件夹中安装。调整过无边框窗口时请先点击「还原窗口」。
 
 ## 一分钟试用
 
@@ -61,7 +63,7 @@
 | 黑屏或只有音频 | 切到普通窗口模式。持续黑屏会停止本轮，不尝试绕过捕获限制。 |
 | 漏字、闪烁、错位 | 增大游戏英文字号，使用高对比背景。过密的文字可能没有空位，尝试缩小译文字号或手动框选。 |
 | 文字太密、有译文没显示 | 映词会避开识别出的原文与数字。没有合适空间时宁可少显示，并在面板提示。 |
-| 译名或语气不合适 | [术语表](glossary.json) 按整块英文忽略大小写匹配。可按已有格式增补菜单词条后重开。请保留 JSON 格式。 |
+| 译名或语气不合适 | [菜单词表](glossary.json) 和[物品词表](items.json) 分开维护。可按现有格式增补明确物品名，保存 UTF-8 后退出重开。写小写完整英文词组，例如 spark plug 对应火花塞，避免只填 plug。复杂句仍可能误译。 |
 | 窗口变大或变小 | 全局模式自动重新定位，手动模式需重新框选。 |
 | 快捷键被占用 | 退出其他实例，或使用面板的暂停和继续按钮。 |
 | 依赖、模型或识别失败 | 重新运行安装脚本。请求超时后先尝试小区域翻译，必要时重启映词。 |
@@ -74,6 +76,8 @@
 
 ## 变化和验证
 
+v2.1 针对快速对白缩短了完整短句的等待，对疑似没说完的片段保留复核。已确认换句时复用原图层，独立选项继续分别显示。按键、物品与常用动作可以本地直译。复杂句仍交给离线模型，短时间切页、模糊小字和陌生术语仍有误读风险。对照数据、复跑方法和实机情况见 [开发记录](进度.md)。
+
 v2 将原本地体验版 v1.2 作为公开版本发布。测试脚本与历史报告沿用 v12 文件名。相比 v1.1，v2 增加可还原的无边框、可选英文布局、分组快捷键、菜单词条直译、缺失值避让与断句复核。v1.1 增加可见区域裁剪、进程校验、滚轮误切防护、同一行碎片复识别、紧凑选项对齐及诊断。v0 只识别一个框选区。v1 默认识别全窗口，分开追踪、翻译和布置文字块。短时漏读不会立即清空已显示译文。实际换句、撤销和迟到请求按各块独立处理。局部数字变化、重复文字和已缓存内容可少做重复工作。密集布局、动态背景和复杂对白仍可能出错。
 
 退出其他映词实例，在项目目录的 PowerShell 运行以下命令。桌面自检需保持练习场在前台，持续约几十秒，自动关闭。报告只含自制样本。自检可能替换同名的本地测试输出。
@@ -81,6 +85,8 @@ v2 将原本地体验版 v1.2 作为公开版本发布。测试脚本与历史�
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 .\.venv\Scripts\python.exe bench_v12.py
+.\.venv\Scripts\python.exe bench_v21.py v21-local-replay
+.\.venv\Scripts\python.exe bench_terms.py v21-local-terms
 .\.venv\Scripts\python.exe check_stability.py
 .\.venv\Scripts\python.exe demo.py --probe
 .\启动翻译.cmd --check
@@ -89,6 +95,6 @@ v2 将原本地体验版 v1.2 作为公开版本发布。测试脚本与历史�
 .\.venv\Scripts\python.exe check_diagnostics.py
 ```
 
-原图未随包分发。可选截图用例在缺少 .local/sample-1.png 和 .local/sample-2.png 时会标为跳过，也可通过 YINGCI_SAMPLE_1、YINGCI_SAMPLE_2 指定本地路径。单独实测游戏可运行 `.\.venv\Scripts\python.exe check_game.py` 后切回游戏。只匹配一个运行中的 WalkingDead101.exe，不抢焦点，不操作角色，60 秒后自动退出并在控制台打印计数。请先退出其他映词实例。
+原图未随包分发。可选截图用例在缺少 .local/sample-1.png 和 .local/sample-2.png 时会标为跳过，也可通过 YINGCI_SAMPLE_1、YINGCI_SAMPLE_2 指定本地路径。单独实测游戏可运行 `.\.venv\Scripts\python.exe check_game.py` 后切回游戏。只匹配一个运行中的 WalkingDead101.exe，不抢焦点，不操作角色，等待首帧最多 120 秒，随后观察 60 秒并退出。控制台只打印统计。请先退出其他映词实例。
 
 普通全局自检使用实际桌面采集。如果后台自动化拿不到前台，另有只允许自建窗口的 `fixture_check.py`，该测试不能验证实际前台切换。计时方法、测试条件、原始记录和复跑命令见 [进度.md](进度.md)，逐条译文见 [质量对照](reports/quality.md)。

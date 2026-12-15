@@ -1,4 +1,5 @@
 {
+  "steam": "Steam", "fps": "FPS", "cpu": "CPU", "gpu": "GPU",
   "play": "开始游戏", "resume": "继续", "resume game": "继续游戏", "continue": "继续",
   "start": "开始", "new game": "新游戏", "load game": "读取存档", "save game": "保存游戏",
   "main menu": "主菜单", "settings": "设置", "options": "选项", "controls": "操作设置",

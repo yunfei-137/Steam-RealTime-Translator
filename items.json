@@ -1,0 +1,21 @@
+{
+  "spark plug": "火花塞", "sparkplug": "火花塞", "fire hydrant": "消防栓", "hydrant": "消防栓",
+  "wrench": "扳手", "socket wrench": "套筒扳手", "adjustable wrench": "活动扳手",
+  "screwdriver": "螺丝刀", "hammer": "锤子", "pliers": "钳子", "toolbox": "工具箱",
+  "tool box": "工具箱", "jumper cables": "搭电线", "car battery": "汽车电瓶",
+  "battery": "电池", "engine": "发动机", "fuel tank": "油箱", "gas tank": "油箱",
+  "fuel pump": "燃油泵", "gas can": "油桶", "gasoline": "汽油", "steering wheel": "方向盘",
+  "windshield": "挡风玻璃", "windshield wiper": "雨刷", "car key": "车钥匙",
+  "ignition key": "点火钥匙", "car door": "车门", "car window": "车窗", "flat tire": "瘪胎",
+  "spare tire": "备胎", "tire": "轮胎", "radiator": "散热器", "alternator": "交流发电机",
+  "brake pedal": "刹车踏板", "rearview mirror": "后视镜", "seat belt": "安全带",
+  "generator": "发电机", "fuse box": "保险丝盒", "power switch": "电源开关",
+  "extension cord": "延长线", "light switch": "电灯开关", "flashlight": "手电筒",
+  "padlock": "挂锁", "keycard": "门禁卡", "backpack": "背包", "sleeping bag": "睡袋",
+  "first aid kit": "急救包", "bandage": "绷带", "painkillers": "止痛药", "medicine": "药品",
+  "water bottle": "水瓶", "bottle of water": "一瓶水", "canned food": "罐头食品",
+  "walkie talkie": "对讲机", "radio": "收音机", "cell phone": "手机",
+  "train station": "火车站", "railroad tracks": "铁轨", "farmhouse": "农舍",
+  "barn": "谷仓", "pharmacy": "药店", "motel": "汽车旅馆", "gas station": "加油站",
+  "front door": "前门", "back door": "后门", "gate": "大门", "ladder": "梯子"
+}

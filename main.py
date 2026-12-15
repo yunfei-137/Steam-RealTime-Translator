@@ -54,7 +54,7 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v2  ·  Steam实时翻译工具")
+        root.title("映词 v2.1  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
@@ -618,8 +618,6 @@ class App:
             exceptions.add(self.hud.hwnd)
         if self.badge:
             exceptions.add(self.badge.hwnd)
-        if self.badge:
-            exceptions.add(self.badge.hwnd)
         def available():
             return self.valid() and d.clear_view(self.target,area,exceptions)
         if not available():
@@ -644,7 +642,7 @@ class App:
         self.tracking=True
         p=self.pipe
         if self.shot is None and self.freeze!="pending" and now>=self.next_frame and p.ocr_started is None:
-            self.next_frame=now+.12
+            self.next_frame=now+p.sample_interval()
             before=time.perf_counter()
             pixels=d.capture(area).convert("L")
             duration=time.perf_counter()-before

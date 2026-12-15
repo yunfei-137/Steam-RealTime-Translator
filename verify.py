@@ -206,7 +206,7 @@ def run(app,started):
                  under_1s=sum(t<1000 for t in timings),samples=results)
     dest=Path(__file__).parent/"reports"
     dest.mkdir(exist_ok=True)
-    out=dest/"v12-single.json"
+    out=dest/"v21-single.json"
     out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(out,summary["median_ms"],summary["p95_ms"],"failures",failures)
     win.geometry("900x400")

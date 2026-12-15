@@ -133,7 +133,7 @@ if __name__=="__main__":
         if not (old/"pipeline.py").is_file():raise SystemExit("Local v1.1 snapshot not found")
         sys.path.insert(0,str(old))
     result=evaluate()
-    out=Path("reports")/("v12-before.json" if opts.baseline else "v12-after.json")
+    out=Path("reports")/("v21-legacy.json" if opts.baseline else "v21-menu-after.json")
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print({k:v for k,v in result.items() if k not in ("pages","samples")})
     for page in result["pages"]:

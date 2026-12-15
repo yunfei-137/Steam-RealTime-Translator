@@ -4,7 +4,8 @@ from queue import Queue, Empty
 from threading import Thread
 from time import perf_counter
 
-from engines import Recognizer, Translator, Reading, TOKEN, term
+from engines import Recognizer, Translator, Reading, TOKEN, term, negative_clause
+from vocabulary import item
 import re
 
 
@@ -113,6 +114,16 @@ def signature(s):
     return " ".join(s.casefold().replace("’","'").split()).rstrip(".,… ")
 
 
+def adjacent_row(a,b):
+    """A possible reflow, considered only after matching all visible neighbours."""
+    l,t,r,u=a
+    x,y,z,v=b
+    h=max(u-t,v-y)
+    overlap=min(r,z)-max(l,x)
+    return (abs(t+u-y-v)<=3.4*h and overlap>.55*min(r-l,z-x)
+            and min(abs(l-x),abs(l+r-x-z)/2)<2*h)
+
+
 class Track(Dialogue):
     def __init__(self,cache):
         super().__init__()
@@ -138,8 +149,10 @@ class Track(Dialogue):
                 first,second=signature(old.text),signature(value.text)
                 shortened=(len(second)>=.55*len(first) and first.startswith(second+" ")
                            and not value.text.endswith((".","?","!")) and value.box[2]<old.box[2])
-                crucial=r"\b(?:no|not|never|can't|cannot|left|right|on|off|up|down)\b"
+                crucial=r"\b(?:no|not|never|\w+n't|cannot|left|right|on|off|up|down|in|out)\b"
+                names=r"\b[A-Z][a-z]+\b"
                 if (len(old.text)>=12 and TOKEN.findall(value.text)==TOKEN.findall(old.text)
+                        and re.findall(names,old.text)==re.findall(names,value.text)
                         and re.findall(crucial,first)==re.findall(crucial,second)
                         and (shortened or SequenceMatcher(None,first,second).ratio()>.90)):
                     self.candidate=value.text
@@ -227,6 +240,20 @@ class Pipeline:
             self.ocr_count+=1
             self.recognize.send(self.epoch,(image,True) if self.global_mode else image)
 
+    def sample_interval(self):
+        # Accelerate cheap frames without saturating a large display.
+        if self.menu or (self.reused and self.last_frame and self.last_frame-self.last_ocr>1.2):
+            return .12
+        return max(.065,min(.12,self.ocr_ms*.0012))
+
+    @staticmethod
+    def due(track,now):
+        text=track.reading.text
+        if text.endswith((".","!","?")) and not text.endswith(".."):
+            return True
+        fragment=re.search(r"(?:[,….]|\b(?:a|an|the|and|or|to|of|your|my))$",text,re.I)
+        return now-track.since >= (.115 if fragment else .045)
+
     def live(self):
         return self.tracks if self.global_mode else {0:self.dialogue}
 
@@ -248,7 +275,7 @@ class Pipeline:
         else:
             self.obstacles=value.obstacles
             blocks=value.blocks
-            self.menu=any(" " in item.text and term(item.text) for item in blocks)
+            self.menu=any(" " in block.text and term(block.text,menu_only=True) for block in blocks)
             # Assign each ID at most once. Prefer matching text near its old position.
             pairs=[]
             for i,track in self.tracks.items():
@@ -266,6 +293,21 @@ class Pipeline:
             matched,used=set(),set()
             for _,_,i,n in sorted(pairs):
                 if i not in matched and n not in used:
+                    self.tracks[i].update(blocks[n],now)
+                    matched.add(i)
+                    used.add(n)
+            # A line can move by a whole row while changing text. Reuse the
+            # old slot only for a unique replacement, never a matched neighbour.
+            moved={}
+            for i in self.tracks.keys()-matched:
+                old=self.tracks[i].reading
+                candidates=[n for n,item in enumerate(blocks) if n not in used
+                            and adjacent_row(old.box,item.box)]
+                if len(candidates)==1:
+                    moved.setdefault(candidates[0],[]).append(i)
+            for n,ids in moved.items():
+                if len(ids)==1:
+                    i=ids[0]
                     self.tracks[i].update(blocks[n],now)
                     matched.add(i)
                     used.add(n)
@@ -330,11 +372,14 @@ class Pipeline:
                         else:
                             t.failed=True
                             t.requested=None
+                    else:
+                        self.discarded+=1
         if self.batch is not None and now-self.batch>8:
             raise RuntimeError("翻译超时，请暂停后继续，仍无响应请重开工具。")
         pending={}
-        # Short options and prompts go first. Include all duplicates in a single request.
-        for i,t in sorted(live.items(),key=lambda p:len(p[1].reading.text) if p[1].reading else 0):
+        # Oldest first so continuous changes cannot starve another region.
+        for i,t in sorted(live.items(),key=lambda p:(p[1].since or 0,
+                          len(p[1].reading.text) if p[1].reading else 0)):
             if t.requested is not None and now-t.requested>8:
                 raise RuntimeError("翻译超时，请暂停后继续，仍无响应请重开工具。")
             if not t.reading or t.output or t.failed or t.missing is not None:
@@ -344,12 +389,12 @@ class Pipeline:
                 self.hits+=1
                 t.output=self.cache[text]
                 self.cache.move_to_end(text)
-            elif self.menu and (match:=term(text)):
+            elif (match:=term(text) if self.menu else item(text,immediate=True) or negative_clause(text)):
                 t.output=match
                 self.direct+=1
             elif (self.batch is None and (len(pending)<8 or text in pending)
                   and self.ocr_started is None and
-                  (now-t.since>=.115 or (text.endswith((".","!","?")) and not text.endswith("..") and len(text)>=6))):
+                  self.due(t,now)):
                 t.requested=now
                 pending.setdefault(text,[]).append((i,t.serial))
         if pending:

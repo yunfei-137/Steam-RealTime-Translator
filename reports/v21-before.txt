@@ -1,0 +1,16 @@
+Spark Plug => Spark Plug => 火花插头 term: None
+spark plug => spark plug => 火花插头 term: None
+Sparkplug => Sparkplug => 闪光插座 term: None
+SPARK PLUG => SPARK PLUG => 斯帕克·普卢格(英语:Spark Plug) term: None
+Spark Plugs => Spark Plugs => 火花插头 term: None
+Take the spark plug. => Take the spark plug. => 拿火花塞。 term: None
+We need a spark plug. => We need a spark plug. => 我们需要一个火花塞。 term: None
+Use the spark plug on the window. => Use the spark plug on the window. => 用火花塞在窗户上。 term: None
+[E] Spark Plug => [E] Spark Plug => [E] Spark 插件 term: None
+Fire Hydrant => Fire Hydrant => 消防员 term: None
+fire hydrant => fire hydrant => 消防栓 term: None
+Use a wrench. => Use a wrench. => None term: None
+0.0 source We need a spark plug. output [(1, 'We need a spark plug.')]
+0.12 source Get back inside. output [(1, 'We need a spark plug.'), (2, 'Get back inside.')]
+0.24 source Get back inside. output [(1, 'We need a spark plug.'), (2, 'Get back inside.')]
+0.36 source Get back inside. output [(2, 'Get back inside.')]

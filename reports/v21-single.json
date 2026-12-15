@@ -1,0 +1,185 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "cpu": "AMD Ryzen 7 6800H with Radeon Graphics",
+  "screen": [
+    2560,
+    1600
+  ],
+  "region": [
+    36,
+    102,
+    924,
+    302
+  ],
+  "client": [
+    960,
+    400
+  ],
+  "capture": "BitBlt",
+  "engine": "en-US Windows OCR, Argos en_zh 1.9 int8 CPU 3 threads",
+  "first": "按住[E]打开大门。",
+  "second": {
+    "source": "You need 3 keys.",
+    "recognized": "You need 3 keys.",
+    "translation": "你需要3把钥匙。",
+    "ms": 150.8
+  },
+  "held_out": {
+    "source": "My sister lives near the old mill.",
+    "recognized": "My sister lives near the old mill.",
+    "translation": "我妹妹住在老磨坊附近",
+    "ms": 199.9
+  },
+  "retained_10s": true,
+  "first_foreground": true,
+  "focus_change": true,
+  "ready_ms": 604,
+  "cold_ms": 1054,
+  "failed": 0,
+  "count": 20,
+  "median_ms": 162.9,
+  "p95_ms": 234.0,
+  "under_1s": 20,
+  "samples": [
+    {
+      "source": "The bridge is closed.",
+      "recognized": "The bridge is closed.",
+      "translation": "大桥已关闭。",
+      "ms": 184.0,
+      "pass": true
+    },
+    {
+      "source": "We must find the captain.",
+      "recognized": "We must find the captain.",
+      "translation": "我们必须找到船长。",
+      "ms": 125.9,
+      "pass": true
+    },
+    {
+      "source": "Meet me at the station.",
+      "recognized": "Meet me at the station.",
+      "translation": "车站见。",
+      "ms": 174.8,
+      "pass": true
+    },
+    {
+      "source": "The train leaves at noon.",
+      "recognized": "The train leaves at noon.",
+      "translation": "列车中午出发。",
+      "ms": 133.7,
+      "pass": true
+    },
+    {
+      "source": "Can you hear me?",
+      "recognized": "Can you hear me?",
+      "translation": "你能听到我说话吗？",
+      "ms": 175.4,
+      "pass": true
+    },
+    {
+      "source": "This door is locked.",
+      "recognized": "This door is locked.",
+      "translation": "这扇门是锁着的",
+      "ms": 149.9,
+      "pass": true
+    },
+    {
+      "source": "Wait here until I return.",
+      "recognized": "Wait here until I return.",
+      "translation": "在这里等我回来",
+      "ms": 117.3,
+      "pass": true
+    },
+    {
+      "source": "Look behind the waterfall.",
+      "recognized": "Look behind the waterfall.",
+      "translation": "看看瀑布后面",
+      "ms": 192.8,
+      "pass": true
+    },
+    {
+      "source": "The roads are safe now.",
+      "recognized": "The roads are safe now.",
+      "translation": "道路现在安全了。",
+      "ms": 133.4,
+      "pass": true
+    },
+    {
+      "source": "I lost my map.",
+      "recognized": "I lost my map.",
+      "translation": "地图丢了",
+      "ms": 158.7,
+      "pass": true
+    },
+    {
+      "source": "Bring me 5 apples.",
+      "recognized": "Bring me 5 apples.",
+      "translation": "给我5个苹果",
+      "ms": 192.0,
+      "pass": true
+    },
+    {
+      "source": "The river is too deep.",
+      "recognized": "The river is too deep.",
+      "translation": "河道过深。",
+      "ms": 317.3,
+      "pass": true
+    },
+    {
+      "source": "Dinner is ready.",
+      "recognized": "Dinner is ready.",
+      "translation": "晚餐准备好了。",
+      "ms": 117.1,
+      "pass": true
+    },
+    {
+      "source": "Press [F] to talk.",
+      "recognized": "Press [F] to talk.",
+      "translation": "按[F]说话。",
+      "ms": 167.1,
+      "pass": true
+    },
+    {
+      "source": "There are 2 boats left.",
+      "recognized": "There are 2 boats left.",
+      "translation": "还剩2艘船只。",
+      "ms": 234.0,
+      "pass": true
+    },
+    {
+      "source": "The shop opens tomorrow.",
+      "recognized": "The shop opens tomorrow.",
+      "translation": "店明天开业。",
+      "ms": 167.3,
+      "pass": true
+    },
+    {
+      "source": "I can see the lighthouse.",
+      "recognized": "I can see the lighthouse.",
+      "translation": "我可以看到灯塔。",
+      "ms": 158.7,
+      "pass": true
+    },
+    {
+      "source": "Keep the lantern lit.",
+      "recognized": "Keep the lantern lit.",
+      "translation": "确保灯笼仍然被点着。",
+      "ms": 183.7,
+      "pass": true
+    },
+    {
+      "source": "Follow the blue lights.",
+      "recognized": "Follow the blue lights.",
+      "translation": "跟着蓝色的灯。",
+      "ms": 142.3,
+      "pass": true
+    },
+    {
+      "source": "We need to cross the valley.",
+      "recognized": "We need to cross the valley.",
+      "translation": "我们需要穿越山谷。",
+      "ms": 117.2,
+      "pass": true
+    }
+  ]
+}

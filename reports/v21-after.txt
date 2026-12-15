@@ -1,0 +1,16 @@
+Spark Plug => Spark Plug => 火花塞 term: 火花塞
+spark plug => spark plug => 火花塞 term: 火花塞
+Sparkplug => Sparkplug => 火花塞 term: 火花塞
+SPARK PLUG => SPARK PLUG => 火花塞 term: 火花塞
+Spark Plugs => Spark Plugs => 火花塞 term: 火花塞
+Take the spark plug. => Take the spark plug. => 拿起火花塞。 term: 拿起火花塞。
+We need a spark plug. => We need a spark plug. => 我们需要火花塞。 term: 我们需要火花塞。
+Use the spark plug on the window. => Use the spark plug on the window. => 用火花塞在窗户上。 term: None
+[E] Spark Plug => [E] Spark Plug => [E] 火花塞 term: [E] 火花塞
+Fire Hydrant => Fire Hydrant => 消防栓 term: 消防栓
+fire hydrant => fire hydrant => 消防栓 term: 消防栓
+Use a wrench. => Use a wrench. => 使用扳手。 term: 使用扳手。
+0.0 source We need a spark plug. output [(1, 'We need a spark plug.')]
+0.12 source Get back inside. output [(1, 'Get back inside.')]
+0.24 source Get back inside. output [(1, 'Get back inside.')]
+0.36 source Get back inside. output [(1, 'Get back inside.')]

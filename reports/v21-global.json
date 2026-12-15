@@ -1,0 +1,148 @@
+{
+  "client": [
+    1200,
+    680
+  ],
+  "duration_s": 4.52,
+  "stage_s": {
+    "capture": 0.894,
+    "ocr": 0.222,
+    "translate": 2.782,
+    "paint": 0.134
+  },
+  "cpu_s": 6.83,
+  "clear_ms": 344.6,
+  "fails": 0,
+  "first_ms": {
+    "median": 192.4,
+    "p95": 267.0,
+    "under_1s": 20
+  },
+  "all_ms": {
+    "median": 200.2,
+    "p95": 275.1,
+    "under_1s": 20
+  },
+  "samples": [
+    {
+      "source": "The bridge is closed.",
+      "first_ms": 226.3,
+      "all_ms": 233.7,
+      "ok": true
+    },
+    {
+      "source": "We must find the captain.",
+      "first_ms": 191.8,
+      "all_ms": 199.8,
+      "ok": true
+    },
+    {
+      "source": "Meet me at the station.",
+      "first_ms": 192.4,
+      "all_ms": 199.9,
+      "ok": true
+    },
+    {
+      "source": "The train leaves at noon.",
+      "first_ms": 192.4,
+      "all_ms": 200.0,
+      "ok": true
+    },
+    {
+      "source": "Can you hear me?",
+      "first_ms": 192.4,
+      "all_ms": 200.0,
+      "ok": true
+    },
+    {
+      "source": "This door is locked.",
+      "first_ms": 209.3,
+      "all_ms": 217.0,
+      "ok": true
+    },
+    {
+      "source": "Wait here until I return.",
+      "first_ms": 191.7,
+      "all_ms": 199.8,
+      "ok": true
+    },
+    {
+      "source": "Look behind the waterfall.",
+      "first_ms": 209.7,
+      "all_ms": 216.9,
+      "ok": true
+    },
+    {
+      "source": "The roads are safe now.",
+      "first_ms": 191.9,
+      "all_ms": 199.6,
+      "ok": true
+    },
+    {
+      "source": "I lost my map.",
+      "first_ms": 183.7,
+      "all_ms": 191.8,
+      "ok": true
+    },
+    {
+      "source": "Bring me 5 apples.",
+      "first_ms": 217.7,
+      "all_ms": 225.3,
+      "ok": true
+    },
+    {
+      "source": "The river is too deep.",
+      "first_ms": 359.8,
+      "all_ms": 367.5,
+      "ok": true
+    },
+    {
+      "source": "Dinner is ready.",
+      "first_ms": 184.1,
+      "all_ms": 192.0,
+      "ok": true
+    },
+    {
+      "source": "Press [F] to talk.",
+      "first_ms": 200.1,
+      "all_ms": 208.3,
+      "ok": true
+    },
+    {
+      "source": "There are 2 boats left.",
+      "first_ms": 267.0,
+      "all_ms": 275.1,
+      "ok": true
+    },
+    {
+      "source": "The shop opens tomorrow.",
+      "first_ms": 192.2,
+      "all_ms": 199.6,
+      "ok": true
+    },
+    {
+      "source": "I can see the lighthouse.",
+      "first_ms": 192.5,
+      "all_ms": 200.3,
+      "ok": true
+    },
+    {
+      "source": "Keep the lantern lit.",
+      "first_ms": 209.1,
+      "all_ms": 216.8,
+      "ok": true
+    },
+    {
+      "source": "Follow the blue lights.",
+      "first_ms": 192.8,
+      "all_ms": 200.6,
+      "ok": true
+    },
+    {
+      "source": "We need to cross the valley.",
+      "first_ms": 191.5,
+      "all_ms": 199.6,
+      "ok": true
+    }
+  ]
+}

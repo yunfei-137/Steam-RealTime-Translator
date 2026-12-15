@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 from functools import lru_cache
 from zipfile import ZipFile
 from dataclasses import dataclass
 
 from model_file import ARCHIVE, verified
+from vocabulary import fix_key, item, with_terms
 
 
 @dataclass(frozen=True)
@@ -28,7 +30,7 @@ def combine(lines, scale):
     text = " ".join(" ".join(line.text.split()) for line in lines)
     text = re.sub(r"\[\s*([a-zA-Z0-9+ ]{1,16}?)\s*\]", r"[\1]", text)
     text = re.sub(r"\s+([.?!,;:])", r"\1", text)
-    return Reading(text, tuple(round(n/scale) for n in box)) if re.search("[a-zA-Z]", text) else None
+    return Reading(fix_key(text), tuple(round(n/scale) for n in box)) if re.search("[a-zA-Z]", text) else None
 
 
 class Recognizer:
@@ -130,7 +132,7 @@ ACTION = {"trust":"信任","believe":"相信","blame":"怪","know":"认识","hat
 
 
 def negative_clause(text):
-    match=re.fullmatch(r"(\w+) (?:do not|does not) (\w+) (\w+)([.!]?)",text.casefold())
+    match=re.fullmatch(r"(\w+) (?:do not|does not|don't|doesn't) (\w+) (\w+)([.!]?)",text.casefold().replace("’","'"))
     if match:
         who,verb,obj,mark=match.groups()
         if who in SUBJECT and verb in ACTION and obj in OBJECT:
@@ -159,13 +161,20 @@ def glossary():
     return json.loads(ARCHIVE.parent.parent.joinpath("glossary.json").read_text("utf-8"))
 
 
-def term(text,words=None):
-    """Only whole labels and label/value pairs. Avoid substituting dialogue fragments."""
+def term(text,words=None,*,menu_only=False):
+    """Whole labels and complete, unambiguous commands. Leave complex clauses intact."""
     words=glossary() if words is None else words
     clean=" ".join(text.split())
     key=clean.casefold()
     if key in words:
         return words[key]
+    if not menu_only:
+        if fixed:=item(clean) or negative_clause(clean):
+            return fixed
+        ability=re.fullmatch(r"(\w+) can (trust|believe|hear|see|help) (\w+)([.!]?)",key)
+        if ability and ability[1] in SUBJECT and ability[3] in OBJECT:
+            verb={"trust":"相信","believe":"相信","hear":"听见","see":"看见","help":"帮"}[ability[2]]
+            return SUBJECT[ability[1]]+"可以"+verb+OBJECT[ability[3]]+("！" if ability[4]=="!" else "。")
     if re.fullmatch(r"(?:\d+(?:[.,]\d+)?(?:\s*%|\s*[x×]\s*\d+|\s*Hz)?|\[[A-Za-z0-9 +]+\])",clean,re.I):
         return clean
     if key.endswith(" volume") and key[:-7] in words:
@@ -191,6 +200,8 @@ class Translator:
     def __init__(self):
         if not verified():
             raise RuntimeError("翻译模型缺失或损坏，请重新运行「安装依赖.cmd」。")
+        # Allow the model's threads to sleep between bursts. Process-local only.
+        os.environ.setdefault("OMP_WAIT_POLICY","PASSIVE")
         import ctranslate2
         import sentencepiece
         with ZipFile(ARCHIVE) as z:
@@ -234,7 +245,7 @@ class Translator:
             body=re.sub(r"\b"+old+r"\b",lambda m:new.capitalize() if m[0][0].isupper() else new,body,flags=re.I)
         source,mapping=protected(body)
         order=False
-        feed=source
+        feed=re.sub(r"\b(battery is|batteries are) dead\b",r"\1 out of power",source,flags=re.I)
         # Resolve common ambiguities before inference. Leave preference
         # questions ("What does X like?") and negated directions untouched.
         if re.fullmatch(r"What(?:'s| is) (?:everyone|everybody|he|she|it|the .+?) like(?: [^?]+)?\?",source,re.I):
@@ -266,6 +277,7 @@ class Translator:
             result,n=re.subn(r"^你(?:必须|一定要|得|需要)\s*","",result)
             if not n or not result:
                 result=self.translate(source)
+        result=with_terms(source,result)
         if mapping:
             if all(result.count(k)==1 for k in mapping):
                 result=re.sub("|".join(map(re.escape,mapping)),lambda m:mapping[m[0]],result)
@@ -280,7 +292,31 @@ class Translator:
         if re.search(r"\bleft[.!]?$",body,re.I):
             result=re.sub(r"^尚有(.+?)残存([。.！]?)$",r"还剩\1\2",result)
         result=re.sub(r"^(按(?:住|下)?)\s*(\[[^\]]+\])\s*来?",r"\1\2",result)
+        # Some models append a repeat of the input after a good translation.
+        if re.search("[一-鿿]",result) and not mapping and len(body.split())>=2:
+            echo=re.escape(body.rstrip("?.!"))
+            result=re.sub(r"\s*"+echo+r"[。.!?！？]?$","",result,flags=re.I)
+        if body.count("?")==1 and body.endswith("?") and not mapping and not re.search(r"[.!]",body):
+            # Ignore an invented answer following a single question.
+            questions=re.split(r"(?<=[?？])",result)
+            if len(questions)==3 and not questions[2] and questions[1].strip().startswith(questions[0][:2]):
+                result=questions[0]
+        if not result or re.search(r"[\ue000-\uf8ff]",result) or (
+                result.casefold().strip(" !?.。！？")==body.casefold().strip(" !?.。！？")
+                and not re.fullmatch(r"(?:[A-Z]{2,5}|Steam|\[[^\]]+\])",body)):
+            raise RuntimeError("未获得有效翻译，请重新框选。")
         return prefix+result
+
+    def resolved(self,feed,meta,value):
+        try:
+            return self.finish(value or self.translate(feed),meta)
+        except RuntimeError:
+            # One bounded second attempt. Do not cache an English echo as a success.
+            retry=feed.rstrip(" .!?")
+            if not retry:
+                raise
+            retry+=("." if feed.endswith(("!","?")) or feed==retry else "!")
+            return self.finish(self.translate(retry),meta)
 
     def __call__(self,text):
         if isinstance(text,str):
@@ -288,7 +324,7 @@ class Translator:
             if fixed:
                 return fixed
             feed,meta=self.prepare(text)
-            return self.finish(self.translate(feed),meta)
+            return self.resolved(feed,meta,None)
         # Batch distinct uncached blocks. Isolate bad blocks from healthy neighbours.
         out=[None]*len(text)
         work=[]
@@ -308,7 +344,7 @@ class Translator:
                 values=[None]*len(work)
             for (i,feed,meta),value in zip(work,values):
                 try:
-                    out[i]=self.finish(value or self.translate(feed),meta)
+                    out[i]=self.resolved(feed,meta,value)
                 except RuntimeError:
                     pass
         return out

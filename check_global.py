@@ -174,7 +174,7 @@ def run(app,fixture=False):
         times=sorted(r[k] for r in rows)
         summary[k]=dict(median=round(median(times),1),p95=times[18],under_1s=sum(x<1000 for x in times))
     print(summary,flush=True)
-    report="v12-fixture.json" if fixture else ("v12-diagnostics.json" if app.stats.get() else "v12-global.json")
+    report="v21-fixture.json" if fixture else ("v21-diagnostics.json" if app.stats.get() else "v21-global.json")
     (target/report).write_text(json.dumps(dict(**summary,samples=rows),
                                ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     assert not summary["fails"]

@@ -1,0 +1,21 @@
+manual
+ENGINES READY 604
+PASS: 10 seconds unchanged, no OCR, translation or repaint (1, 1, 1)
+PASS: clear, move, pause, resume. Foreground switch tested: True
+PASS: minimize, restore, registered hotkey queue
+PASS: resize protection
+PASS: closed
+
+global
+PASS: global selection, 6 distinct labels
+PASS: dynamic 10 seconds, extra paints 0
+PASS: 4 individual updates
+PASS: 5 layouts
+PASS: resize, pause
+
+diagnostics
+PASS single frame, six translations, preview closed
+PASS independent test label, automatic hide
+PASS no recapture with HUD + six layers, static reuse
+PASS foreground snapshot and redacted report
+PASS target reset

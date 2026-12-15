@@ -57,7 +57,7 @@ class Timeline:
     def report(self,p,n,now,limit=8):
         summary=self.describe(p,n,now)
         events="\n".join(f"+{t-self.since:5.1f}s    {label}" for t,label in list(self.events)[-limit:])
-        return ("映词 v2    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
+        return ("映词 v2.1    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
                 "\n\n最近一次前台采集\n"+(self.last_good or "尚无有效帧")+
                 "\n\n最近异常   "+(self.last_error or "无")+
                 "\n\n近 60 秒状态变化\n"+(events or "等待开始"))
