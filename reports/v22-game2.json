@@ -1,0 +1,228 @@
+{
+  "columns": [
+    "elapsed_s",
+    "stage",
+    "frames",
+    "ocr_returned",
+    "translation_success",
+    "active_layers",
+    "paints"
+  ],
+  "samples": [
+    [
+      0.0,
+      "ocr",
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      5.0,
+      "empty",
+      33,
+      32,
+      5,
+      0,
+      6
+    ],
+    [
+      10.0,
+      "live",
+      66,
+      65,
+      11,
+      1,
+      12
+    ],
+    [
+      15.0,
+      "empty",
+      91,
+      89,
+      11,
+      0,
+      12
+    ],
+    [
+      20.0,
+      "live",
+      128,
+      126,
+      16,
+      1,
+      24
+    ],
+    [
+      25.0,
+      "live",
+      164,
+      162,
+      23,
+      3,
+      41
+    ],
+    [
+      30.1,
+      "live",
+      202,
+      200,
+      24,
+      2,
+      50
+    ],
+    [
+      35.1,
+      "live",
+      236,
+      234,
+      25,
+      1,
+      54
+    ],
+    [
+      40.1,
+      "live",
+      270,
+      268,
+      26,
+      2,
+      66
+    ],
+    [
+      45.1,
+      "live",
+      313,
+      311,
+      31,
+      2,
+      74
+    ],
+    [
+      50.2,
+      "live",
+      354,
+      352,
+      33,
+      2,
+      91
+    ],
+    [
+      55.2,
+      "empty",
+      398,
+      396,
+      33,
+      0,
+      91
+    ]
+  ],
+  "summary": {
+    "longest_active_s": 47.21,
+    "first_layer_s": 0.298,
+    "stream": {
+      "transitions": {
+        "no_lower_text": 208,
+        "appeared": 28,
+        "multiple_rows": 71,
+        "complete_mark": 104,
+        "long": 66,
+        "translated_lower": 148,
+        "queued": 36,
+        "same": 130,
+        "different": 10,
+        "similar": 6,
+        "prefix_grew": 58
+      },
+      "length_count_median_p95": [
+        232,
+        23.0,
+        68
+      ],
+      "batch_count_median_p95_ms": [
+        31,
+        120.6,
+        205.8
+      ],
+      "lower_preview_versions": 0,
+      "sentence_versions": 22,
+      "submitted_sentences": 22,
+      "prefixes": 2,
+      "prefix_without_layer": 0,
+      "deferred_sign_frames": 1,
+      "quote_checks": 0,
+      "multi_sentence_frames": 55,
+      "deferred_sign_blocks": 1,
+      "failed_without_layer": 0,
+      "long_punctuated_versions": 6,
+      "long_rendered_count_median_p95_ms": [
+        6,
+        121.0,
+        194.1
+      ],
+      "discarded": 3,
+      "requests": 34
+    },
+    "frames": 441,
+    "peak": 4,
+    "peak_lower": 4,
+    "layer_overlap_samples": 0,
+    "reserved_overlap_samples": 0,
+    "capture_count_median_p95_ms": [
+      441,
+      47.8,
+      55.0
+    ],
+    "ocr_count_median_p95_ms": [
+      439,
+      62.0,
+      130.5
+    ],
+    "direct": 0,
+    "cache": 21,
+    "model": 34,
+    "clause_previews": 0,
+    "visible_in_bounds": true,
+    "nonempty_to_empty": 24,
+    "gaps": {
+      "started": 24,
+      "initial_state": {
+        "empty": 12,
+        "translate": 7,
+        "stable": 5
+      },
+      "same_text_return": 1,
+      "other_text_return": 22,
+      "interrupted": 1,
+      "unfinished": 0,
+      "completed_gap_ms": [
+        2195.4,
+        38.6,
+        2777.8,
+        298.9,
+        194.8,
+        168.0,
+        88.9,
+        1020.3,
+        189.9,
+        950.8,
+        576.7,
+        2496.6,
+        119.5,
+        190.5,
+        1165.1,
+        191.9,
+        67.6,
+        1189.1,
+        689.2,
+        134.3,
+        626.9,
+        5606.6,
+        1170.6
+      ]
+    },
+    "paints": 102,
+    "hud": true
+  }
+}

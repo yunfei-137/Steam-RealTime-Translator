@@ -2,13 +2,14 @@
 from __future__ import annotations
 from dataclasses import dataclass
 import re
-from vocabulary import fix_key
+from vocabulary import fix_key,RETAIL
 
 
 @dataclass(frozen=True)
 class Scene:
     blocks: tuple
     obstacles: tuple = ()
+    quote_checks: int = 0
 
 
 def union(a,b):
@@ -33,7 +34,7 @@ def split_lines(lines,scale,repairs=None):
         # Do not submit a ticking clock with each new frame of a choice.
         s=re.sub(r"\s+\d{1,2}:\d{2}$","",s)
         if (len(re.findall('[A-Za-z]',s))<2 or
-                re.fullmatch(r"[\[\(]?\w{1,2}[\]\)]?",s) and s.lower() not in {"go","no","on","ok","up","do","ui","aa","rv"}):
+                re.fullmatch(r"[\[\(]?\w{1,2}[\]\)]?",s) and s.lower() not in {"go","no","on","ok","up","do","ui","aa","rv","tv"}):
             obstacles.append(box)
         else:
             blocks.append(Reading(fix_key(s),box))
@@ -93,6 +94,11 @@ def split_lines(lines,scale,repairs=None):
         h=b-t
         for i in reversed(range(len(groups))):
             prev=groups[i]
+            if (prev.text.casefold() in RETAIL and line.text.casefold() in {"store","shop"}
+                    and 0<=t-prev.box[3]<h and abs(l+r-prev.box[0]-prev.box[2])<2*h):
+                groups[i]=Reading(prev.text+" "+line.text,union(prev.box,line.box))
+                tails[i]=line.box
+                break
             # Measure spacing from the immediately preceding row. A combined
             # rectangle grows with each line and would absorb unrelated text.
             a,u,c,v=tails[i]

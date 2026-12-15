@@ -5,7 +5,9 @@ from threading import Thread
 from time import perf_counter
 
 from engines import Recognizer, Translator, Reading, TOKEN, term, negative_clause, dialogue_punctuation
-from vocabulary import item
+from vocabulary import item, incomplete_sign
+from text_rules import sentences,terminal
+from copy import copy
 import re
 
 
@@ -114,8 +116,13 @@ def signature(s):
     return " ".join(s.casefold().replace("’","'").split()).rstrip(".,… ")
 
 
+def same_words(a,b):
+    # Only terminal punctuation is optional. Never strip digits or internal marks.
+    return signature(a).rstrip("?!")==signature(b).rstrip("?!")
+
+
 def finished(text):
-    return bool(re.search(r"""(?<!\.)[.!?]["'’”)]*$""",text))
+    return terminal(text)
 
 
 # English function words at the end of a changing line are evidence that the
@@ -183,15 +190,78 @@ class Track(Dialogue):
         self.failed=False
 
     def update(self,value,now):
+        # Keep one layout anchor, but give each sentence its own lifetime.
+        # A shallow copy transfers the first outstanding ticket on A -> A+B.
+        strings=sentences(self.restore_stops(value.text) if self.parts else value.text)
+        if len(strings)<2 and not self.parts:
+            return self.update_one(value,now)
+        prior=list(self.parts) if self.parts else ([copy(self)] if self.reading else [])
+        parts=[]
+        for text in strings:
+            match=next((j for j,tr in enumerate(prior) if same_words(tr.reading.text,text)),None)
+            if match is None and prior and not finished(prior[-1].reading.text) and (
+                    text.startswith(prior[-1].reading.text) or signature(text)==signature(prior[-1].reading.text)):
+                match=len(prior)-1
+            child=prior.pop(match) if match is not None else Track(self.cache)
+            child.update_one(Reading(text,value.box),now)
+            parts.append(child)
+        if len(parts)==1:
+            # Return to normal single-line processing when earlier text scrolls off.
+            serial=self.serial+1
+            self.__dict__.update(vars(parts[0]))
+            self.serial=serial
+            return
+        self.missing=None
+        self.read(value,now)
+        self.parts=parts
+        self.compose()
+
+    def restore_stops(self,text):
+        """Only restore punctuation between two still-visible matching spans."""
+        pos=0
+        pending=[]
+        for index,(left,right) in enumerate(zip(self.parts,self.parts[1:])):
+            head=left.reading.text
+            if text.startswith(head+" ",pos):
+                pos+=len(head)+1
+                continue
+            stem=head.rstrip(".?!")
+            if stem==head or not text.startswith(stem+" ",pos):
+                break
+            end=pos+len(stem)
+            tail=right.reading.text
+            following=tail.rstrip(".?!") if index+2<len(self.parts) else tail
+            if not following or not text.startswith(following,end+1):
+                break
+            after=end+1+len(following)
+            if finished(tail) and after<len(text) and text[after] not in " .?!":
+                break
+            pending.append((end,head[len(stem):]))
+            pos=end+1
+        for end,marks in reversed(pending):
+            text=text[:end]+marks+text[end:]
+        return text
+
+    def compose(self):
+        if self.parts:
+            self.failed=any(tr.failed for tr in self.parts)
+            self.output=("".join(tr.output for tr in self.parts)
+                         if all(tr.output for tr in self.parts) else None)
+
+    def settled(self):
+        return all(t.output or t.failed or t.fragment for t in self.parts or [self])
+
+    def update_one(self,value,now):
         self.missing=None
         old=self.reading
         extending=False
         if old:
             first,second=signature(old.text),signature(value.text)
-            if first==second:
+            if first==second or (first.rstrip("?!")==second.rstrip("?!") and
+                                 (finished(value.text) or finished(old.text))):
                 self.observations+=1
                 self.candidate=None
-                if finished(value.text) and not finished(old.text):
+                if finished(value.text) and (not finished(old.text) or first!=second):
                     self.reading=value
                     if self.output:
                         self.output=dialogue_punctuation(value.text,self.output)
@@ -246,6 +316,7 @@ class Track(Dialogue):
 
     def lost(self,now):
         if self.missing is None:
+            self.last_visible=self.shown()
             self.missing=now
 
     def retention(self):
@@ -258,6 +329,10 @@ class Track(Dialogue):
 
     def reset(self):
         super().reset()
+        self.ticket=object()
+        self.fragment=False
+        self.last_visible=None
+        self.parts=[]
         self.missing=self.candidate=None
         self.failed=False
         self.observations=0
@@ -265,8 +340,15 @@ class Track(Dialogue):
         self.preview=self.preliminary=None
 
     def shown(self):
+        if self.missing is not None:
+            return self.last_visible
         if self.output:
             return self.reading,self.output
+        if self.parts:
+            done=[tr for tr in self.parts if tr.output]
+            if done:
+                return (Reading(" ".join(t.reading.text for t in done),self.reading.box),
+                        "".join(t.output for t in done))
         if self.preliminary and not self.failed and self.missing is None:
             return Reading(self.preview[1],self.reading.box),self.preliminary
 
@@ -299,6 +381,10 @@ class Pipeline:
 
     def reset(self):
         self.epoch+=1
+        self.waiting_signs=self.quote_checks=0
+        self.small_labels=[]
+        self.new_labels=[]
+        self.check_label=False
         self.reused=self.menu=False
         self.blocks=self.filtered=0
         self.last=self.ocr_started=self.black_since=self.batch=None
@@ -339,7 +425,12 @@ class Pipeline:
             self.last=image
             self.ocr_started=self.last_ocr=now
             self.ocr_count+=1
-            self.recognize.send(self.epoch,(image,True) if self.global_mode else image)
+            sample=image
+            if self.global_mode:
+                hints=tuple(tr.reading.box for tr in self.tracks.values()
+                            if tr.missing is None and finished(tr.reading.text))
+                sample=(image,True,hints[:2]) if hints and len(hints)<=3 else (image,True)
+            self.recognize.send(self.epoch,sample)
 
     def sample_interval(self):
         # Accelerate cheap frames without saturating a large display.
@@ -380,6 +471,7 @@ class Pipeline:
         self.reused=False
         self.blocks=len(value.blocks) if self.global_mode else int(value is not None)
         self.filtered=len(value.obstacles) if self.global_mode else 0
+        self.quote_checks+=value.quote_checks if self.global_mode else 0
         if not self.global_mode:
             if value is None:
                 self.dialogue.lost(now)
@@ -387,8 +479,26 @@ class Pipeline:
                 self.dialogue.update(value,now)
         else:
             self.obstacles=value.obstacles
-            blocks=value.blocks
+            blocks=[]
+            self.waiting_signs=0
+            self.new_labels=[]
+            self.check_label=False
+            for block in value.blocks:
+                if self.unclear_sign(block):
+                    self.waiting_signs+=1
+                    self.obstacles+=(block.box,)
+                else:
+                    blocks.append(block)
+            self.blocks=len(blocks)
+            self.small_labels=self.new_labels
             self.menu=any(" " in block.text and term(block.text,menu_only=True) for block in blocks)
+            # Snapshot only pending sentences in a changing composite. The
+            # original layout may split before its model response comes back.
+            transfers=[]
+            if self.batch is not None and (any(t.parts for t in self.tracks.values()) or
+                    any(len(sentences(block.text))>1 for block in blocks)):
+                transfers=[(i,u.reading,u.ticket,u.requested) for i,tr in self.tracks.items()
+                           if tr.missing is None for u in tr.parts or [tr] if u.requested is not None]
             # Assign each ID at most once. Prefer matching text near its old position.
             pairs=[]
             for i,track in self.tracks.items():
@@ -400,9 +510,9 @@ class Pipeline:
                     dy=abs(t-b)
                     same=signature(track.reading.text)==signature(item.text)
                     if dy<.8*h and dx<max(5*h,(c-a)*.8):
-                        pairs.append((int(not same),dy*3+dx,i,n))
+                        pairs.append((0 if same else 2,dy*3+dx,i,n))
                     elif same and dy<5*h and dx<12*h:
-                        pairs.append((2,dy*3+dx,i,n))
+                        pairs.append((1,dy*3+dx,i,n))
             matched,used=set(),set()
             for _,_,i,n in sorted(pairs):
                 if i not in matched and n not in used:
@@ -425,14 +535,66 @@ class Pipeline:
                     matched.add(i)
                     used.add(n)
             for i in self.tracks.keys()-matched:
-                self.tracks[i].lost(now)
+                old=self.tracks[i]
+                if any(adjacent_row(old.reading.box,blocks[n].box) and
+                       any(same_words(old.reading.text,s) for s in sentences(blocks[n].text))
+                       for n in used):
+                    del self.tracks[i]
+                else:
+                    old.lost(now)
             for n,block in enumerate(blocks):
                 if n not in used:
                     self.next_id+=1
                     track=self.tracks[self.next_id]=Track(self.cache)
                     track.update(block,now)
-        self.recheck=any(t.candidate or t.missing==now and t.reading
+            for old_id,read,ticket,submitted in transfers:
+                units=[(i,u) for i,tr in self.tracks.items() if tr.missing is None
+                       for u in tr.parts or [tr]]
+                if any(u.ticket is ticket for _,u in units):
+                    continue
+                targets=[u for i,u in units if i!=old_id and u.requested is None and not u.output
+                         and u.reading.text==read.text and adjacent_row(read.box,u.reading.box)]
+                if len(targets)==1:
+                    targets[0].ticket=ticket
+                    targets[0].requested=submitted
+                    if old_id in self.tracks and self.tracks[old_id].missing is not None:
+                        del self.tracks[old_id]
+        self.recheck=(self.global_mode and self.check_label) or any(t.candidate or t.missing==now and t.reading
                          for t in self.live().values())
+
+    def unclear_sign(self,block):
+        text=block.text
+        if incomplete_sign(text):
+            return True
+        if not self.last or not re.fullmatch("[A-Za-z][A-Za-z '.-]{2,}",text) or finished(text):
+            return False
+        x,y,r,b=block.box
+        w,h=self.last.size
+        height=b-y
+        if height>max(28,h*.035) or term(text):
+            return False
+        margin=min(x,w-r,y,h-b)
+        small=height<h*.018
+        mixed=bool(re.search("[a-z][A-Z]{2,}",text))
+        if margin<height*2 and re.search(r" (?:ST|STO|STOR|SH|SHO)$",text):
+            return True
+        if (text.isupper() or mixed) and (small or margin<=height*.35 or mixed):
+            # Confirmation is local to one moving label. An unchanged frame
+            # is re-read once. Unknown but stable acronyms remain eligible.
+            self.new_labels.append(block)
+            if not any(old.text==text and abs(old.box[1]-y)<height*.5 and
+                       abs(old.box[0]-x)<height*2 for old in self.small_labels):
+                self.check_label=True
+                return True
+        # A moving, truncated copy of a nearby confirmed label. Keep the old
+        # layer only under the normal dropout policy, never refresh its expiry.
+        for tr in self.tracks.values():
+            old=tr.reading
+            if (tr.output and len(old.text)>len(text) and old.text.isupper()
+                    and text in old.text and abs(old.box[1]-y)<height*.45
+                    and abs(old.box[0]-x)<height*2):
+                return True
+        return False
 
     def pump(self,now=None):
         now=perf_counter() if now is None else now
@@ -478,14 +640,18 @@ class Pipeline:
             for tickets,output in zip(submitted,values):
                 self.success+=int(bool(output))
                 for i,version in tickets:
-                    t=live.get(i)
-                    if isinstance(version,tuple) and t and t.preview==version and not t.output:
+                    parent=live.get(i)
+                    t=next((u for u in parent.parts or [parent] if u.ticket is version),None) if parent else None
+                    if not t and not isinstance(version,tuple):
+                        t=next((u for tr in live.values() for u in tr.parts or [tr]
+                                if u.ticket is version),None)
+                    if isinstance(version,tuple) and parent and parent.preview==version and not parent.output:
                         if output:
-                            t.preliminary=output.rstrip("。.!！…")+"…"
+                            parent.preliminary=output.rstrip("。.!！…")+"…"
                             self.previews+=1
-                    elif t and version==t.serial:
+                    elif t:
                         if output:
-                            t.accept(version,dialogue_punctuation(t.reading.text,output))
+                            t.accept(t.serial,dialogue_punctuation(t.reading.text,output))
                         else:
                             t.failed=True
                             t.requested=None
@@ -495,13 +661,18 @@ class Pipeline:
             raise RuntimeError("翻译超时，请暂停后继续，仍无响应请重开工具。")
         pending={}
         # Oldest first so continuous changes cannot starve another region.
-        for i,t in sorted(live.items(),key=lambda p:(p[1].since or 0,
-                          len(p[1].reading.text) if p[1].reading else 0)):
+        units=[(i,u) for i,tr in live.items() if tr.missing is None for u in tr.parts or [tr]]
+        for i,t in sorted(units,key=lambda p:(p[1].since or 0,
+                          not finished(p[1].reading.text) if p[1].reading else True)):
             if t.requested is not None and now-t.requested>8:
                 raise RuntimeError("翻译超时，请暂停后继续，仍无响应请重开工具。")
             if not t.reading or t.output or t.failed or t.missing is not None:
                 continue
             text=t.reading.text
+            t.fragment=(text.casefold() in {"i","a","the","an"} or
+                        bool(live[i].parts and not finished(text) and len(text)<3 and not item(text)))
+            if t.fragment:
+                continue
             if text in self.cache:
                 self.hits+=1
                 t.output=self.cache[text]
@@ -512,11 +683,13 @@ class Pipeline:
             elif (self.batch is None and (len(pending)<8 or text in pending)
                   and self.ocr_started is None and self.due(t,now)):
                 t.requested=now
-                pending.setdefault(text,[]).append((i,t.serial))
+                pending.setdefault(text,[]).append((i,t.ticket))
+        for t in live.values():
+            t.compose()
         if not pending and self.batch is None and self.ocr_started is None:
             # One speculative clause at most. Completed rows always go first.
             for i,t in live.items():
-                if (not t.growing or t.preview or t.output or t.failed or t.missing is not None
+                if (t.parts or not t.growing or t.preview or t.output or t.failed or t.missing is not None
                         or not t.reading or finished(t.reading.text) or t.requested is not None):
                     continue
                 head=preview_clause(t.reading.text)

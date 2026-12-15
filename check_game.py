@@ -30,6 +30,14 @@ class Stream:
         self.long_versions=set()
         self.completed={}
         self.previewed=set()
+        self.sentences=set()
+        self.shown_sentences=set()
+        self.prefix=set()
+        self.missing_prefix=set()
+        self.sign_frames=0
+        self.multi_frames=0
+        self.deferred=0
+        self.no_output=0
 
     def sample(self,app):
         p=app.pipe
@@ -41,6 +49,18 @@ class Stream:
                 continue
             version=(p.epoch,i,tr.serial)
             visible=i in app.layers.windows
+            units=tr.parts or [tr]
+            for u in units:
+                if finished(u.reading.text):
+                    self.sentences.add(u.ticket)
+                    if visible and u.output:
+                        self.shown_sentences.add(u.ticket)
+            if tr.parts and not tr.output and tr.parts[0].output:
+                ticket=tr.parts[0].ticket
+                if visible:
+                    self.prefix.add(ticket)
+                elif ticket in self.prefix:
+                    self.missing_prefix.add(ticket)
             if visible and tr.preliminary and not tr.output:
                 self.previewed.add(version)
             if len(tr.reading.text)>=40 and finished(tr.reading.text):
@@ -54,6 +74,11 @@ class Stream:
         if self.tick==p.returned:
             return
         self.tick=p.returned
+        self.sign_frames+=int(bool(vars(p).get("waiting_signs",0)))
+        self.deferred+=vars(p).get("waiting_signs",0)
+        self.multi_frames+=int(any(tr.parts and tr.missing is None for tr in p.live().values()))
+        self.no_output+=sum(1 for tr in p.live().values() if tr.reading and tr.missing is None
+                            and tr.failed and not tr.shown())
         lines=sorted((tr.reading for tr in p.live().values() if tr.reading
                       and tr.missing is None and tr.reading.box[1]>(b-t)/2),
                      key=lambda row:(row.box[1],row.box[0]))
@@ -88,6 +113,11 @@ class Stream:
         return dict(transitions=dict(self.counts),length_count_median_p95=stats(self.widths),
                     batch_count_median_p95_ms=stats(self.batches),
                     lower_preview_versions=len(self.previewed),
+                    sentence_versions=len(self.sentences),submitted_sentences=len(self.shown_sentences),
+                    prefixes=len(self.prefix),prefix_without_layer=len(self.missing_prefix),
+                    deferred_sign_frames=self.sign_frames,quote_checks=vars(pipe).get("quote_checks",0),
+                    multi_sentence_frames=self.multi_frames,deferred_sign_blocks=self.deferred,
+                    failed_without_layer=self.no_output,
                     long_punctuated_versions=len(self.long_versions),
                     long_rendered_count_median_p95_ms=stats(list(self.completed.values())),
                     discarded=pipe.discarded,requests=pipe.translation_count)

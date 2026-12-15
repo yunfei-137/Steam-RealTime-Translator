@@ -1,0 +1,737 @@
+[
+  {
+    "group": "dev",
+    "source": "TV Store",
+    "read": "TV Store",
+    "output": "电视机店",
+    "literal": "电视机店"
+  },
+  {
+    "group": "dev",
+    "source": "Pet Store",
+    "read": "pet Store",
+    "output": "宠物店",
+    "literal": "宠物店"
+  },
+  {
+    "group": "dev",
+    "source": "Book Store",
+    "read": "Book Store",
+    "output": "书店",
+    "literal": "书店"
+  },
+  {
+    "group": "dev",
+    "source": "Toy Store",
+    "read": "Toy Store",
+    "output": "玩具店",
+    "literal": "玩具店"
+  },
+  {
+    "group": "dev",
+    "source": "Shoe Store",
+    "read": "Shoe Store",
+    "output": "鞋店",
+    "literal": "鞋店"
+  },
+  {
+    "group": "dev",
+    "source": "Grocery Store",
+    "read": "Grocery Store",
+    "output": "杂货店",
+    "literal": "杂货店"
+  },
+  {
+    "group": "dev",
+    "source": "Hardware Store",
+    "read": "Hardware Store",
+    "output": "五金店",
+    "literal": "五金店"
+  },
+  {
+    "group": "dev",
+    "source": "Furniture Store",
+    "read": "Furniture Store",
+    "output": "家具店",
+    "literal": "家具店"
+  },
+  {
+    "group": "dev",
+    "source": "Candy Store",
+    "read": "Candy Store",
+    "output": "糖果店",
+    "literal": "糖果店"
+  },
+  {
+    "group": "dev",
+    "source": "Drug Store",
+    "read": "Drug Store",
+    "output": "药店",
+    "literal": "药店"
+  },
+  {
+    "group": "dev",
+    "source": "TV STORE",
+    "read": "TV STORE",
+    "output": "电视机店",
+    "literal": "电视机店"
+  },
+  {
+    "group": "dev",
+    "source": "TV-store",
+    "read": "TV-store",
+    "output": "电视机店",
+    "literal": "电视机店"
+  },
+  {
+    "group": "dev",
+    "source": "tv store",
+    "read": "tv store",
+    "output": "电视机店",
+    "literal": "电视机店"
+  },
+  {
+    "group": "dev",
+    "source": "Room 11",
+    "read": "Room 11",
+    "output": "11号房",
+    "literal": "11号房"
+  },
+  {
+    "group": "dev",
+    "source": "Store the water.",
+    "read": "Store the water.",
+    "output": "留取取取出水来。",
+    "literal": "留取取取出水来。"
+  },
+  {
+    "group": "dev",
+    "source": "Store some food.",
+    "read": "Store some food.",
+    "output": "留点吃的吧。",
+    "literal": "留点吃的吧。"
+  },
+  {
+    "group": "dev",
+    "source": "Data store",
+    "read": "Data store",
+    "output": "数据存储",
+    "literal": "数据存储"
+  },
+  {
+    "group": "dev",
+    "source": "Storage",
+    "read": "Storage",
+    "output": "存储",
+    "literal": "存储"
+  },
+  {
+    "group": "dev",
+    "source": "Go to the TV store.",
+    "read": "Go to the TV store.",
+    "output": "去电视机店。",
+    "literal": "去电视机店。"
+  },
+  {
+    "group": "dev",
+    "source": "The hardware store is closed.",
+    "read": "The hardware store is closed.",
+    "output": "五金店关门了。",
+    "literal": "五金店关门了。"
+  },
+  {
+    "group": "dev",
+    "source": "I need a spark plug.",
+    "read": "I need a spark plug.",
+    "output": "我需要火花塞。",
+    "literal": "我需要火花塞。"
+  },
+  {
+    "group": "dev",
+    "source": "Fire hydrant",
+    "read": "Fire hydrant",
+    "output": "消防栓",
+    "literal": "消防栓"
+  },
+  {
+    "group": "dev",
+    "source": "Stay here.",
+    "read": "Stay here.",
+    "output": "呆在这里。",
+    "literal": "呆在这里。"
+  },
+  {
+    "group": "dev",
+    "source": "Leave now.",
+    "read": "Leave now.",
+    "output": "现在离开。",
+    "literal": "现在离开。"
+  },
+  {
+    "group": "dev",
+    "source": "Why?",
+    "read": "Why?",
+    "output": "为什么？",
+    "literal": "为什么？"
+  },
+  {
+    "group": "dev",
+    "source": "Open the gate.",
+    "read": "Open the gate.",
+    "output": "打开大门。",
+    "literal": "打开大门。"
+  },
+  {
+    "group": "dev",
+    "source": "Look out!",
+    "read": "Look out!",
+    "output": "当心！",
+    "literal": "当心！"
+  },
+  {
+    "group": "dev",
+    "source": "Are you okay?",
+    "read": "Are you okay?",
+    "output": "你还好吗？",
+    "literal": "你还好吗？"
+  },
+  {
+    "group": "dev",
+    "source": "We should leave.",
+    "read": "We should leave.",
+    "output": "我们该走了。",
+    "literal": "我们该走了。"
+  },
+  {
+    "group": "dev",
+    "source": "Let's go!",
+    "read": "Let's go!",
+    "output": "我们走！",
+    "literal": "我们走！"
+  },
+  {
+    "group": "hold",
+    "source": "Music store",
+    "read": "Music store",
+    "output": "音像店",
+    "literal": "音像店"
+  },
+  {
+    "group": "hold",
+    "source": "Clothing store",
+    "read": "Clothing store",
+    "output": "服装店",
+    "literal": "服装店"
+  },
+  {
+    "group": "hold",
+    "source": "Electronics Store",
+    "read": "Electronics Store",
+    "output": "电子产品店",
+    "literal": "电子产品店"
+  },
+  {
+    "group": "hold",
+    "source": "Coffee shop",
+    "read": "Coffee shop",
+    "output": "咖啡店",
+    "literal": "咖啡店"
+  },
+  {
+    "group": "hold",
+    "source": "Flower shop",
+    "read": "Flower shop",
+    "output": "花店",
+    "literal": "花店"
+  },
+  {
+    "group": "hold",
+    "source": "Room 23",
+    "read": "Room 23",
+    "output": "23号房",
+    "literal": "23号房"
+  },
+  {
+    "group": "hold",
+    "source": "Check the book store.",
+    "read": "Check the book store.",
+    "output": "查看书店。",
+    "literal": "查看书店。"
+  },
+  {
+    "group": "hold",
+    "source": "We can store these boxes here.",
+    "read": "We can store these boxes here.",
+    "output": "我们可以把这些盒子存放在这里。",
+    "literal": "我们可以把这些盒子存放在这里。"
+  },
+  {
+    "group": "hold",
+    "source": "Storage room",
+    "read": "Storage room",
+    "output": "储藏室",
+    "literal": "储藏室"
+  },
+  {
+    "group": "hold",
+    "source": "I need a spare tire.",
+    "read": "I need a spare tire.",
+    "output": "我需要备胎。",
+    "literal": "我需要备胎。"
+  },
+  {
+    "group": "hold",
+    "source": "Don't leave me.",
+    "read": "Don't leave me.",
+    "output": "不要离开我。",
+    "literal": "不要离开我。"
+  },
+  {
+    "group": "hold",
+    "source": "Can you hear me?",
+    "read": "Can you hear me?",
+    "output": "你能听到我说话吗？",
+    "literal": "你能听到我说话吗？"
+  },
+  {
+    "group": "hold",
+    "source": "The pet store is open.",
+    "read": "The pet store is open.",
+    "output": "宠物店还开着。",
+    "literal": "宠物店还开着。"
+  },
+  {
+    "group": "hold",
+    "source": "He is waiting for us.",
+    "read": "He is waiting for us.",
+    "output": "他在等我们。",
+    "literal": "他在等我们。"
+  },
+  {
+    "group": "hold",
+    "source": "I don't trust her.",
+    "read": "I don't trust her.",
+    "output": "我不信任她。",
+    "literal": "我不信任她。"
+  },
+  {
+    "group": "marks",
+    "source": "He said \"Wait.\"",
+    "read": "He said \"Wait.\"",
+    "output": "他说“等等”",
+    "literal": "他说“等等”"
+  },
+  {
+    "group": "marks",
+    "source": "She asked, \"Why?\"",
+    "read": "She asked, \"Why?\"",
+    "output": "她问:“为什么？”",
+    "literal": "她问:“为什么？”"
+  },
+  {
+    "group": "marks",
+    "source": "“Turn back!”",
+    "read": "\"Turn back!\"",
+    "output": "“回头！”",
+    "literal": "“回头！”"
+  },
+  {
+    "group": "marks",
+    "source": "I can't see.",
+    "read": "I can't see.",
+    "output": "我看不见。",
+    "literal": "我看不见。"
+  },
+  {
+    "group": "marks",
+    "source": "Where is Lee?",
+    "read": "Where is Lee?",
+    "output": "李在甚么处？",
+    "literal": "李在甚么处？"
+  },
+  {
+    "group": "marks",
+    "source": "Go now!",
+    "read": "Go now!",
+    "output": "现在就走！",
+    "literal": "现在就走！"
+  },
+  {
+    "group": "marks",
+    "source": "Wait...",
+    "read": "Wait...",
+    "output": "单单……",
+    "literal": "单单……"
+  },
+  {
+    "group": "marks",
+    "source": "\"Help!\"",
+    "read": "\"Help!\"",
+    "output": "“帮助！”",
+    "literal": "“帮助！”"
+  },
+  {
+    "group": "marks",
+    "source": "Really?!",
+    "read": "Really?!",
+    "output": "真的吗？！",
+    "literal": "真的吗？！"
+  },
+  {
+    "group": "marks",
+    "source": "Don’t move.",
+    "read": "Don't move.",
+    "output": "别动。",
+    "literal": "别动。"
+  },
+  {
+    "group": "marks",
+    "source": "He said \"Wait.\"",
+    "read": "He said \"Wait.\"",
+    "output": "他说“等等”",
+    "literal": "他说“等等”"
+  },
+  {
+    "group": "marks",
+    "source": "She asked, \"Why?\"",
+    "read": "She asked, \"Why?\"",
+    "output": "她问:“为什么？”",
+    "literal": "她问:“为什么？”"
+  },
+  {
+    "group": "marks",
+    "source": "“Turn back!”",
+    "read": "\"Turn back!\"",
+    "output": "“回头！”",
+    "literal": "“回头！”"
+  },
+  {
+    "group": "marks",
+    "source": "I can't see.",
+    "read": "I can't see.",
+    "output": "我看不见。",
+    "literal": "我看不见。"
+  },
+  {
+    "group": "marks",
+    "source": "Where is Lee?",
+    "read": "Where is Lee?",
+    "output": "李在甚么处？",
+    "literal": "李在甚么处？"
+  },
+  {
+    "group": "marks",
+    "source": "Go now!",
+    "read": "GO now!",
+    "output": "快点走！",
+    "literal": "现在就走！"
+  },
+  {
+    "group": "marks",
+    "source": "Wait...",
+    "read": "Wait...",
+    "output": "单单……",
+    "literal": "单单……"
+  },
+  {
+    "group": "marks",
+    "source": "\"Help!\"",
+    "read": "\"Help!\"",
+    "output": "“帮助！”",
+    "literal": "“帮助！”"
+  },
+  {
+    "group": "marks",
+    "source": "Really?!",
+    "read": "Really?!",
+    "output": "真的吗？！",
+    "literal": "真的吗？！"
+  },
+  {
+    "group": "marks",
+    "source": "Don’t move.",
+    "read": "Don't move.",
+    "output": "别动。",
+    "literal": "别动。"
+  },
+  {
+    "group": "marks",
+    "source": "He said \"Wait.\"",
+    "read": "He said \"Wait.\"",
+    "output": "他说“等等”",
+    "literal": "他说“等等”"
+  },
+  {
+    "group": "marks",
+    "source": "She asked, \"Why?\"",
+    "read": "She asked, \"Why?\"",
+    "output": "她问:“为什么？”",
+    "literal": "她问:“为什么？”"
+  },
+  {
+    "group": "marks",
+    "source": "“Turn back!”",
+    "read": "\"Turn back!\"",
+    "output": "“回头！”",
+    "literal": "“回头！”"
+  },
+  {
+    "group": "marks",
+    "source": "I can't see.",
+    "read": "I can't see.",
+    "output": "我看不见。",
+    "literal": "我看不见。"
+  },
+  {
+    "group": "marks",
+    "source": "Where is Lee?",
+    "read": "Where is Lee?",
+    "output": "李在甚么处？",
+    "literal": "李在甚么处？"
+  },
+  {
+    "group": "marks",
+    "source": "Go now!",
+    "read": "Go now!",
+    "output": "现在就走！",
+    "literal": "现在就走！"
+  },
+  {
+    "group": "marks",
+    "source": "Wait...",
+    "read": "Wait...",
+    "output": "单单……",
+    "literal": "单单……"
+  },
+  {
+    "group": "marks",
+    "source": "\"Help!\"",
+    "read": "",
+    "output": null,
+    "literal": "“帮助！”"
+  },
+  {
+    "group": "marks",
+    "source": "Really?!",
+    "read": "Really?!",
+    "output": "真的吗？！",
+    "literal": "真的吗？！"
+  },
+  {
+    "group": "marks",
+    "source": "Don’t move.",
+    "read": "Don't move.",
+    "output": "别动。",
+    "literal": "别动。"
+  },
+  {
+    "group": "marks",
+    "source": "He said \"Wait.\"",
+    "read": "He said \"Wait.\"",
+    "output": "他说“等等”",
+    "literal": "他说“等等”"
+  },
+  {
+    "group": "marks",
+    "source": "She asked, \"Why?\"",
+    "read": "She asked, \"Why?\"",
+    "output": "她问:“为什么？”",
+    "literal": "她问:“为什么？”"
+  },
+  {
+    "group": "marks",
+    "source": "“Turn back!”",
+    "read": "\"Turn back!\"",
+    "output": "“回头！”",
+    "literal": "“回头！”"
+  },
+  {
+    "group": "marks",
+    "source": "I can't see.",
+    "read": "I can't see.",
+    "output": "我看不见。",
+    "literal": "我看不见。"
+  },
+  {
+    "group": "marks",
+    "source": "Where is Lee?",
+    "read": "Where is Lee?",
+    "output": "李在甚么处？",
+    "literal": "李在甚么处？"
+  },
+  {
+    "group": "marks",
+    "source": "Go now!",
+    "read": "Go now!",
+    "output": "现在就走！",
+    "literal": "现在就走！"
+  },
+  {
+    "group": "marks",
+    "source": "Wait...",
+    "read": "Wait...",
+    "output": "单单……",
+    "literal": "单单……"
+  },
+  {
+    "group": "marks",
+    "source": "\"Help!\"",
+    "read": "\"Help!\"",
+    "output": "“帮助！”",
+    "literal": "“帮助！”"
+  },
+  {
+    "group": "marks",
+    "source": "Really?!",
+    "read": "Really?!",
+    "output": "真的吗？！",
+    "literal": "真的吗？！"
+  },
+  {
+    "group": "marks",
+    "source": "Don’t move.",
+    "read": "Don't move.",
+    "output": "别动。",
+    "literal": "别动。"
+  },
+  {
+    "group": "control",
+    "source": "Room 11",
+    "read": "Room 11",
+    "output": "11号房",
+    "literal": "11号房"
+  },
+  {
+    "group": "control",
+    "source": "11:30",
+    "read": "",
+    "output": null,
+    "literal": "11:30 (英语)。"
+  },
+  {
+    "group": "control",
+    "source": "It costs $11.",
+    "read": "It costs $11.",
+    "output": "费用为11美元。",
+    "literal": "费用为11美元。"
+  },
+  {
+    "group": "control",
+    "source": "11%",
+    "read": "",
+    "output": null,
+    "literal": "11%"
+  },
+  {
+    "group": "control",
+    "source": "3.5",
+    "read": "",
+    "output": null,
+    "literal": "3.5"
+  },
+  {
+    "group": "control",
+    "source": "[F11]",
+    "read": "",
+    "output": null,
+    "literal": "[F11]"
+  },
+  {
+    "group": "control",
+    "source": "11 batteries",
+    "read": "11 batteries",
+    "output": "11 电池",
+    "literal": "11 电池"
+  },
+  {
+    "group": "control",
+    "source": "Chapter 11",
+    "read": "Chapter 11",
+    "output": "第11章",
+    "literal": "第11章"
+  },
+  {
+    "group": "control",
+    "source": "Version 2.1",
+    "read": "Version 2.1",
+    "output": "第2.1号版本",
+    "literal": "第2.1号版本"
+  },
+  {
+    "group": "control",
+    "source": "Mr. Jones",
+    "read": "Mr. Jones",
+    "output": "琼斯先生",
+    "literal": "琼斯先生"
+  },
+  {
+    "group": "control",
+    "source": "Dr. Lee",
+    "read": "Dr. Lee",
+    "output": "李医生",
+    "literal": "李医生"
+  },
+  {
+    "group": "control",
+    "source": "U.S. Army",
+    "read": "U.S. Army",
+    "output": "美军",
+    "literal": "美军"
+  },
+  {
+    "group": "control",
+    "source": "Level 11",
+    "read": "Level 11",
+    "output": "第11关",
+    "literal": "第11关"
+  },
+  {
+    "group": "control",
+    "source": "Gate 11",
+    "read": "Gate 11",
+    "output": "11号门",
+    "literal": "11号门"
+  },
+  {
+    "group": "control",
+    "source": "11 minutes left.",
+    "read": "11 minutes left.",
+    "output": "还剩11分钟。",
+    "literal": "还剩11分钟。"
+  },
+  {
+    "group": "control",
+    "source": "11:45 AM",
+    "read": "11:45 AM",
+    "output": "上午11:45时",
+    "literal": "上午11:45时"
+  },
+  {
+    "group": "control",
+    "source": "Part II",
+    "read": "Part II",
+    "output": "第二编",
+    "literal": "第二编"
+  },
+  {
+    "group": "control",
+    "source": "Floor 11",
+    "read": "Floor 11",
+    "output": "11楼",
+    "literal": "11楼"
+  },
+  {
+    "group": "control",
+    "source": "Call 911",
+    "read": "Call 911",
+    "output": "拨打911",
+    "literal": "拨打911"
+  },
+  {
+    "group": "control",
+    "source": "Box 11",
+    "read": "Box 11",
+    "output": "11号箱",
+    "literal": "11号箱"
+  }
+]

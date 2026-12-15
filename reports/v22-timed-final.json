@@ -1,0 +1,3511 @@
+{
+  "n": 60,
+  "hits": 60,
+  "holes": 0,
+  "median": 11.0,
+  "cpu": 3.5,
+  "ready": 565,
+  "overlap": 0,
+  "rows": [
+    {
+      "text": [
+        "TV Store"
+      ],
+      "hits": [
+        52
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          52,
+          [
+            "TV Store"
+          ],
+          [
+            [
+              "TV Store",
+              "电视机店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          51,
+          1,
+          2,
+          1,
+          2,
+          "TV Store",
+          49.7
+        ],
+        [
+          "translated",
+          0,
+          51,
+          1
+        ],
+        [
+          "layer",
+          0,
+          52,
+          1
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Pet Store"
+      ],
+      "hits": [
+        30
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          30,
+          [
+            "pet Store"
+          ],
+          [
+            [
+              "pet Store",
+              "宠物店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          29,
+          6,
+          3,
+          2,
+          2,
+          "pet Store",
+          29.0
+        ],
+        [
+          "translated",
+          0,
+          29,
+          6
+        ],
+        [
+          "layer",
+          0,
+          30,
+          6
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Book Store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Book Store"
+          ],
+          [
+            [
+              "Book Store",
+              "书店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          11,
+          4,
+          3,
+          2,
+          "Book Store",
+          10.2
+        ],
+        [
+          "translated",
+          0,
+          10,
+          11
+        ],
+        [
+          "layer",
+          0,
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Toy Store"
+      ],
+      "hits": [
+        29
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          29,
+          [
+            "Toy Store"
+          ],
+          [
+            [
+              "Toy Store",
+              "玩具店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          29,
+          16,
+          5,
+          4,
+          2,
+          "Toy Store",
+          28.4
+        ],
+        [
+          "translated",
+          0,
+          29,
+          16
+        ],
+        [
+          "layer",
+          0,
+          29,
+          16
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Shoe Store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Shoe Store"
+          ],
+          [
+            [
+              "Shoe Store",
+              "鞋店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          21,
+          6,
+          5,
+          2,
+          "Shoe Store",
+          10.1
+        ],
+        [
+          "translated",
+          0,
+          10,
+          21
+        ],
+        [
+          "layer",
+          0,
+          11,
+          21
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Grocery Store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Grocery Store"
+          ],
+          [
+            [
+              "Grocery Store",
+              "杂货店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          26,
+          7,
+          6,
+          2,
+          "Grocery Store",
+          10.0
+        ],
+        [
+          "translated",
+          0,
+          10,
+          26
+        ],
+        [
+          "layer",
+          0,
+          11,
+          26
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Hardware Store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Hardware Store"
+          ],
+          [
+            [
+              "Hardware Store",
+              "五金店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          31,
+          8,
+          7,
+          2,
+          "Hardware Store",
+          9.9
+        ],
+        [
+          "translated",
+          0,
+          10,
+          31
+        ],
+        [
+          "layer",
+          0,
+          11,
+          31
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Furniture Store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Furniture Store"
+          ],
+          [
+            [
+              "Furniture Store",
+              "家具店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          36,
+          9,
+          8,
+          2,
+          "Furniture Store",
+          9.9
+        ],
+        [
+          "translated",
+          0,
+          10,
+          36
+        ],
+        [
+          "layer",
+          0,
+          11,
+          36
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Candy Store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Candy Store"
+          ],
+          [
+            [
+              "Candy Store",
+              "糖果店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          41,
+          10,
+          9,
+          2,
+          "Candy Store",
+          10.0
+        ],
+        [
+          "translated",
+          0,
+          10,
+          41
+        ],
+        [
+          "layer",
+          0,
+          11,
+          41
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Drug Store"
+      ],
+      "hits": [
+        10
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Drug Store"
+          ],
+          [
+            [
+              "Drug Store",
+              "药店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          46,
+          11,
+          10,
+          2,
+          "Drug Store",
+          9.9
+        ],
+        [
+          "translated",
+          0,
+          10,
+          46
+        ],
+        [
+          "layer",
+          0,
+          10,
+          46
+        ]
+      ]
+    },
+    {
+      "text": [
+        "TV STORE"
+      ],
+      "hits": [
+        10
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "TV STORE"
+          ],
+          [
+            [
+              "TV STORE",
+              "电视机店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          51,
+          12,
+          11,
+          2,
+          "TV STORE",
+          9.9
+        ],
+        [
+          "translated",
+          0,
+          10,
+          51
+        ],
+        [
+          "layer",
+          0,
+          10,
+          51
+        ]
+      ]
+    },
+    {
+      "text": [
+        "TV-store"
+      ],
+      "hits": [
+        29
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          29,
+          [
+            "TV-store"
+          ],
+          [
+            [
+              "TV-store",
+              "电视机店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          29,
+          56,
+          13,
+          12,
+          2,
+          "TV-store",
+          28.7
+        ],
+        [
+          "translated",
+          0,
+          29,
+          56
+        ],
+        [
+          "layer",
+          0,
+          29,
+          56
+        ]
+      ]
+    },
+    {
+      "text": [
+        "tv store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "tv store"
+          ],
+          [
+            [
+              "tv store",
+              "电视机店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          11,
+          61,
+          14,
+          13,
+          2,
+          "tv store",
+          10.5
+        ],
+        [
+          "translated",
+          0,
+          11,
+          61
+        ],
+        [
+          "layer",
+          0,
+          11,
+          61
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Room 11"
+      ],
+      "hits": [
+        30
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          30,
+          [
+            "Room 11"
+          ],
+          [
+            [
+              "Room 11",
+              "11号房"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          29,
+          66,
+          15,
+          14,
+          2,
+          "Room 11",
+          29.1
+        ],
+        [
+          "translated",
+          0,
+          29,
+          66
+        ],
+        [
+          "layer",
+          0,
+          30,
+          66
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Store the water."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Store the water."
+          ],
+          [
+            [
+              "Store the water.",
+              "把水存起来。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          11,
+          71,
+          16,
+          15,
+          2,
+          "Store the water.",
+          10.5
+        ],
+        [
+          "translated",
+          0,
+          11,
+          71
+        ],
+        [
+          "layer",
+          0,
+          11,
+          71
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Store some food."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Store some food."
+          ],
+          [
+            [
+              "Store some food.",
+              "储存一些食物。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          76,
+          17,
+          16,
+          2,
+          "Store some food.",
+          10.3
+        ],
+        [
+          "translated",
+          0,
+          10,
+          76
+        ],
+        [
+          "layer",
+          0,
+          11,
+          76
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Data store"
+      ],
+      "hits": [
+        115
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Data store"
+          ],
+          []
+        ],
+        [
+          115,
+          [
+            "Data store"
+          ],
+          [
+            [
+              "Data store",
+              "数据存储"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          11,
+          81,
+          18,
+          17,
+          2,
+          "Data store",
+          10.0
+        ],
+        [
+          "request",
+          0,
+          48,
+          81
+        ],
+        [
+          "translated",
+          0,
+          114,
+          81
+        ],
+        [
+          "layer",
+          0,
+          115,
+          81
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Storage"
+      ],
+      "hits": [
+        96
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          29,
+          [
+            "Storage"
+          ],
+          []
+        ],
+        [
+          96,
+          [
+            "Storage"
+          ],
+          [
+            [
+              "Storage",
+              "存储"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          29,
+          86,
+          19,
+          18,
+          2,
+          "Storage",
+          28.8
+        ],
+        [
+          "request",
+          0,
+          48,
+          86
+        ],
+        [
+          "translated",
+          0,
+          95,
+          86
+        ],
+        [
+          "layer",
+          0,
+          96,
+          86
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Go to the TV store."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Go to the TV store."
+          ],
+          [
+            [
+              "Go to the TV store.",
+              "去电视机店。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          91,
+          20,
+          19,
+          2,
+          "Go to the TV store.",
+          10.2
+        ],
+        [
+          "translated",
+          0,
+          10,
+          91
+        ],
+        [
+          "layer",
+          0,
+          11,
+          91
+        ]
+      ]
+    },
+    {
+      "text": [
+        "The hardware store is closed."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "The hardware store is closed."
+          ],
+          [
+            [
+              "The hardware store is closed.",
+              "五金店关门了。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          96,
+          21,
+          20,
+          2,
+          "The hardware store is closed.",
+          10.0
+        ],
+        [
+          "translated",
+          0,
+          10,
+          96
+        ],
+        [
+          "layer",
+          0,
+          11,
+          96
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I need a spark plug."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "I need a spark plug."
+          ],
+          [
+            [
+              "I need a spark plug.",
+              "我需要火花塞。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          101,
+          22,
+          21,
+          2,
+          "I need a spark plug.",
+          9.9
+        ],
+        [
+          "translated",
+          0,
+          10,
+          101
+        ],
+        [
+          "layer",
+          0,
+          11,
+          101
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Fire hydrant"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Fire hydrant"
+          ],
+          [
+            [
+              "Fire hydrant",
+              "消防栓"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          11,
+          106,
+          23,
+          22,
+          2,
+          "Fire hydrant",
+          10.4
+        ],
+        [
+          "translated",
+          0,
+          11,
+          106
+        ],
+        [
+          "layer",
+          0,
+          11,
+          106
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Stay here."
+      ],
+      "hits": [
+        68
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Stay here."
+          ],
+          []
+        ],
+        [
+          68,
+          [
+            "Stay here."
+          ],
+          [
+            [
+              "Stay here.",
+              "呆在这里。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          111,
+          24,
+          23,
+          2,
+          "Stay here.",
+          9.9
+        ],
+        [
+          "request",
+          0,
+          10,
+          111
+        ],
+        [
+          "translated",
+          0,
+          67,
+          111
+        ],
+        [
+          "layer",
+          0,
+          68,
+          111
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Leave now."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Leave now."
+          ],
+          [
+            [
+              "Leave now.",
+              "马上离开。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          116,
+          25,
+          24,
+          2,
+          "Leave now.",
+          10.1
+        ],
+        [
+          "translated",
+          0,
+          10,
+          116
+        ],
+        [
+          "layer",
+          0,
+          11,
+          116
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Why?"
+      ],
+      "hits": [
+        77
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          29,
+          [
+            "Why?"
+          ],
+          []
+        ],
+        [
+          77,
+          [
+            "Why?"
+          ],
+          [
+            [
+              "Why?",
+              "为什么？"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          29,
+          121,
+          26,
+          25,
+          2,
+          "Why?",
+          28.7
+        ],
+        [
+          "request",
+          0,
+          29,
+          121
+        ],
+        [
+          "translated",
+          0,
+          77,
+          121
+        ],
+        [
+          "layer",
+          0,
+          77,
+          121
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Open the gate."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Open the gate."
+          ],
+          [
+            [
+              "Open the gate.",
+              "打开大门。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          126,
+          27,
+          26,
+          2,
+          "Open the gate.",
+          9.8
+        ],
+        [
+          "translated",
+          0,
+          10,
+          126
+        ],
+        [
+          "layer",
+          0,
+          11,
+          126
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Look out!"
+      ],
+      "hits": [
+        58
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Look out!"
+          ],
+          []
+        ],
+        [
+          58,
+          [
+            "Look out!"
+          ],
+          [
+            [
+              "Look out!",
+              "当心！"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          131,
+          28,
+          27,
+          2,
+          "Look out!",
+          10.2
+        ],
+        [
+          "request",
+          0,
+          10,
+          131
+        ],
+        [
+          "translated",
+          0,
+          58,
+          131
+        ],
+        [
+          "layer",
+          0,
+          58,
+          131
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Are you okay?"
+      ],
+      "hits": [
+        48
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Are you okay?"
+          ],
+          []
+        ],
+        [
+          48,
+          [
+            "Are you okay?"
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          136,
+          29,
+          28,
+          2,
+          "Are you okay?",
+          10.0
+        ],
+        [
+          "request",
+          0,
+          10,
+          136
+        ],
+        [
+          "translated",
+          0,
+          47,
+          136
+        ],
+        [
+          "layer",
+          0,
+          48,
+          136
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We should leave."
+      ],
+      "hits": [
+        68
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "We should leave."
+          ],
+          []
+        ],
+        [
+          68,
+          [
+            "We should leave."
+          ],
+          [
+            [
+              "We should leave.",
+              "我们该走了。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          141,
+          30,
+          29,
+          2,
+          "We should leave.",
+          10.0
+        ],
+        [
+          "request",
+          0,
+          10,
+          141
+        ],
+        [
+          "translated",
+          0,
+          67,
+          141
+        ],
+        [
+          "layer",
+          0,
+          68,
+          141
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Let's go!"
+      ],
+      "hits": [
+        77
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          30,
+          [
+            "Let's go!"
+          ],
+          []
+        ],
+        [
+          77,
+          [
+            "Let's go!"
+          ],
+          [
+            [
+              "Let's go!",
+              "我们走！"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          30,
+          146,
+          31,
+          30,
+          2,
+          "Let's go!",
+          29.3
+        ],
+        [
+          "request",
+          0,
+          29,
+          146
+        ],
+        [
+          "translated",
+          0,
+          76,
+          146
+        ],
+        [
+          "layer",
+          0,
+          77,
+          146
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Music store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Music store"
+          ],
+          [
+            [
+              "Music store",
+              "音像店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          151,
+          32,
+          31,
+          2,
+          "Music store",
+          10.2
+        ],
+        [
+          "translated",
+          0,
+          10,
+          151
+        ],
+        [
+          "layer",
+          0,
+          11,
+          151
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Clothing store"
+      ],
+      "hits": [
+        10
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Clothing store"
+          ],
+          [
+            [
+              "Clothing store",
+              "服装店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          156,
+          33,
+          32,
+          2,
+          "Clothing store",
+          9.9
+        ],
+        [
+          "translated",
+          0,
+          10,
+          156
+        ],
+        [
+          "layer",
+          0,
+          10,
+          156
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Electronics Store"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Electronics Store"
+          ],
+          [
+            [
+              "Electronics Store",
+              "电子产品店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          161,
+          34,
+          33,
+          2,
+          "Electronics Store",
+          10.0
+        ],
+        [
+          "translated",
+          0,
+          10,
+          161
+        ],
+        [
+          "layer",
+          0,
+          11,
+          161
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Coffee shop"
+      ],
+      "hits": [
+        30
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          30,
+          [
+            "Coffee shop"
+          ],
+          [
+            [
+              "Coffee shop",
+              "咖啡店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          29,
+          166,
+          35,
+          34,
+          2,
+          "Coffee shop",
+          29.2
+        ],
+        [
+          "translated",
+          0,
+          29,
+          166
+        ],
+        [
+          "layer",
+          0,
+          30,
+          166
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Flower shop"
+      ],
+      "hits": [
+        10
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Flower shop"
+          ],
+          [
+            [
+              "Flower shop",
+              "花店"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          171,
+          36,
+          35,
+          2,
+          "Flower shop",
+          10.0
+        ],
+        [
+          "translated",
+          0,
+          10,
+          171
+        ],
+        [
+          "layer",
+          0,
+          10,
+          171
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Room 23"
+      ],
+      "hits": [
+        30
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          30,
+          [
+            "Room 23"
+          ],
+          [
+            [
+              "Room 23",
+              "23号房"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          30,
+          176,
+          37,
+          36,
+          2,
+          "Room 23",
+          29.4
+        ],
+        [
+          "translated",
+          0,
+          30,
+          176
+        ],
+        [
+          "layer",
+          0,
+          30,
+          176
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Check the book store."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Check the book store."
+          ],
+          [
+            [
+              "Check the book store.",
+              "查看书店。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          181,
+          38,
+          37,
+          2,
+          "Check the book store.",
+          10.2
+        ],
+        [
+          "translated",
+          0,
+          10,
+          181
+        ],
+        [
+          "layer",
+          0,
+          11,
+          181
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We can store these boxes here."
+      ],
+      "hits": [
+        88
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "We can store these boxes here."
+          ],
+          []
+        ],
+        [
+          88,
+          [
+            "We can store these boxes here."
+          ],
+          [
+            [
+              "We can store these boxes here.",
+              "我们可以把这些盒子存放在这里。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          186,
+          39,
+          38,
+          2,
+          "We can store these boxes here.",
+          9.9
+        ],
+        [
+          "request",
+          0,
+          10,
+          186
+        ],
+        [
+          "translated",
+          0,
+          86,
+          186
+        ],
+        [
+          "layer",
+          0,
+          88,
+          186
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Storage room"
+      ],
+      "hits": [
+        95
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Storage room"
+          ],
+          []
+        ],
+        [
+          95,
+          [
+            "Storage room"
+          ],
+          [
+            [
+              "Storage room",
+              "储藏室"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          191,
+          40,
+          39,
+          2,
+          "Storage room",
+          9.9
+        ],
+        [
+          "request",
+          0,
+          47,
+          191
+        ],
+        [
+          "translated",
+          0,
+          95,
+          191
+        ],
+        [
+          "layer",
+          0,
+          95,
+          191
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I need a spare tire."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "I need a spare tire."
+          ],
+          [
+            [
+              "I need a spare tire.",
+              "我需要备胎。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          11,
+          196,
+          41,
+          40,
+          2,
+          "I need a spare tire.",
+          10.5
+        ],
+        [
+          "translated",
+          0,
+          11,
+          196
+        ],
+        [
+          "layer",
+          0,
+          11,
+          196
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Don't leave me."
+      ],
+      "hits": [
+        68
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Don't leave me."
+          ],
+          []
+        ],
+        [
+          68,
+          [
+            "Don't leave me."
+          ],
+          [
+            [
+              "Don't leave me.",
+              "不要离开我。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          201,
+          42,
+          41,
+          2,
+          "Don't leave me.",
+          9.9
+        ],
+        [
+          "request",
+          0,
+          10,
+          201
+        ],
+        [
+          "translated",
+          0,
+          67,
+          201
+        ],
+        [
+          "layer",
+          0,
+          68,
+          201
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Can you hear me?"
+      ],
+      "hits": [
+        88
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Can you hear me?"
+          ],
+          []
+        ],
+        [
+          88,
+          [
+            "Can you hear me?"
+          ],
+          [
+            [
+              "Can you hear me?",
+              "你能听到我说话吗？"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          206,
+          43,
+          42,
+          2,
+          "Can you hear me?",
+          9.9
+        ],
+        [
+          "request",
+          0,
+          10,
+          206
+        ],
+        [
+          "translated",
+          0,
+          87,
+          206
+        ],
+        [
+          "layer",
+          0,
+          88,
+          206
+        ]
+      ]
+    },
+    {
+      "text": [
+        "The pet store is open."
+      ],
+      "hits": [
+        10
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "The pet store is open."
+          ],
+          [
+            [
+              "The pet store is open.",
+              "宠物店还开着。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          211,
+          44,
+          43,
+          2,
+          "The pet store is open.",
+          9.7
+        ],
+        [
+          "translated",
+          0,
+          10,
+          211
+        ],
+        [
+          "layer",
+          0,
+          10,
+          211
+        ]
+      ]
+    },
+    {
+      "text": [
+        "He is waiting for us."
+      ],
+      "hits": [
+        77
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          20,
+          [
+            "He is waiting for us."
+          ],
+          []
+        ],
+        [
+          77,
+          [
+            "He is waiting for us."
+          ],
+          [
+            [
+              "He is waiting for us.",
+              "他在等我们。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          20,
+          216,
+          45,
+          44,
+          2,
+          "He is waiting for us.",
+          19.3
+        ],
+        [
+          "request",
+          0,
+          19,
+          216
+        ],
+        [
+          "translated",
+          0,
+          76,
+          216
+        ],
+        [
+          "layer",
+          0,
+          77,
+          216
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I don't trust her."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "I don't trust her."
+          ],
+          [
+            [
+              "I don't trust her.",
+              "我不信任她。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          221,
+          46,
+          45,
+          2,
+          "I don't trust her.",
+          10.3
+        ],
+        [
+          "translated",
+          0,
+          10,
+          221
+        ],
+        [
+          "layer",
+          0,
+          11,
+          221
+        ]
+      ]
+    },
+    {
+      "text": [
+        "They can store the food here."
+      ],
+      "hits": [
+        96
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "They can store the food here."
+          ],
+          []
+        ],
+        [
+          96,
+          [
+            "They can store the food here."
+          ],
+          [
+            [
+              "They can store the food here.",
+              "他们可以在这里储存食物。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          226,
+          47,
+          46,
+          2,
+          "They can store the food here.",
+          9.9
+        ],
+        [
+          "request",
+          0,
+          10,
+          226
+        ],
+        [
+          "translated",
+          0,
+          95,
+          226
+        ],
+        [
+          "layer",
+          0,
+          96,
+          226
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Can we get back before dark?"
+      ],
+      "hits": [
+        117
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Can we get back before dark?"
+          ],
+          []
+        ],
+        [
+          117,
+          [
+            "Can we get back before dark?"
+          ],
+          [
+            [
+              "Can we get back before dark?",
+              "我们能在天黑前回去吗？"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          231,
+          48,
+          47,
+          2,
+          "Can we get back before dark?",
+          10.1
+        ],
+        [
+          "request",
+          0,
+          10,
+          231
+        ],
+        [
+          "translated",
+          0,
+          116,
+          231
+        ],
+        [
+          "layer",
+          0,
+          117,
+          231
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Go to the clothing store."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Go to the clothing store."
+          ],
+          [
+            [
+              "Go to the clothing store.",
+              "去服装店。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          236,
+          49,
+          48,
+          2,
+          "Go to the clothing store.",
+          10.3
+        ],
+        [
+          "translated",
+          0,
+          10,
+          236
+        ],
+        [
+          "layer",
+          0,
+          11,
+          236
+        ]
+      ]
+    },
+    {
+      "text": [
+        "The shoe shop is closed."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "The shoe shop is closed."
+          ],
+          [
+            [
+              "The shoe shop is closed.",
+              "鞋店关门了。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          241,
+          50,
+          49,
+          2,
+          "The shoe shop is closed.",
+          10.1
+        ],
+        [
+          "translated",
+          0,
+          10,
+          241
+        ],
+        [
+          "layer",
+          0,
+          11,
+          241
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Search the drug store."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Search the drug store."
+          ],
+          [
+            [
+              "Search the drug store.",
+              "搜查药店。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          11,
+          246,
+          51,
+          50,
+          2,
+          "Search the drug store.",
+          10.7
+        ],
+        [
+          "translated",
+          0,
+          11,
+          246
+        ],
+        [
+          "layer",
+          0,
+          11,
+          246
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Open the back door."
+      ],
+      "hits": [
+        10
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "Open the back door."
+          ],
+          [
+            [
+              "Open the back door.",
+              "打开后门。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          251,
+          52,
+          51,
+          2,
+          "Open the back door.",
+          9.7
+        ],
+        [
+          "translated",
+          0,
+          10,
+          251
+        ],
+        [
+          "layer",
+          0,
+          10,
+          251
+        ]
+      ]
+    },
+    {
+      "text": [
+        "That's not our car."
+      ],
+      "hits": [
+        68
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "That's not our car."
+          ],
+          []
+        ],
+        [
+          68,
+          [
+            "That's not our car."
+          ],
+          [
+            [
+              "That's not our car.",
+              "这不是我们的车。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          256,
+          53,
+          52,
+          2,
+          "That's not our car.",
+          10.0
+        ],
+        [
+          "request",
+          0,
+          10,
+          256
+        ],
+        [
+          "translated",
+          0,
+          67,
+          256
+        ],
+        [
+          "layer",
+          0,
+          68,
+          256
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Visit the furniture store."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Visit the furniture store."
+          ],
+          [
+            [
+              "Visit the furniture store.",
+              "去家具店。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          11,
+          261,
+          54,
+          53,
+          2,
+          "Visit the furniture store.",
+          10.5
+        ],
+        [
+          "translated",
+          0,
+          11,
+          261
+        ],
+        [
+          "layer",
+          0,
+          11,
+          261
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We still have 11 minutes."
+      ],
+      "hits": [
+        96
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "We still have 11 minutes."
+          ],
+          []
+        ],
+        [
+          96,
+          [
+            "We still have 11 minutes."
+          ],
+          [
+            [
+              "We still have 11 minutes.",
+              "我们还有11分钟。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          266,
+          55,
+          54,
+          2,
+          "We still have 11 minutes.",
+          9.7
+        ],
+        [
+          "request",
+          0,
+          10,
+          266
+        ],
+        [
+          "translated",
+          0,
+          95,
+          266
+        ],
+        [
+          "layer",
+          0,
+          96,
+          266
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Where is the shelter?"
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Where is the shelter?"
+          ],
+          [
+            [
+              "Where is the shelter?",
+              "避难所在哪儿？"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          271,
+          56,
+          55,
+          2,
+          "Where is the shelter?",
+          9.8
+        ],
+        [
+          "translated",
+          0,
+          10,
+          271
+        ],
+        [
+          "layer",
+          0,
+          11,
+          271
+        ]
+      ]
+    },
+    {
+      "text": [
+        "She has a broken radio."
+      ],
+      "hits": [
+        106
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "She has a broken radio."
+          ],
+          []
+        ],
+        [
+          106,
+          [
+            "She has a broken radio."
+          ],
+          [
+            [
+              "She has a broken radio.",
+              "她的收音机断了。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          276,
+          57,
+          56,
+          2,
+          "She has a broken radio.",
+          9.9
+        ],
+        [
+          "request",
+          0,
+          10,
+          276
+        ],
+        [
+          "translated",
+          0,
+          105,
+          276
+        ],
+        [
+          "layer",
+          0,
+          106,
+          276
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Leave the flower shop."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Leave the flower shop."
+          ],
+          [
+            [
+              "Leave the flower shop.",
+              "离开花店。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          281,
+          58,
+          57,
+          2,
+          "Leave the flower shop.",
+          10.0
+        ],
+        [
+          "translated",
+          0,
+          10,
+          281
+        ],
+        [
+          "layer",
+          0,
+          11,
+          281
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I can't hear you."
+      ],
+      "hits": [
+        77
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "I can't hear you."
+          ],
+          []
+        ],
+        [
+          77,
+          [
+            "I can't hear you."
+          ],
+          [
+            [
+              "I can't hear you.",
+              "我听不见。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          286,
+          59,
+          58,
+          2,
+          "I can't hear you.",
+          10.1
+        ],
+        [
+          "request",
+          0,
+          10,
+          286
+        ],
+        [
+          "translated",
+          0,
+          76,
+          286
+        ],
+        [
+          "layer",
+          0,
+          77,
+          286
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Find the toy store."
+      ],
+      "hits": [
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "Find the toy store."
+          ],
+          [
+            [
+              "Find the toy store.",
+              "找到玩具店。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          291,
+          60,
+          59,
+          2,
+          "Find the toy store.",
+          10.0
+        ],
+        [
+          "translated",
+          0,
+          10,
+          291
+        ],
+        [
+          "layer",
+          0,
+          11,
+          291
+        ]
+      ]
+    },
+    {
+      "text": [
+        "He is still outside."
+      ],
+      "hits": [
+        68
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "He is still outside."
+          ],
+          []
+        ],
+        [
+          68,
+          [
+            "He is still outside."
+          ],
+          [
+            [
+              "He is still outside.",
+              "他还在外面。"
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        [
+          "ocr",
+          0,
+          10,
+          296,
+          61,
+          60,
+          2,
+          "He is still outside.",
+          10.0
+        ],
+        [
+          "request",
+          0,
+          10,
+          296
+        ],
+        [
+          "translated",
+          0,
+          67,
+          296
+        ],
+        [
+          "layer",
+          0,
+          68,
+          296
+        ]
+      ]
+    }
+  ]
+}

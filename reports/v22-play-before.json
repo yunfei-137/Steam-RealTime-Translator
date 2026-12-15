@@ -1,0 +1,4464 @@
+{
+  "n": 80,
+  "hits": 78,
+  "holes": 21,
+  "median": 47.5,
+  "cpu": 17.31,
+  "ready": 534,
+  "overlap": 0,
+  "rows": [
+    {
+      "text": [
+        "Go now.",
+        "I can help."
+      ],
+      "hits": [
+        106,
+        70
+      ],
+      "holes": [
+        0
+      ],
+      "requests": 3,
+      "history": [
+        [
+          0,
+          [],
+          []
+        ],
+        [
+          39,
+          [
+            "GO"
+          ],
+          []
+        ],
+        [
+          61,
+          [
+            "GO"
+          ],
+          [
+            [
+              "GO",
+              "快走"
+            ]
+          ]
+        ],
+        [
+          176,
+          [
+            "Go now."
+          ],
+          []
+        ],
+        [
+          246,
+          [
+            "Go now."
+          ],
+          [
+            [
+              "Go now.",
+              "现在去。"
+            ]
+          ]
+        ],
+        [
+          597,
+          [
+            "Go now. I"
+          ],
+          []
+        ],
+        [
+          712,
+          [
+            "Go now. I can help."
+          ],
+          []
+        ],
+        [
+          770,
+          [
+            "Go now. I can help."
+          ],
+          [
+            [
+              "Go now. I can help.",
+              "走吧，我可以帮忙。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Wait!",
+        "Are you okay?",
+        "I'm fine."
+      ],
+      "hits": [
+        34,
+        62,
+        74
+      ],
+      "holes": [],
+      "requests": 2,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          174,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          723,
+          [
+            "Wait!",
+            "Are you okay?"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          762,
+          [
+            "Wait!",
+            "Are you okay?"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ]
+          ]
+        ],
+        [
+          1139,
+          [
+            "Are you okay?",
+            "Wait!"
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ],
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1285,
+          [
+            "Are you okay?",
+            "I'm fine.",
+            "Wait!"
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1334,
+          [
+            "Are you okay?",
+            "I'm fine.",
+            "Wait!"
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ],
+            [
+              "I'm fine.",
+              "我没事。"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "No.",
+        "I know.",
+        "Stay here."
+      ],
+      "hits": [
+        33,
+        102,
+        99
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          173,
+          [
+            "No."
+          ],
+          [
+            [
+              "No.",
+              "不。"
+            ]
+          ]
+        ],
+        [
+          592,
+          [
+            "No. I"
+          ],
+          []
+        ],
+        [
+          715,
+          [
+            "No. I know."
+          ],
+          []
+        ],
+        [
+          802,
+          [
+            "No. I know."
+          ],
+          [
+            [
+              "No. I know.",
+              "号我知道。"
+            ]
+          ]
+        ],
+        [
+          1153,
+          [
+            "No. I know. St"
+          ],
+          []
+        ],
+        [
+          1274,
+          [
+            "No. I know. St"
+          ],
+          [
+            [
+              "No. I know. St",
+              "不，我知道，圣・・・"
+            ]
+          ]
+        ],
+        [
+          1283,
+          [
+            "No. I know. Stay here."
+          ],
+          []
+        ],
+        [
+          1359,
+          [
+            "No. I know. Stay here."
+          ],
+          [
+            [
+              "No. I know. Stay here.",
+              "不 我知道 待在这里。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Come on!",
+        "We have to go."
+      ],
+      "hits": [
+        62,
+        66
+      ],
+      "holes": [],
+      "requests": 2,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          155,
+          [
+            "Come on!"
+          ],
+          []
+        ],
+        [
+          202,
+          [
+            "Come on!"
+          ],
+          [
+            [
+              "Come on!",
+              "来吧！"
+            ]
+          ]
+        ],
+        [
+          718,
+          [
+            "Come on!",
+            "We have to go."
+          ],
+          [
+            [
+              "Come on!",
+              "来吧！"
+            ]
+          ]
+        ],
+        [
+          766,
+          [
+            "Come on!",
+            "We have to go."
+          ],
+          [
+            [
+              "Come on!",
+              "来吧！"
+            ],
+            [
+              "We have to go.",
+              "我们得走了。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Why?",
+        "I trust you.",
+        "Look out!"
+      ],
+      "hits": [
+        81,
+        65,
+        84
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 4,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          173,
+          [
+            "Why?"
+          ],
+          []
+        ],
+        [
+          221,
+          [
+            "Why?"
+          ],
+          [
+            [
+              "Why?",
+              "为什么？"
+            ]
+          ]
+        ],
+        [
+          574,
+          [
+            "Why? I"
+          ],
+          []
+        ],
+        [
+          717,
+          [
+            "Why? I trust you."
+          ],
+          []
+        ],
+        [
+          765,
+          [
+            "Why? I trust you."
+          ],
+          [
+            [
+              "Why? I trust you.",
+              "为什么 我相信你。"
+            ]
+          ]
+        ],
+        [
+          1137,
+          [
+            "Why? I trust you. Lo"
+          ],
+          []
+        ],
+        [
+          1251,
+          [
+            "Why? I trust you. Lo"
+          ],
+          [
+            [
+              "Why? I trust you. Lo",
+              "为什么，我相信你，罗"
+            ]
+          ]
+        ],
+        [
+          1271,
+          [
+            "Why? I trust you. Look out!"
+          ],
+          []
+        ],
+        [
+          1344,
+          [
+            "Why? I trust you. Look out!"
+          ],
+          [
+            [
+              "Why? I trust you. Look out!",
+              "为什么 我相信你 小心！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Stop!",
+        "I can't see him.",
+        "Help!"
+      ],
+      "hits": [
+        33,
+        68,
+        26
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          173,
+          [
+            "stop!"
+          ],
+          [
+            [
+              "stop!",
+              "停下！"
+            ]
+          ]
+        ],
+        [
+          711,
+          [
+            "stop!",
+            "I can't see him."
+          ],
+          [
+            [
+              "stop!",
+              "停下！"
+            ]
+          ]
+        ],
+        [
+          768,
+          [
+            "stop!",
+            "I can't see him."
+          ],
+          [
+            [
+              "stop!",
+              "停下！"
+            ],
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ]
+          ]
+        ],
+        [
+          1137,
+          [
+            "I can't see him.",
+            "Stop!"
+          ],
+          [
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ],
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ],
+            [
+              "Stop!",
+              "停下！"
+            ]
+          ]
+        ],
+        [
+          1286,
+          [
+            "I can't see him.",
+            "Help!",
+            "Stop!"
+          ],
+          [
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ],
+            [
+              "Help!",
+              "救命！"
+            ],
+            [
+              "Stop!",
+              "停下！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "It's late.",
+        "We need food."
+      ],
+      "hits": [
+        119,
+        100
+      ],
+      "holes": [
+        0
+      ],
+      "requests": 2,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          182,
+          [
+            "It's late."
+          ],
+          []
+        ],
+        [
+          259,
+          [
+            "It's late."
+          ],
+          [
+            [
+              "It's late.",
+              "时已来迟。"
+            ]
+          ]
+        ],
+        [
+          573,
+          [
+            "It's late. We"
+          ],
+          []
+        ],
+        [
+          717,
+          [
+            "It's late. We need food."
+          ],
+          []
+        ],
+        [
+          800,
+          [
+            "It's late. We need food."
+          ],
+          [
+            [
+              "It's late. We need food.",
+              "已经很晚了 我们需要食物。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Quiet!",
+        "He is waiting.",
+        "Listen!"
+      ],
+      "hits": [
+        33,
+        69,
+        94
+      ],
+      "holes": [],
+      "requests": 2,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          173,
+          [
+            "Quiet!"
+          ],
+          [
+            [
+              "Quiet!",
+              "安静！"
+            ]
+          ]
+        ],
+        [
+          711,
+          [
+            "Quiet!",
+            "He is waiting."
+          ],
+          [
+            [
+              "Quiet!",
+              "安静！"
+            ]
+          ]
+        ],
+        [
+          769,
+          [
+            "Quiet!",
+            "He is waiting."
+          ],
+          [
+            [
+              "Quiet!",
+              "安静！"
+            ],
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ]
+          ]
+        ],
+        [
+          1135,
+          [
+            "He is waiting.",
+            "Quiet!"
+          ],
+          [
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ],
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ],
+            [
+              "Quiet!",
+              "安静！"
+            ]
+          ]
+        ],
+        [
+          1306,
+          [
+            "He is waiting.",
+            "Listen!",
+            "Quiet!"
+          ],
+          [
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ],
+            [
+              "Quiet!",
+              "安静！"
+            ]
+          ]
+        ],
+        [
+          1354,
+          [
+            "He is waiting.",
+            "Listen!",
+            "Quiet!"
+          ],
+          [
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ],
+            [
+              "Listen!",
+              "听着！"
+            ],
+            [
+              "Quiet!",
+              "安静！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I'm sorry.",
+        "We should leave.",
+        "Not now."
+      ],
+      "hits": [
+        69,
+        74,
+        102
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 4,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          162,
+          [
+            "I'm sorry."
+          ],
+          []
+        ],
+        [
+          209,
+          [
+            "I'm sorry."
+          ],
+          [
+            [
+              "I'm sorry.",
+              "对不起。"
+            ]
+          ]
+        ],
+        [
+          573,
+          [
+            "I'm sorry. We"
+          ],
+          []
+        ],
+        [
+          716,
+          [
+            "I'm sorry. We should leave."
+          ],
+          []
+        ],
+        [
+          774,
+          [
+            "I'm sorry. We should leave."
+          ],
+          [
+            [
+              "I'm sorry. We should leave.",
+              "对不起，我们该走了。"
+            ]
+          ]
+        ],
+        [
+          1139,
+          [
+            "I'm sorry. We should leave. No"
+          ],
+          []
+        ],
+        [
+          1255,
+          [
+            "I'm sorry. We should leave. No"
+          ],
+          [
+            [
+              "I'm sorry. We should leave. No",
+              "对不起，我们该走了"
+            ]
+          ]
+        ],
+        [
+          1275,
+          [
+            "I'm sorry. We should leave. Not now."
+          ],
+          []
+        ],
+        [
+          1362,
+          [
+            "I'm sorry. We should leave. Not now."
+          ],
+          [
+            [
+              "I'm sorry. We should leave. Not now.",
+              "对不起，我们该走了，现在不行。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Thanks.",
+        "I am here."
+      ],
+      "hits": [
+        33,
+        66
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          173,
+          [
+            "Thanks."
+          ],
+          [
+            [
+              "Thanks.",
+              "谢谢。"
+            ]
+          ]
+        ],
+        [
+          718,
+          [
+            "Thanks.",
+            "I am here."
+          ],
+          [
+            [
+              "Thanks.",
+              "谢谢。"
+            ]
+          ]
+        ],
+        [
+          766,
+          [
+            "Thanks.",
+            "I am here."
+          ],
+          [
+            [
+              "Thanks.",
+              "谢谢。"
+            ],
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I can help.",
+        "Run!",
+        "Go now."
+      ],
+      "hits": [
+        63,
+        96,
+        null
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 5,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          154,
+          [
+            "I can help."
+          ],
+          []
+        ],
+        [
+          203,
+          [
+            "I can help."
+          ],
+          [
+            [
+              "I can help.",
+              "我可以帮忙。"
+            ]
+          ]
+        ],
+        [
+          575,
+          [
+            "I can help. R"
+          ],
+          []
+        ],
+        [
+          680,
+          [
+            "I can help. R"
+          ],
+          [
+            [
+              "I can help. R",
+              "我可以帮忙，R"
+            ]
+          ]
+        ],
+        [
+          720,
+          [
+            "I can help. Run!"
+          ],
+          []
+        ],
+        [
+          796,
+          [
+            "I can help. Run!"
+          ],
+          [
+            [
+              "I can help. Run!",
+              "我可以帮忙，快跑！"
+            ]
+          ]
+        ],
+        [
+          1133,
+          [
+            "I can help. Run! Go"
+          ],
+          []
+        ],
+        [
+          1267,
+          [
+            "I can help. Run! Go"
+          ],
+          [
+            [
+              "I can help. Run! Go",
+              "我可以帮忙，快跑，快跑"
+            ]
+          ]
+        ],
+        [
+          1276,
+          [
+            "I can help. Run! Go now."
+          ],
+          []
+        ],
+        [
+          1373,
+          [
+            "I can help. Run! Go now."
+          ],
+          [
+            [
+              "I can help. Run! Go now.",
+              "我可以帮忙，快跑，快跑。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Are you okay?",
+        "I'm fine.",
+        "Wait!"
+      ],
+      "hits": [
+        12,
+        33,
+        10
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          152,
+          [
+            "Are you okay?"
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ]
+          ]
+        ],
+        [
+          733,
+          [
+            "Are you okay?",
+            "I'm fine."
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ],
+            [
+              "I'm fine.",
+              "我没事。"
+            ]
+          ]
+        ],
+        [
+          1135,
+          [
+            "I'm fine.",
+            "Are you okay?"
+          ],
+          [
+            [
+              "I'm fine.",
+              "我没事。"
+            ],
+            [
+              "I'm fine.",
+              "我没事。"
+            ],
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ]
+          ]
+        ],
+        [
+          1270,
+          [
+            "I'm fine.",
+            "Wait!",
+            "Are you okay?"
+          ],
+          [
+            [
+              "I'm fine.",
+              "我没事。"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I know.",
+        "No."
+      ],
+      "hits": [
+        118,
+        85
+      ],
+      "holes": [
+        0
+      ],
+      "requests": 2,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          172,
+          [
+            "I know."
+          ],
+          []
+        ],
+        [
+          258,
+          [
+            "I know."
+          ],
+          [
+            [
+              "I know.",
+              "我知道，我记得。"
+            ]
+          ]
+        ],
+        [
+          593,
+          [
+            "I know. N"
+          ],
+          []
+        ],
+        [
+          718,
+          [
+            "I know. No."
+          ],
+          []
+        ],
+        [
+          785,
+          [
+            "I know. No."
+          ],
+          [
+            [
+              "I know. No.",
+              "我知道 没有 I know。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We have to go.",
+        "Hurry!",
+        "Come on!"
+      ],
+      "hits": [
+        14,
+        56,
+        16
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          154,
+          [
+            "We have to go."
+          ],
+          [
+            [
+              "We have to go.",
+              "我们得走了。"
+            ]
+          ]
+        ],
+        [
+          756,
+          [
+            "We have to go.",
+            "Hurry!"
+          ],
+          [
+            [
+              "We have to go.",
+              "我们得走了。"
+            ],
+            [
+              "Hurry!",
+              "快点！"
+            ]
+          ]
+        ],
+        [
+          1160,
+          [
+            "Hurry!",
+            "We have to go."
+          ],
+          [
+            [
+              "Hurry!",
+              "快点！"
+            ],
+            [
+              "Hurry!",
+              "快点！"
+            ],
+            [
+              "We have to go.",
+              "我们得走了。"
+            ]
+          ]
+        ],
+        [
+          1276,
+          [
+            "Hurry!",
+            "Come on!",
+            "We have to go."
+          ],
+          [
+            [
+              "Hurry!",
+              "快点！"
+            ],
+            [
+              "Come on!",
+              "来吧！"
+            ],
+            [
+              "We have to go.",
+              "我们得走了。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I trust you.",
+        "Look out!",
+        "Why?"
+      ],
+      "hits": [
+        185,
+        104,
+        107
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 4,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          173,
+          [
+            "I trust you."
+          ],
+          []
+        ],
+        [
+          325,
+          [
+            "I trust you."
+          ],
+          [
+            [
+              "I trust you.",
+              "我相信你们。"
+            ]
+          ]
+        ],
+        [
+          574,
+          [
+            "I trust you. Lo"
+          ],
+          []
+        ],
+        [
+          718,
+          [
+            "I trust you. Look out!"
+          ],
+          []
+        ],
+        [
+          804,
+          [
+            "I trust you. Look out!"
+          ],
+          [
+            [
+              "I trust you. Look out!",
+              "我相信你 小心点！"
+            ]
+          ]
+        ],
+        [
+          1272,
+          [
+            "I trust you. Look out! Why?"
+          ],
+          []
+        ],
+        [
+          1367,
+          [
+            "I trust you. Look out! Why?"
+          ],
+          [
+            [
+              "I trust you. Look out! Why?",
+              "我信任你，小心，为什么？"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I can't see him.",
+        "Stop!"
+      ],
+      "hits": [
+        14,
+        39
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          154,
+          [
+            "I can't see him."
+          ],
+          [
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ]
+          ]
+        ],
+        [
+          739,
+          [
+            "I can't see him.",
+            "stop!"
+          ],
+          [
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ],
+            [
+              "stop!",
+              "停下！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We need food.",
+        "Keep moving.",
+        "It's late."
+      ],
+      "hits": [
+        79,
+        83,
+        124
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 5,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          171,
+          [
+            "We need food."
+          ],
+          []
+        ],
+        [
+          219,
+          [
+            "We need food."
+          ],
+          [
+            [
+              "We need food.",
+              "我们需要食物。"
+            ]
+          ]
+        ],
+        [
+          573,
+          [
+            "We need food. Ke"
+          ],
+          []
+        ],
+        [
+          678,
+          [
+            "We need food. Ke"
+          ],
+          [
+            [
+              "We need food. Ke",
+              "我们需要食物，克"
+            ]
+          ]
+        ],
+        [
+          716,
+          [
+            "We need food. Keep moving."
+          ],
+          []
+        ],
+        [
+          783,
+          [
+            "We need food. Keep moving."
+          ],
+          [
+            [
+              "We need food. Keep moving.",
+              "我们需要食物，继续走。"
+            ]
+          ]
+        ],
+        [
+          1135,
+          [
+            "We need food. Keep moving. It"
+          ],
+          []
+        ],
+        [
+          1270,
+          [
+            "We need food. Keep moving. It"
+          ],
+          [
+            [
+              "We need food. Keep moving. It",
+              "我们需要食物 继续走 继续走"
+            ]
+          ]
+        ],
+        [
+          1279,
+          [
+            "We need food. Keep moving. It's late."
+          ],
+          []
+        ],
+        [
+          1384,
+          [
+            "We need food. Keep moving. It's late."
+          ],
+          [
+            [
+              "We need food. Keep moving. It's late.",
+              "我们需要食物，继续走，已经很晚了。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "He is waiting.",
+        "Listen!",
+        "Quiet!"
+      ],
+      "hits": [
+        13,
+        15,
+        12
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          153,
+          [
+            "He is waiting."
+          ],
+          [
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ]
+          ]
+        ],
+        [
+          715,
+          [
+            "He is waiting.",
+            "Listen!"
+          ],
+          [
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ],
+            [
+              "Listen!",
+              "听着！"
+            ]
+          ]
+        ],
+        [
+          1137,
+          [
+            "Listen!",
+            "He is waiting."
+          ],
+          [
+            [
+              "Listen!",
+              "听着！"
+            ],
+            [
+              "Listen!",
+              "听着！"
+            ],
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ]
+          ]
+        ],
+        [
+          1272,
+          [
+            "Listen!",
+            "Quiet!",
+            "He is waiting."
+          ],
+          [
+            [
+              "Listen!",
+              "听着！"
+            ],
+            [
+              "Quiet!",
+              "安静！"
+            ],
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We should leave.",
+        "I'm sorry."
+      ],
+      "hits": [
+        72,
+        86
+      ],
+      "holes": [
+        0
+      ],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          155,
+          [
+            "We should leave."
+          ],
+          []
+        ],
+        [
+          212,
+          [
+            "We should leave."
+          ],
+          [
+            [
+              "We should leave.",
+              "我们该走了。"
+            ]
+          ]
+        ],
+        [
+          575,
+          [
+            "We should leave. I'"
+          ],
+          []
+        ],
+        [
+          690,
+          [
+            "We should leave. I'"
+          ],
+          [
+            [
+              "We should leave. I'",
+              "我们该走了，我..。"
+            ]
+          ]
+        ],
+        [
+          719,
+          [
+            "We should leave. I'm sorry."
+          ],
+          []
+        ],
+        [
+          786,
+          [
+            "We should leave. I'm sorry."
+          ],
+          [
+            [
+              "We should leave. I'm sorry.",
+              "我们该走了 对不起。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I am here.",
+        "Let's go",
+        "Thanks."
+      ],
+      "hits": [
+        13,
+        93,
+        16
+      ],
+      "holes": [],
+      "requests": 1,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          153,
+          [
+            "I am here."
+          ],
+          [
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ],
+        [
+          717,
+          [
+            "I am here.",
+            "Let's go"
+          ],
+          [
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ],
+        [
+          793,
+          [
+            "I am here.",
+            "Let's go"
+          ],
+          [
+            [
+              "I am here.",
+              "我在这里。"
+            ],
+            [
+              "Let's go",
+              "我们走"
+            ]
+          ]
+        ],
+        [
+          1142,
+          [
+            "Let's go",
+            "I am here."
+          ],
+          [
+            [
+              "Let's go",
+              "我们走"
+            ],
+            [
+              "Let's go",
+              "我们走"
+            ],
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ],
+        [
+          1276,
+          [
+            "Let's go",
+            "Thanks.",
+            "I am here."
+          ],
+          [
+            [
+              "Let's go",
+              "我们走"
+            ],
+            [
+              "Thanks.",
+              "谢谢。"
+            ],
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I can help.",
+        "Run!",
+        "Go now."
+      ],
+      "hits": [
+        14,
+        20,
+        null
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          154,
+          [
+            "I can help."
+          ],
+          [
+            [
+              "I can help.",
+              "我可以帮忙。"
+            ]
+          ]
+        ],
+        [
+          575,
+          [
+            "I can help. R"
+          ],
+          [
+            [
+              "I can help. R",
+              "我可以帮忙，R"
+            ]
+          ]
+        ],
+        [
+          720,
+          [
+            "I can help. Run!"
+          ],
+          [
+            [
+              "I can help. Run!",
+              "我可以帮忙，快跑！"
+            ]
+          ]
+        ],
+        [
+          1134,
+          [
+            "I can help. Run! Go"
+          ],
+          [
+            [
+              "I can help. Run! Go",
+              "我可以帮忙，快跑，快跑"
+            ]
+          ]
+        ],
+        [
+          1277,
+          [
+            "I can help. Run! Go now."
+          ],
+          [
+            [
+              "I can help. Run! Go now.",
+              "我可以帮忙，快跑，快跑。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "Are you okay?",
+        "Wait!"
+      ],
+      "hits": [
+        14,
+        11
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          154,
+          [
+            "Are you okay?"
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ]
+          ]
+        ],
+        [
+          711,
+          [
+            "Are you okay?",
+            "Wait!"
+          ],
+          [
+            [
+              "Are you okay?",
+              "你还好吗？"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I know.",
+        "Stay here.",
+        "No."
+      ],
+      "hits": [
+        32,
+        69,
+        92
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 2,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          172,
+          [
+            "I know."
+          ],
+          [
+            [
+              "I know.",
+              "我知道，我记得。"
+            ]
+          ]
+        ],
+        [
+          596,
+          [
+            "I know. St"
+          ],
+          []
+        ],
+        [
+          712,
+          [
+            "I know. Stay here."
+          ],
+          []
+        ],
+        [
+          769,
+          [
+            "I know. Stay here."
+          ],
+          [
+            [
+              "I know. Stay here.",
+              "我知道，待在这里。"
+            ]
+          ]
+        ],
+        [
+          1276,
+          [
+            "I know. Stay here. No."
+          ],
+          []
+        ],
+        [
+          1352,
+          [
+            "I know. Stay here. No."
+          ],
+          [
+            [
+              "I know. Stay here. No.",
+              "我知道，待在这里，不。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We have to go.",
+        "Hurry!",
+        "Come on!"
+      ],
+      "hits": [
+        15,
+        39,
+        17
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          155,
+          [
+            "We have to go."
+          ],
+          [
+            [
+              "We have to go.",
+              "我们得走了。"
+            ]
+          ]
+        ],
+        [
+          739,
+          [
+            "We have to go.",
+            "Hurry!"
+          ],
+          [
+            [
+              "We have to go.",
+              "我们得走了。"
+            ],
+            [
+              "Hurry!",
+              "快点！"
+            ]
+          ]
+        ],
+        [
+          1163,
+          [
+            "Hurry!",
+            "We have to go."
+          ],
+          [
+            [
+              "Hurry!",
+              "快点！"
+            ],
+            [
+              "Hurry!",
+              "快点！"
+            ],
+            [
+              "We have to go.",
+              "我们得走了。"
+            ]
+          ]
+        ],
+        [
+          1277,
+          [
+            "Hurry!",
+            "Come on!",
+            "We have to go."
+          ],
+          [
+            [
+              "Hurry!",
+              "快点！"
+            ],
+            [
+              "Come on!",
+              "来吧！"
+            ],
+            [
+              "We have to go.",
+              "我们得走了。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I trust you.",
+        "Why?"
+      ],
+      "hits": [
+        14,
+        145
+      ],
+      "holes": [
+        0
+      ],
+      "requests": 2,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          154,
+          [
+            "I trust you."
+          ],
+          [
+            [
+              "I trust you.",
+              "我相信你们。"
+            ]
+          ]
+        ],
+        [
+          577,
+          [
+            "I trust you. W"
+          ],
+          []
+        ],
+        [
+          711,
+          [
+            "I trust you. Why?"
+          ],
+          []
+        ],
+        [
+          845,
+          [
+            "I trust you. Why?"
+          ],
+          [
+            [
+              "I trust you. Why?",
+              "我相信你，为什么？"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I can't see him.",
+        "Help!",
+        "Stop!"
+      ],
+      "hits": [
+        13,
+        36,
+        12
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          153,
+          [
+            "I can't see him."
+          ],
+          [
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ]
+          ]
+        ],
+        [
+          736,
+          [
+            "I can't see him.",
+            "Help!"
+          ],
+          [
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ],
+            [
+              "Help!",
+              "救命！"
+            ]
+          ]
+        ],
+        [
+          1139,
+          [
+            "Help!",
+            "I can't see him."
+          ],
+          [
+            [
+              "Help!",
+              "救命！"
+            ],
+            [
+              "Help!",
+              "救命！"
+            ],
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ]
+          ]
+        ],
+        [
+          1272,
+          [
+            "Help!",
+            "Stop!",
+            "I can't see him."
+          ],
+          [
+            [
+              "Help!",
+              "救命！"
+            ],
+            [
+              "Stop!",
+              "停下！"
+            ],
+            [
+              "I can't see him.",
+              "我看不见他。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We need food.",
+        "Keep moving.",
+        "It's late."
+      ],
+      "hits": [
+        14,
+        15,
+        12
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          154,
+          [
+            "We need food."
+          ],
+          [
+            [
+              "We need food.",
+              "我们需要食物。"
+            ]
+          ]
+        ],
+        [
+          571,
+          [
+            "We need food. Ke"
+          ],
+          [
+            [
+              "We need food. Ke",
+              "我们需要食物，克"
+            ]
+          ]
+        ],
+        [
+          715,
+          [
+            "We need food. Keep moving."
+          ],
+          [
+            [
+              "We need food. Keep moving.",
+              "我们需要食物，继续走。"
+            ]
+          ]
+        ],
+        [
+          1138,
+          [
+            "We need food. Keep moving. It"
+          ],
+          [
+            [
+              "We need food. Keep moving. It",
+              "我们需要食物 继续走 继续走"
+            ]
+          ]
+        ],
+        [
+          1272,
+          [
+            "We need food. Keep moving. It's late."
+          ],
+          [
+            [
+              "We need food. Keep moving. It's late.",
+              "我们需要食物，继续走，已经很晚了。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "He is waiting.",
+        "Quiet!"
+      ],
+      "hits": [
+        12,
+        37
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          2,
+          [],
+          []
+        ],
+        [
+          152,
+          [
+            "He is waiting."
+          ],
+          [
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ]
+          ]
+        ],
+        [
+          737,
+          [
+            "He is waiting.",
+            "Quiet!"
+          ],
+          [
+            [
+              "He is waiting.",
+              "他在等着呢。"
+            ],
+            [
+              "Quiet!",
+              "安静！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "We should leave.",
+        "Not now.",
+        "I'm sorry."
+      ],
+      "hits": [
+        23,
+        105,
+        109
+      ],
+      "holes": [
+        0,
+        1
+      ],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          163,
+          [
+            "We should leave."
+          ],
+          [
+            [
+              "We should leave.",
+              "我们该走了。"
+            ]
+          ]
+        ],
+        [
+          574,
+          [
+            "We should leave. No"
+          ],
+          []
+        ],
+        [
+          670,
+          [
+            "We should leave. No"
+          ],
+          [
+            [
+              "We should leave. No",
+              "我们该走了 不"
+            ]
+          ]
+        ],
+        [
+          719,
+          [
+            "We should leave. Not now."
+          ],
+          []
+        ],
+        [
+          805,
+          [
+            "We should leave. Not now."
+          ],
+          [
+            [
+              "We should leave. Not now.",
+              "我们该走了，现在不行。"
+            ]
+          ]
+        ],
+        [
+          1274,
+          [
+            "We should leave. Not now. I'm sorry."
+          ],
+          []
+        ],
+        [
+          1369,
+          [
+            "We should leave. Not now. I'm sorry."
+          ],
+          [
+            [
+              "We should leave. Not now. I'm sorry.",
+              "我们该走了，现在不行，对不起。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [
+        "I am here.",
+        "Let's go",
+        "Thanks."
+      ],
+      "hits": [
+        15,
+        11,
+        19
+      ],
+      "holes": [],
+      "requests": 0,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          155,
+          [
+            "I am here."
+          ],
+          [
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ],
+        [
+          711,
+          [
+            "I am here.",
+            "Let's go"
+          ],
+          [
+            [
+              "I am here.",
+              "我在这里。"
+            ],
+            [
+              "Let's go",
+              "我们走"
+            ]
+          ]
+        ],
+        [
+          1134,
+          [
+            "Let's go",
+            "I am here."
+          ],
+          [
+            [
+              "Let's go",
+              "我们走"
+            ],
+            [
+              "Let's go",
+              "我们走"
+            ],
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ],
+        [
+          1279,
+          [
+            "Let's go",
+            "Thanks.",
+            "I am here."
+          ],
+          [
+            [
+              "Let's go",
+              "我们走"
+            ],
+            [
+              "Thanks.",
+              "谢谢。"
+            ],
+            [
+              "I am here.",
+              "我在这里。"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          29,
+          [
+            "TV ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          106,
+          [
+            "TV ST",
+            "Wait!"
+          ],
+          [
+            [
+              "TV ST",
+              "电视ST"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          174,
+          [
+            "TV STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          317,
+          [
+            "TV STOR",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          451,
+          [
+            "TV STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          556,
+          [
+            "TV STO",
+            "Wait!"
+          ],
+          [
+            [
+              "TV STO",
+              "电视STO"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          595,
+          [
+            "TV ST",
+            "Wait!"
+          ],
+          [
+            [
+              "TV ST",
+              "电视ST"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          739,
+          [
+            "TV STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          969,
+          [
+            "TV STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "TV STORE",
+              "电视 Store"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1576,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "TV STORE",
+              "电视 Store"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1805,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          29,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          172,
+          [
+            "Wait!",
+            "PET STO"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          249,
+          [
+            "Wait!",
+            "PET STO"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "PET STO",
+              "门牌"
+            ]
+          ]
+        ],
+        [
+          317,
+          [
+            "Wait!",
+            "PET STOR"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          433,
+          [
+            "Wait!",
+            "PET STO"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "PET STO",
+              "门牌"
+            ]
+          ]
+        ],
+        [
+          597,
+          [
+            "Wait!",
+            "PET ST"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          673,
+          [
+            "Wait!",
+            "PET ST"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "PET ST",
+              "电视ST"
+            ]
+          ]
+        ],
+        [
+          711,
+          [
+            "Wait!",
+            "PET STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "PET ST",
+              "电视ST"
+            ]
+          ]
+        ],
+        [
+          831,
+          [
+            "Wait!",
+            "PET STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "PET ST",
+              "电视ST"
+            ],
+            [
+              "PET STORE",
+              "彼得·斯托尔"
+            ]
+          ]
+        ],
+        [
+          937,
+          [
+            "Wait!",
+            "PET STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "PET STORE",
+              "彼得·斯托尔"
+            ]
+          ]
+        ],
+        [
+          1579,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "PET STORE",
+              "彼得·斯托尔"
+            ]
+          ]
+        ],
+        [
+          1806,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "BOOK ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          107,
+          [
+            "BOOK ST",
+            "Wait!"
+          ],
+          [
+            [
+              "BOOK ST",
+              "书:ST"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          155,
+          [
+            "BOOK STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          300,
+          [
+            "BOOK STOR",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          435,
+          [
+            "BOOK STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          549,
+          [
+            "BOOK STO",
+            "Wait!"
+          ],
+          [
+            [
+              "BOOK STO",
+              "书店"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          578,
+          [
+            "BOOK ST",
+            "Wait!"
+          ],
+          [
+            [
+              "BOOK ST",
+              "书:ST"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          711,
+          [
+            "BOOK STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          949,
+          [
+            "BOOK STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "BOOK STORE",
+              "书店"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1572,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "BOOK STORE",
+              "书店"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1802,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 4,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          30,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          174,
+          [
+            "Wait!",
+            "TOY STO"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          317,
+          [
+            "Wait!",
+            "TOY STOR"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          451,
+          [
+            "Wait!",
+            "TOY STO"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          595,
+          [
+            "Wait!",
+            "TOY ST"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          615,
+          [
+            "Wait!",
+            "TOY ST"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "TOY STO",
+              "托伊·斯托(英语:Toy Sto)"
+            ]
+          ]
+        ],
+        [
+          711,
+          [
+            "Wait!",
+            "TOY ST"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "TOY ST",
+              "玩具ST (英语)。"
+            ],
+            [
+              "TOY STO",
+              "托伊·斯托(英语:Toy Sto)"
+            ]
+          ]
+        ],
+        [
+          740,
+          [
+            "Wait!",
+            "TOY STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "TOY ST",
+              "玩具ST (英语)。"
+            ],
+            [
+              "TOY STO",
+              "托伊·斯托(英语:Toy Sto)"
+            ]
+          ]
+        ],
+        [
+          826,
+          [
+            "Wait!",
+            "TOY STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "TOY ST",
+              "玩具ST (英语)。"
+            ]
+          ]
+        ],
+        [
+          884,
+          [
+            "Wait!",
+            "TOY STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "TOY ST",
+              "玩具ST (英语)。"
+            ],
+            [
+              "TOY STORE",
+              "托伊·斯托尔(Toy Store)"
+            ]
+          ]
+        ],
+        [
+          969,
+          [
+            "Wait!",
+            "TOY STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "TOY STORE",
+              "托伊·斯托尔(Toy Store)"
+            ]
+          ]
+        ],
+        [
+          1571,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "TOY STORE",
+              "托伊·斯托尔(Toy Store)"
+            ]
+          ]
+        ],
+        [
+          1798,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "SHOE ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          116,
+          [
+            "SHOE ST",
+            "Wait!"
+          ],
+          [
+            [
+              "SHOE ST",
+              "上电视吧"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          155,
+          [
+            "SHOE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          297,
+          [
+            "SHOE STOR",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          431,
+          [
+            "SHOE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          547,
+          [
+            "SHOE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "SHOE STO",
+              "鞋袜"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          595,
+          [
+            "SHOE ST",
+            "Wait!"
+          ],
+          [
+            [
+              "SHOE ST",
+              "上电视吧"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          747,
+          [
+            "SHOE STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          972,
+          [
+            "SHOE STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "SHOE STORE",
+              "肖·斯托尔"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1576,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "SHOE STORE",
+              "肖·斯托尔"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1804,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 4,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          29,
+          [
+            "CERY ST",
+            "wait!"
+          ],
+          [
+            [
+              "wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          144,
+          [
+            "CERY ST",
+            "wait!"
+          ],
+          [
+            [
+              "CERY ST",
+              "CERY ST(英语:"
+            ],
+            [
+              "wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          173,
+          [
+            "ROCERY STO",
+            "wait!"
+          ],
+          [
+            [
+              "wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          315,
+          [
+            "GROCERY STOR",
+            "wait!"
+          ],
+          [
+            [
+              "wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          411,
+          [
+            "GROCERY STOR",
+            "wait!"
+          ],
+          [
+            [
+              "GROCERY STOR",
+              "格雷西·斯托尔"
+            ],
+            [
+              "wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          719,
+          [
+            "wait!",
+            "GROCERY STORE"
+          ],
+          [
+            [
+              "GROCERY STOR",
+              "格雷西·斯托尔"
+            ],
+            [
+              "wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          852,
+          [
+            "wait!",
+            "GROCERY STORE"
+          ],
+          [
+            [
+              "GROCERY STOR",
+              "格雷西·斯托尔"
+            ],
+            [
+              "wait!",
+              "等等！"
+            ],
+            [
+              "GROCERY STORE",
+              "格雷西·斯托尔"
+            ]
+          ]
+        ],
+        [
+          948,
+          [
+            "wait!",
+            "GROCERY STORE"
+          ],
+          [
+            [
+              "wait!",
+              "等等！"
+            ],
+            [
+              "GROCERY STORE",
+              "格雷西·斯托尔"
+            ]
+          ]
+        ],
+        [
+          1578,
+          [
+            "wait!"
+          ],
+          [
+            [
+              "wait!",
+              "等等！"
+            ],
+            [
+              "GROCERY STORE",
+              "格雷西·斯托尔"
+            ]
+          ]
+        ],
+        [
+          1807,
+          [
+            "wait!"
+          ],
+          [
+            [
+              "wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          39,
+          [
+            "HARDWARE ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          115,
+          [
+            "HARDWARE ST",
+            "Wait!"
+          ],
+          [
+            [
+              "HARDWARE ST",
+              "危险STARE"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          154,
+          [
+            "HARDWARE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          300,
+          [
+            "HARDWARE STOR",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          433,
+          [
+            "HARDWARE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          552,
+          [
+            "HARDWARE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "HARDWARE STO",
+              "难陀道。"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          734,
+          [
+            "HARDWARE STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          966,
+          [
+            "HARDWARE STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "HARDWARE STORE",
+              "硬莱斯特尔"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1571,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "HARDWARE STORE",
+              "硬莱斯特尔"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1798,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 4,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "qtTURE ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          172,
+          [
+            "URNITURE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          317,
+          [
+            "URNITURE STO",
+            "Wait!"
+          ],
+          [
+            [
+              "URNITURE STO",
+              "乌尼特·斯托(签名)"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          593,
+          [
+            "Wait!",
+            "FURNITURE ST"
+          ],
+          [
+            [
+              "URNITURE STO",
+              "乌尼特·斯托(签名)"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          669,
+          [
+            "Wait!",
+            "FURNITURE ST"
+          ],
+          [
+            [
+              "URNITURE STO",
+              "乌尼特·斯托(签名)"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "FURNITURE ST",
+              "体育场"
+            ]
+          ]
+        ],
+        [
+          717,
+          [
+            "Wait!",
+            "FURNITURE STORE"
+          ],
+          [
+            [
+              "URNITURE STO",
+              "乌尼特·斯托(签名)"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "FURNITURE ST",
+              "体育场"
+            ]
+          ]
+        ],
+        [
+          822,
+          [
+            "Wait!",
+            "FURNITURE STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "FURNITURE ST",
+              "体育场"
+            ]
+          ]
+        ],
+        [
+          851,
+          [
+            "Wait!",
+            "FURNITURE STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "FURNITURE ST",
+              "体育场"
+            ],
+            [
+              "FURNITURE STORE",
+              "福尔多·斯托尔"
+            ]
+          ]
+        ],
+        [
+          946,
+          [
+            "Wait!",
+            "FURNITURE STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "FURNITURE STORE",
+              "福尔多·斯托尔"
+            ]
+          ]
+        ],
+        [
+          1585,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "FURNITURE STORE",
+              "福尔多·斯托尔"
+            ]
+          ]
+        ],
+        [
+          1811,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 3,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          10,
+          [
+            "CANDY ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          107,
+          [
+            "CANDY ST",
+            "Wait!"
+          ],
+          [
+            [
+              "CANDY ST",
+              "(加拿大语)"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          155,
+          [
+            "CANDY STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          298,
+          [
+            "CANDY STOR",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          433,
+          [
+            "CANDY STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          548,
+          [
+            "CANDY STO",
+            "Wait!"
+          ],
+          [
+            [
+              "CANDY STO",
+              "丹地・斯多"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          606,
+          [
+            "CANDY ST",
+            "Wait!"
+          ],
+          [
+            [
+              "CANDY ST",
+              "(加拿大语)"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          712,
+          [
+            "CANDY STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          995,
+          [
+            "CANDY STORE",
+            "Wait!"
+          ],
+          [
+            [
+              "CANDY STORE",
+              "糖果斯托尔"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1577,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "CANDY STORE",
+              "糖果斯托尔"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          1806,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "text": [],
+      "hits": [],
+      "holes": [],
+      "requests": 4,
+      "history": [
+        [
+          1,
+          [],
+          []
+        ],
+        [
+          11,
+          [
+            "auc ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          173,
+          [
+            "DRUG STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          315,
+          [
+            "DRUG STOR",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          458,
+          [
+            "DRUG STO",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          554,
+          [
+            "DRUG STO",
+            "Wait!"
+          ],
+          [
+            [
+              "DRUG STO",
+              "药 物"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          593,
+          [
+            "DRUG ST",
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          709,
+          [
+            "DRUG ST",
+            "Wait!"
+          ],
+          [
+            [
+              "DRUG ST",
+              "毒 剂 毒 物"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          719,
+          [
+            "Wait!",
+            "DRUG STORE"
+          ],
+          [
+            [
+              "DRUG ST",
+              "毒 剂 毒 物"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ],
+        [
+          834,
+          [
+            "Wait!",
+            "DRUG STORE"
+          ],
+          [
+            [
+              "DRUG ST",
+              "毒 剂 毒 物"
+            ],
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "DRUG STORE",
+              "药 物 店"
+            ]
+          ]
+        ],
+        [
+          950,
+          [
+            "Wait!",
+            "DRUG STORE"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "DRUG STORE",
+              "药 物 店"
+            ]
+          ]
+        ],
+        [
+          1570,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ],
+            [
+              "DRUG STORE",
+              "药 物 店"
+            ]
+          ]
+        ],
+        [
+          1798,
+          [
+            "Wait!"
+          ],
+          [
+            [
+              "Wait!",
+              "等等！"
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

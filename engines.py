@@ -10,7 +10,8 @@ from zipfile import ZipFile
 from dataclasses import dataclass
 
 from model_file import ARCHIVE, verified
-from vocabulary import fix_key, item, with_terms
+from vocabulary import fix_key, item, with_terms, RETAIL
+from text_rules import PAIR, reconcile_quotes
 
 
 @dataclass(frozen=True)
@@ -49,13 +50,68 @@ class Recognizer:
         self.repairs=[]
         return split_lines(lines,scale,self.repairs)
 
-    async def read(self, image):
+    async def verify_quotes(self,image,row):
+        if not row or not PAIR.search(row.text):
+            return row
+        x,y,r,b=row.box
+        pad=max(4,(b-y)//3)
+        crop=image.crop((max(0,x-pad),max(0,y-pad),min(image.width,r+pad),min(image.height,b+pad)))
+        if crop.height>180 or crop.width>2100:
+            return row
+        try:
+            again=await self.read(crop,verify=False)
+        except OSError:
+            return row
+        corrected=reconcile_quotes(row.text,again.text if again else None)
+        return Reading(corrected,row.box)
+
+    async def stacked_label(self,image,block,others):
+        # Windows OCR may skip a short isolated top row altogether.
+        # Re-read the original pixels side by side and require both words.
+        from PIL import Image
+        x,y,r,b=block.box
+        h=b-y
+        mid=(x+r)//2
+        if h<12 or h>64 or y<3*h or x<h or r+h>image.width:
+            return block
+        top=y-round(h*2.5)
+        if any(t.box[0]<r and t.box[2]>x and top<t.box[3]<y for t in others):
+            return block
+        pad=h//2
+        upper=image.crop((max(0,mid-5*h),top,min(image.width,mid+5*h),y-pad))
+        low,high=upper.getextrema()
+        if high-low<36:
+            return block
+        ink=upper.point(lambda v:255 if v>(low+high)/2 else 0).getbbox()
+        if not ink or abs(ink[0]+ink[2]-upper.width)>h or ink[3]-ink[1]<.55*h:
+            return block
+        upper=upper.crop((0,0,min(upper.width,ink[2]+pad),upper.height))
+        lower=image.crop((x-pad,y-pad,r+pad,b+pad))
+        tile=Image.new("L",(upper.width+lower.width,lower.height),low)
+        tile.paste(upper)
+        tile.paste(lower,(upper.width,0))
+        try:
+            check=await self.read(tile,verify=False)
+        except OSError:
+            return block
+        if check:
+            name,_,suffix=check.text.casefold().rpartition(" ")
+            if suffix==block.text.casefold() and name in RETAIL:
+                start=max(0,mid-5*h)
+                return Reading(check.text,(min(x,start+ink[0]),top+ink[1],max(r,start+ink[2]),b))
+        return block
+
+    async def read(self, image,verify=True):
         from winrt.windows.graphics.imaging import BitmapPixelFormat, SoftwareBitmap
         from winrt.windows.storage.streams import Buffer
         # Small subtitles benefit from enlarging the input, not the reported coordinates.
         multi = isinstance(image,tuple)
+        hints=()
         if multi:
-            image,_ = image
+            if len(image)==3:
+                image,_,hints=image
+            else:
+                image,_=image
         source=image
         scale = min(2 if image.height < 130 else 1, self.limit/max(image.size))
         if scale != 1:
@@ -67,11 +123,40 @@ class Recognizer:
             bitmap.copy_from_buffer(data)
             result = await self.engine.recognize_async(bitmap)
             if not multi:
-                return combine(result.lines,scale)
+                row=combine(result.lines,scale)
+                return await self.verify_quotes(source,row) if verify else row
             scene=self.regions(result.lines,scale)
         from regions import Scene,value_gaps
+        # Only geometry crosses frames. Never replay the previous source.
+        # Small high-contrast replies can vanish in the full-frame OCR pass.
+        if hints and not scene.blocks and not scene.obstacles:
+            from text_rules import terminal
+            for x,y,r,b in hints:
+                h=b-y
+                if h<10 or h>90:
+                    continue
+                mid=(x+r)//2
+                radius=max(5*h,(r-x)//2+h//2)
+                left,top=max(0,mid-radius),max(0,y-h)
+                area=(left,top,min(mid+radius,source.width),min(b+h,source.height))
+                roi=source.crop(area)
+                dark,light=roi.getextrema()
+                if light-dark<50:
+                    continue
+                try:
+                    read=await self.read(roi,verify=False)
+                except OSError:
+                    break
+                if read and terminal(read.text):
+                    a,u,c,v=read.box
+                    if abs(top+(u+v-y-b)/2)<h and a>2 and c<roi.width-2:
+                        box=(left+a,top+u,left+c,top+v)
+                        scene=Scene((Reading(read.text,box),))
+                break
         slots=value_gaps(scene,source.size)
-        if not self.repairs and not slots:
+        uncertain=[i for i,row in enumerate(scene.blocks) if PAIR.search(row.text)][:2]
+        stacked=[i for i,row in enumerate(scene.blocks) if row.text.casefold() in {"store","shop"}][:1]
+        if not self.repairs and not slots and not uncertain and not stacked:
             return scene
         blocks=list(scene.blocks)
         obstacles=list(scene.obstacles)
@@ -107,7 +192,11 @@ class Recognizer:
                     blocks.append(Reading(reading.text,(x+l,y+t,a+l,z+t)))
                     continue
             obstacles.append((l,t,r,b))
-        return Scene(tuple(blocks),tuple(obstacles))
+        for i in uncertain:
+            blocks[i]=await self.verify_quotes(source,blocks[i])
+        for i in stacked:
+            blocks[i]=await self.stacked_label(source,blocks[i],blocks)
+        return Scene(tuple(blocks),tuple(obstacles),len(uncertain))
 
     def __call__(self, image):
         return asyncio.run(self.read(image))
@@ -116,6 +205,11 @@ class Recognizer:
 def dialogue_punctuation(body,zh):
     if not re.search("[一-鿿]",zh):
         return zh
+    # Keep paired speech marks even when the model drops one.
+    if len(body)>2 and body[0] in '"“' and body[-1] in '"”':
+        return '“'+dialogue_punctuation(body[1:-1],zh.strip(' "“”'))+'”'
+    if body.count('"')==2 and zh.count('"')==2:
+        zh=zh.replace('"','“',1).replace('"','”',1)
     # Recover one missing comma only where the model left a single clause gap.
     gap=r"(?<=[一-鿿])\s+(?=[一-鿿])"
     if (len(re.findall(r",\s+[A-Za-z]",body))==1 and not re.search("[，,。；？！]",zh[:-1])

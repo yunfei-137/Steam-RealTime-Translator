@@ -1,10 +1,12 @@
-# Steam实时翻译工具 · 映词 v2.1
+# Steam实时翻译工具 · 映词 v2.2 本地体验版
 
 在 Windows 上选择一个游戏窗口，点击 **开始全局翻译**。映词在本机识别英文，将简体中文放在对应原文旁边。一次可以翻译多处对白、选项和菜单。无需账号或翻译 API 密钥。
 
-**[下载 v2.1 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2.1/Yingci-v2.1-Windows.zip)** · [v2.1 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2.1) · [v2](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2) · [v1.1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
+**本地试用**　先退出旧版，双击当前目录的「启动翻译.cmd」。核对窗口标题为「映词 v2.2」。依赖与 v2.1 一致，已有环境不必重装。首次安装见下方。确认游戏有英文字幕，刷新并选择 Telltale Games · WalkingDead101.exe，保持「全局自动识别」，点「开始全局翻译」，再切回游戏。
 
-**开始使用**　把 ZIP 完整解压到新文件夹。按[第一次安装](#第一次安装)准备 Python 3.12 和本地模型，双击「安装依赖.cmd」，完成后双击「启动翻译.cmd」。升级前先退出旧版。已有项目目录的 v2 环境可复用，模型和依赖没有改变。
+**版本与回退**　v2.2 仅在本机，GitHub 上最新公开版为 [v2.1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2.1)。要回退请先还原游戏窗口并退出映词，将 [v2.1 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2.1/Yingci-v2.1-Windows.zip) 解压到另一个目录，依次运行「安装依赖.cmd」和「启动翻译.cmd」。不要同时开两版。
+
+**这次重点看什么**　第一句已经说完，第二句刚开始时，前一句的中文应该还在。英文滚掉时，对应中文应撤下。完整商店名称应按店铺理解，远景残字可能暂缓显示。诊断栏显示残缺招牌数、引号复核次数和过期任务。引号需要第二次局部识别支持才纠正疑似数字，11 也可能是真实编号。当前不采集语音，不需要麦克风权限。
 
 **快速检查**　让英文保持可见。中文应该紧邻当前句，换人讲话时上一句应退出，几条同时出现的选项各自保留。遇到漏译，在游戏前台按 Ctrl + F10，随后切回映词点「查看单帧」。检查是否读对英文、按键和物品名。如果英文正确但中文不合适，可只反馈该短词和对应译文。若面板显示已有图层却看不到中文，先用 Ctrl + F9 测试蒙版。无需上传游戏截图。
 
@@ -14,9 +16,9 @@
 
 **兼容性**　《The Walking Dead》已有玩家实测反馈，全屏时能看到实时双语蒙版。具体全屏模式未确认，建议优先用无边框全屏。快速换句可能漏译、闪烁或重叠，短物品名称有时误译或保留英文。游戏拒绝布局切换时请手动选择 ENG。
 
-**已知局限**　店铺招牌的大小写有时会影响词义，例如 TV Store 可能被误译为“电视存储器”。玩家还反馈引号偶尔被当成数字、远景残字反复变译，以及多句逐行出现时前句迟到。可用手动框选暂时排除干扰区域。
+**已知局限**　低对比对白、远景文字、独立短缩写和切换镜头时仍可能出现漏译、误译或闪烁。不能保证所有招牌都能辨认。手动框选可暂时避开复杂背景。最新实测和离线对照分开记录在[进度.md](进度.md)。
 
-## 第一次启动 v2.1
+## 第一次启动 v2.2
 
 1. 退出旧版映词。在游戏里开启英文字幕。先把游戏设为**窗口化**，尽量选择与显示器相同的宽高比。若游戏已有无边框选项，可直接选它。
 2. 双击本目录的 **启动翻译.cmd**。等右上角显示「离线引擎就绪」，点刷新，选 **Telltale Games · WalkingDead101.exe**，核对进程名。若游戏进程名不同，请核对实际窗口后选择。
@@ -35,12 +37,12 @@
 
 1. 在 Windows 11 x64 上安装 [Python 3.12 x64](https://www.python.org/downloads/windows/)，保留 Tcl/Tk 和 Python Launcher。安装时可勾选将 Python 加入 PATH。
 2. 在「设置 → 时间和语言 → 语言和区域」里添加英语（美国）。如识别引擎无法加载，检查语言选项的基本键入和英语 OCR 组件，必要时请设备管理员安装。
-3. 打开解压后的 v2.1 文件夹。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
+3. 在当前本地 v2.2 项目目录操作。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
 4. 双击「启动翻译.cmd」。右上角出现「离线引擎就绪」即可使用。以后只需启动这一个脚本，首次安装后允许断网使用。
 
 从旧版升级时请把两个版本解压到不同文件夹，各自安装，保留原目录。可把已下载的 `models/translate-en_zh-1_9.argosmodel` 复制到新版同名位置复用，安装脚本会重新校验。切换版本前先退出映词，避免快捷键冲突。
 
-如需回退，退出 v2.1，打开保留的 v2 目录或[下载 v2 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2/Yingci-v2-Windows.zip)，在独立文件夹中安装。调整过无边框窗口时请先点击「还原窗口」。
+如需继续回退到 v2，打开保留的 v2 目录或[下载 v2 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2/Yingci-v2-Windows.zip)，在独立文件夹中安装。调整过无边框窗口时请先点击「还原窗口」。
 
 ## 一分钟试用
 
@@ -82,6 +84,8 @@
 识别使用 Windows 英语 OCR，翻译使用 SentencePiece、CTranslate2 和 Argos en_zh 1.9。模型包 README 标注原始 OPUS-MT 模型采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原作者 Jörg Tiedemann 与 Santhosh Thottingal，2020，*OPUS-MT — Building open translation services for the World*。本项目不随源码分发模型。
 
 ## 变化和验证
+
+v2.2 按句保留已经完成的翻译，对新的尾句独立送译。离线回放用 `python bench_v22.py my-play`，词义及标点检查用 `python bench_v22.py my-quality --quality`。运行前请激活本项目虚拟环境。报告仅写自制文字和计数。对照方法见[进度.md](进度.md)。
 
 v2.1 针对快速对白缩短了完整短句的等待，对疑似没说完的片段保留复核。已确认换句时复用原图层，独立选项继续分别显示。按键、物品与常用动作可以本地直译。复杂句仍交给离线模型，短时间切页、模糊小字和陌生术语仍有误读风险。对照数据、复跑方法和实机情况见 [开发记录](进度.md)。
 

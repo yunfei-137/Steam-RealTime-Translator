@@ -13,10 +13,53 @@ ACTIONS={
     "fix":"修理","find":"找到","bring":"带上","carry":"带上","push":"推",
     "pull":"拉","climb":"爬上","remove":"取下","install":"装上","start":"启动"
 }
+SUPPLIES={"food":"食物","water":"水","supplies":"物资","fuel":"燃料","medicine":"药品",
+          "gasoline":"汽油","batteries":"电池","tools":"工具"}
 CALLS={"wait":"等等","run":"快跑","stop":"停下","help":"救命","go":"快走",
        "no":"不","yes":"好","ok":"好","okay":"好","hurry":"快点","sorry":"抱歉",
        "thanks":"谢谢","careful":"小心","hey":"嘿","quiet":"安静","please":"求你了"}
 MARKS={"":"","!":"！","?":"？",".":"。"}
+RETAIL={
+    "tv":"电视机店","television":"电视机店","pet":"宠物店","book":"书店","toy":"玩具店",
+    "shoe":"鞋店","grocery":"杂货店","hardware":"五金店","drug":"药店","candy":"糖果店",
+    "furniture":"家具店","music":"音像店","flower":"花店","coffee":"咖啡店","clothing":"服装店",
+    "electronics":"电子产品店","convenience":"便利店","department":"百货商店","auto parts":"汽车配件店",
+    "liquor":"酒类专卖店","food":"食品店","gift":"礼品店",
+    "sporting goods":"体育用品店","clothes":"服装店","bike":"自行车店","repair":"维修店"
+}
+PLACE=re.compile(r"(?:(go to|head to|visit|enter|check|search|leave|find|look at|inspect) )?"
+                 r"(?:the |a |an )?([a-z ]+?) (store|shop)(?: is (open|closed))?")
+PLACE_VERBS={"go to":"去","head to":"前往","visit":"去","enter":"进入","check":"查看",
+             "inspect":"检查","leave":"离开","find":"找到","search":"搜查","look at":"查看"}
+LABELS={"room":"房","gate":"门","floor":"楼","chapter":"章","box":"箱","level":"关"}
+LOCATIONS={"entrance":"入口","exit":"出口","emergency exit":"紧急出口","keys":"钥匙","key":"钥匙",
+           "station":"车站","hospital":"医院","shelter":"避难所","bridge":"桥","stairs":"楼梯",
+           "kitchen":"厨房","bathroom":"卫生间","office":"办公室","car":"车","truck":"卡车"}
+
+
+def place(body,mark=""):
+    if mark=="?" and (query:=re.fullmatch(r"where(?: is| are|'s) (?:the )?([a-z ]+)",body)):
+        obj=query[1]
+        label=LOCATIONS.get(obj) or WORDS.get(obj)
+        if not label and (shop:=PLACE.fullmatch(obj)) and not shop[1] and not shop[4]:
+            label=RETAIL.get(shop[2])
+        if label:
+            return label+"在哪儿？"
+    if label:=re.fullmatch(r"(room|gate|chapter|floor|box|level) (\d+)",body):
+        name,n=label.groups()
+        return (("第"+n if name in ("chapter","level") else n+"号" if name!="floor" else n)
+                +LABELS[name]+MARKS[mark])
+    if m:=PLACE.fullmatch(body):
+        verb,kind,_,state=m.groups()
+        if kind in RETAIL and not (verb and state):
+            return (PLACE_VERBS.get(verb,"")+RETAIL[kind]+
+                    {"open":"还开着","closed":"关门了",None:""}[state]+MARKS[mark])
+
+
+def incomplete_sign(text):
+    # Restrict incomplete location suffixes to known categories.
+    lead,_,tail=normalize(text).rpartition(" ")
+    return lead in RETAIL and tail in {"s","st","sto","stor","sh","sho"}
 KEY=r"(?:\[[A-Za-z0-9+ ]{1,16}\]|\([A-Z0-9+]{1,8}\))"
 LABEL=re.compile(rf"(?:(?P<before>{KEY})\s*)?(?P<body>.+?)(?:\s*(?P<after>{KEY}))?(?P<mark>[.?!]?)")
 COMMAND=re.compile(r"(?:(don't|do not|never) )?("+"|".join(sorted(ACTIONS,key=len,reverse=True))+r") (.+)")
@@ -66,11 +109,33 @@ def noun(body):
 
 def item(text,*,immediate=False):
     """Only complete constructions. Unmatched modifiers go to the sentence model."""
+    if '"' in text or '“' in text:
+        quote=re.fullmatch(r'(?:(he|she|they|we|i|you) (said|asked|shouted),?\s+)?["“]([^"“”]+)["”]',text,re.I)
+        if quote and (inner:=item(quote[3],immediate=immediate)):
+            prefix=""
+            if quote[1]:
+                speech={"said":"说","asked":"问","shouted":"喊道"}
+                prefix=SUBJECTS[quote[1].lower()]+speech[quote[2].lower()]+"："
+            return prefix+"“"+inner+"”"
+    if text.endswith(("...","…")) and (call:=CALLS.get(normalize(text.rstrip(".…")))):
+        return call+"……"
     match=LABEL.fullmatch(text)
     if not match:
         return None
     before,raw,after,mark=match.groups()
     body=normalize(raw)
+    if not (before or after) and mark!="?":
+        if verb:=re.fullmatch(r"store (the |some )?([a-z]+)",body):
+            if obj:=SUPPLIES.get(verb[2]):
+                return ("把"+obj+"存起来" if verb[1]=="the " else
+                        "储存"+("一些" if verb[1] else "")+obj)+MARKS[mark]
+        if mark and body.endswith(" now") and body[:-4] in ("go","run","stop","leave","move"):
+            return "马上"+{"go":"走","run":"跑","stop":"停下","leave":"离开","move":"行动"}[body[:-4]]+MARKS[mark]
+        if mark and (reply:=re.fullmatch(r"(i|we) (know|understand|agree|remember)",body)):
+            verb={"know":"知道了","understand":"明白了","agree":"同意","remember":"记得"}
+            return SUBJECTS[reply[1]]+verb[reply[2]]+MARKS[mark]
+    if value:=place(body,mark):
+        return (before+" " if before else "")+value+(" "+after if after else "")
     value=noun(body)
     if not value and body in CALLS and (mark in (".","!") or (not mark and not immediate)):
         value=CALLS[body]

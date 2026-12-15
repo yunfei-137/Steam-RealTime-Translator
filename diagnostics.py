@@ -3,6 +3,7 @@ from collections import deque
 from time import perf_counter
 
 STATES = {
+    "sign":"等待招牌完整",
     "idle":"等待开始", "wait":"等待前台", "hidden":"已最小化或隐藏",
     "outside":"超出屏幕", "covered":"其他窗口遮挡", "tool":"面板遮挡",
     "full_cover":"整区被上层窗口覆盖",
@@ -48,7 +49,7 @@ class Timeline:
         return (f"{STATES[self.state]}   ·   有效帧 {age}\n"
                 f"采集 {p.frames} 帧   ·   {fps:.1f} 帧/秒"+("   ·   静帧复用" if p.reused else "")+
                 f"\nOCR 提交 {p.ocr_count}   返回 {p.returned}   有效 {p.blocks} 块"
-                f"\n跳过数字或短标记 {p.filtered}   过期任务 {p.discarded}"
+                f"\n短标记 {p.filtered}   过期 {p.discarded}   残缺招牌 {p.waiting_signs}   引号复核 {p.quote_checks}"
                 f"\n翻译请求 {p.translation_count}   成功 {p.success}   缓存命中 {p.hits}"
                 f"\n词条 {p.direct}   待处理 {pending}   已译 {len(p.outputs())}   图层 {n}"
                 f"\n最近耗时（毫秒）\n采集 {self.capture_ms:.0f}   识别 {p.ocr_ms:.0f}"
@@ -57,7 +58,7 @@ class Timeline:
     def report(self,p,n,now,limit=8):
         summary=self.describe(p,n,now)
         events="\n".join(f"+{t-self.since:5.1f}s    {label}" for t,label in list(self.events)[-limit:])
-        return ("映词 v2.1    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
+        return ("映词 v2.2    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
                 "\n\n最近一次前台采集\n"+(self.last_good or "尚无有效帧")+
                 "\n\n最近异常   "+(self.last_error or "无")+
                 "\n\n近 60 秒状态变化\n"+(events or "等待开始"))

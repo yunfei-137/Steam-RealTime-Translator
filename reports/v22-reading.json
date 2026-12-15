@@ -1,0 +1,1025 @@
+{
+  "scope": "人工复核本次合成单句，非独立外部评审。时间来自每条 700 ms 的合成回放。跨句一致性只对同类词复现做检查，未测真实剧情。",
+  "rows": [
+    {
+      "id": 0,
+      "source": "TV Store",
+      "meaning": "电器零售场所",
+      "v21": {
+        "zh": "电视存储器",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 183
+      },
+      "v22": {
+        "zh": "电视机店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 52
+      }
+    },
+    {
+      "id": 1,
+      "source": "Pet Store",
+      "meaning": "宠物零售场所",
+      "v21": {
+        "zh": "宠物存储器",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 116
+      },
+      "v22": {
+        "zh": "宠物店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 30
+      }
+    },
+    {
+      "id": 2,
+      "source": "Book Store",
+      "meaning": "书籍零售场所",
+      "v21": {
+        "zh": "书库",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 105
+      },
+      "v22": {
+        "zh": "书店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 3,
+      "source": "Toy Store",
+      "meaning": "玩具零售场所",
+      "v21": {
+        "zh": "玩具仓库",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 106
+      },
+      "v22": {
+        "zh": "玩具店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 29
+      }
+    },
+    {
+      "id": 4,
+      "source": "Shoe Store",
+      "meaning": "鞋类零售场所",
+      "v21": {
+        "zh": "鞋类仓库",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 111
+      },
+      "v22": {
+        "zh": "鞋店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 5,
+      "source": "Grocery Store",
+      "meaning": "杂货零售场所",
+      "v21": {
+        "zh": "杂货店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 106
+      },
+      "v22": {
+        "zh": "杂货店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 6,
+      "source": "Hardware Store",
+      "meaning": "五金零售场所",
+      "v21": {
+        "zh": "硬件存储",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 104
+      },
+      "v22": {
+        "zh": "五金店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 7,
+      "source": "Furniture Store",
+      "meaning": "家具零售场所",
+      "v21": {
+        "zh": "家具库",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 97
+      },
+      "v22": {
+        "zh": "家具店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 8,
+      "source": "Candy Store",
+      "meaning": "糖果零售场所",
+      "v21": {
+        "zh": "糖果存储器",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 105
+      },
+      "v22": {
+        "zh": "糖果店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 9,
+      "source": "Drug Store",
+      "meaning": "药品零售场所",
+      "v21": {
+        "zh": "药品储存",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 96
+      },
+      "v22": {
+        "zh": "药店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      }
+    },
+    {
+      "id": 10,
+      "source": "TV STORE",
+      "meaning": "商店名大写",
+      "v21": {
+        "zh": "电视 Store",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 115
+      },
+      "v22": {
+        "zh": "电视机店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      }
+    },
+    {
+      "id": 11,
+      "source": "TV-store",
+      "meaning": "商店名连字符",
+      "v21": {
+        "zh": "电视店",
+        "correct": true,
+        "style": "电视店可理解",
+        "shown_ms": 105
+      },
+      "v22": {
+        "zh": "电视机店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 29
+      }
+    },
+    {
+      "id": 12,
+      "source": "tv store",
+      "meaning": "商店名小写",
+      "v21": {
+        "zh": "tv 仓库",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 115
+      },
+      "v22": {
+        "zh": "电视机店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 13,
+      "source": "Room 11",
+      "meaning": "普通房号",
+      "v21": {
+        "zh": "第11会议室",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 114
+      },
+      "v22": {
+        "zh": "11号房",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 30
+      }
+    },
+    {
+      "id": 14,
+      "source": "Store the water.",
+      "meaning": "存放水的动作",
+      "v21": {
+        "zh": "贮取取水。",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 125
+      },
+      "v22": {
+        "zh": "把水存起来。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 15,
+      "source": "Store some food.",
+      "meaning": "存放食物的动作",
+      "v21": {
+        "zh": "储存一些食物。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 76
+      },
+      "v22": {
+        "zh": "储存一些食物。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 16,
+      "source": "Data store",
+      "meaning": "计算机存储",
+      "v21": {
+        "zh": "数据存储",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 97
+      },
+      "v22": {
+        "zh": "数据存储",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 115
+      }
+    },
+    {
+      "id": 17,
+      "source": "Storage",
+      "meaning": "存储名词",
+      "v21": {
+        "zh": "存储",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 96
+      },
+      "v22": {
+        "zh": "存储",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 96
+      }
+    },
+    {
+      "id": 18,
+      "source": "Go to the TV store.",
+      "meaning": "前往店铺",
+      "v21": {
+        "zh": "去电视店。",
+        "correct": true,
+        "style": "电视店可理解",
+        "shown_ms": 78
+      },
+      "v22": {
+        "zh": "去电视机店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 19,
+      "source": "The hardware store is closed.",
+      "meaning": "当前营业状态",
+      "v21": {
+        "zh": "五金店已经关门了。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 96
+      },
+      "v22": {
+        "zh": "五金店关门了。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 20,
+      "source": "I need a spark plug.",
+      "meaning": "汽车零件",
+      "v21": {
+        "zh": "我需要火花塞。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 17
+      },
+      "v22": {
+        "zh": "我需要火花塞。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 21,
+      "source": "Fire hydrant",
+      "meaning": "消防设施",
+      "v21": {
+        "zh": "消防栓",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      },
+      "v22": {
+        "zh": "消防栓",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 22,
+      "source": "Stay here.",
+      "meaning": "要求原地等待",
+      "v21": {
+        "zh": "呆在这里。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 78
+      },
+      "v22": {
+        "zh": "呆在这里。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 68
+      }
+    },
+    {
+      "id": 23,
+      "source": "Leave now.",
+      "meaning": "立即离开",
+      "v21": {
+        "zh": "现在离开。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 59
+      },
+      "v22": {
+        "zh": "马上离开。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 24,
+      "source": "Why?",
+      "meaning": "追问原因",
+      "v21": {
+        "zh": "为什么？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "为什么？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      }
+    },
+    {
+      "id": 25,
+      "source": "Open the gate.",
+      "meaning": "打开大门",
+      "v21": {
+        "zh": "打开大门。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      },
+      "v22": {
+        "zh": "打开大门。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 26,
+      "source": "Look out!",
+      "meaning": "提醒危险",
+      "v21": {
+        "zh": "当心！",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 58
+      },
+      "v22": {
+        "zh": "当心！",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 58
+      }
+    },
+    {
+      "id": 27,
+      "source": "Are you okay?",
+      "meaning": "询问安危",
+      "v21": {
+        "zh": "你还好吗？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 59
+      },
+      "v22": {
+        "zh": "你还好吗？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 48
+      }
+    },
+    {
+      "id": 28,
+      "source": "We should leave.",
+      "meaning": "建议离开",
+      "v21": {
+        "zh": "我们该走了。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "我们该走了。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 68
+      }
+    },
+    {
+      "id": 29,
+      "source": "Let's go!",
+      "meaning": "催促动身",
+      "v21": {
+        "zh": "我们走！",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 98
+      },
+      "v22": {
+        "zh": "我们走！",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      }
+    },
+    {
+      "id": 30,
+      "source": "Music store",
+      "meaning": "音乐商品店，未指定品类",
+      "v21": {
+        "zh": "音乐商店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 96
+      },
+      "v22": {
+        "zh": "音像店",
+        "correct": false,
+        "style": "音像店比原文范围窄，保守计错",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 31,
+      "source": "Clothing store",
+      "meaning": "服装零售",
+      "v21": {
+        "zh": "服装店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 101
+      },
+      "v22": {
+        "zh": "服装店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      }
+    },
+    {
+      "id": 32,
+      "source": "Electronics Store",
+      "meaning": "电子产品零售",
+      "v21": {
+        "zh": "电子存储器",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 105
+      },
+      "v22": {
+        "zh": "电子产品店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 33,
+      "source": "Coffee shop",
+      "meaning": "咖啡店",
+      "v21": {
+        "zh": "咖啡店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 128
+      },
+      "v22": {
+        "zh": "咖啡店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 30
+      }
+    },
+    {
+      "id": 34,
+      "source": "Flower shop",
+      "meaning": "花店",
+      "v21": {
+        "zh": "花铺",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 132
+      },
+      "v22": {
+        "zh": "花店",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      }
+    },
+    {
+      "id": 35,
+      "source": "Room 23",
+      "meaning": "普通房号",
+      "v21": {
+        "zh": "第23会议室",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 114
+      },
+      "v22": {
+        "zh": "23号房",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 30
+      }
+    },
+    {
+      "id": 36,
+      "source": "Check the book store.",
+      "meaning": "查看店铺",
+      "v21": {
+        "zh": "检查书店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "查看书店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 37,
+      "source": "We can store these boxes here.",
+      "meaning": "存放箱子",
+      "v21": {
+        "zh": "我们可以把这些盒子存放在这里。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 97
+      },
+      "v22": {
+        "zh": "我们可以把这些盒子存放在这里。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 88
+      }
+    },
+    {
+      "id": 38,
+      "source": "Storage room",
+      "meaning": "储物间",
+      "v21": {
+        "zh": "储藏室",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 97
+      },
+      "v22": {
+        "zh": "储藏室",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 95
+      }
+    },
+    {
+      "id": 39,
+      "source": "I need a spare tire.",
+      "meaning": "汽车备胎",
+      "v21": {
+        "zh": "我需要备胎。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 16
+      },
+      "v22": {
+        "zh": "我需要备胎。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 40,
+      "source": "Don't leave me.",
+      "meaning": "恳求不要离开",
+      "v21": {
+        "zh": "不要离开我。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 67
+      },
+      "v22": {
+        "zh": "不要离开我。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 68
+      }
+    },
+    {
+      "id": 41,
+      "source": "Can you hear me?",
+      "meaning": "确认听见",
+      "v21": {
+        "zh": "你能听到我说话吗？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 97
+      },
+      "v22": {
+        "zh": "你能听到我说话吗？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 88
+      }
+    },
+    {
+      "id": 42,
+      "source": "The pet store is open.",
+      "meaning": "当前营业状态",
+      "v21": {
+        "zh": "宠物店开业。",
+        "correct": false,
+        "style": "语境不符",
+        "shown_ms": 97
+      },
+      "v22": {
+        "zh": "宠物店还开着。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      }
+    },
+    {
+      "id": 43,
+      "source": "He is waiting for us.",
+      "meaning": "等待我们",
+      "v21": {
+        "zh": "他在等我们。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "他在等我们。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      }
+    },
+    {
+      "id": 44,
+      "source": "I don't trust her.",
+      "meaning": "不信任她",
+      "v21": {
+        "zh": "我不信任她。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      },
+      "v22": {
+        "zh": "我不信任她。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 45,
+      "source": "They can store the food here.",
+      "meaning": "存放食物",
+      "v21": {
+        "zh": "他们可以在这里储存食物。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 96
+      },
+      "v22": {
+        "zh": "他们可以在这里储存食物。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 96
+      }
+    },
+    {
+      "id": 46,
+      "source": "Can we get back before dark?",
+      "meaning": "天黑前赶回",
+      "v21": {
+        "zh": "我们能在天黑前回去吗？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 124
+      },
+      "v22": {
+        "zh": "我们能在天黑前回去吗？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 117
+      }
+    },
+    {
+      "id": 47,
+      "source": "Go to the clothing store.",
+      "meaning": "去服装店",
+      "v21": {
+        "zh": "去服装店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 87
+      },
+      "v22": {
+        "zh": "去服装店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 48,
+      "source": "The shoe shop is closed.",
+      "meaning": "鞋店营业状态",
+      "v21": {
+        "zh": "鞋店关门了。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 87
+      },
+      "v22": {
+        "zh": "鞋店关门了。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 49,
+      "source": "Search the drug store.",
+      "meaning": "搜查药店",
+      "v21": {
+        "zh": "搜查药店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "搜查药店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 50,
+      "source": "Open the back door.",
+      "meaning": "开后门",
+      "v21": {
+        "zh": "打开后门。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 21
+      },
+      "v22": {
+        "zh": "打开后门。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 10
+      }
+    },
+    {
+      "id": 51,
+      "source": "That's not our car.",
+      "meaning": "否定所有关系",
+      "v21": {
+        "zh": "这不是我们的车。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 78
+      },
+      "v22": {
+        "zh": "这不是我们的车。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 68
+      }
+    },
+    {
+      "id": 52,
+      "source": "Visit the furniture store.",
+      "meaning": "去家具店",
+      "v21": {
+        "zh": "参观家具店。",
+        "correct": true,
+        "style": "参观偏正式",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "去家具店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 53,
+      "source": "We still have 11 minutes.",
+      "meaning": "剩余时间",
+      "v21": {
+        "zh": "我们还有11分钟。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 106
+      },
+      "v22": {
+        "zh": "我们还有11分钟。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 96
+      }
+    },
+    {
+      "id": 54,
+      "source": "Where is the shelter?",
+      "meaning": "询问位置",
+      "v21": {
+        "zh": "避难所在哪里？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 58
+      },
+      "v22": {
+        "zh": "避难所在哪儿？",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 55,
+      "source": "She has a broken radio.",
+      "meaning": "收音机发生故障",
+      "v21": {
+        "zh": "她的收音机断了。",
+        "correct": false,
+        "style": "断了不适合描述设备故障，宜用坏了",
+        "shown_ms": 105
+      },
+      "v22": {
+        "zh": "她的收音机断了。",
+        "correct": false,
+        "style": "断了不适合描述设备故障，宜用坏了",
+        "shown_ms": 106
+      }
+    },
+    {
+      "id": 56,
+      "source": "Leave the flower shop.",
+      "meaning": "离开花店",
+      "v21": {
+        "zh": "离开花店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "离开花店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 57,
+      "source": "I can't hear you.",
+      "meaning": "没听到对方",
+      "v21": {
+        "zh": "我听不见。",
+        "correct": true,
+        "style": "省略宾语，口语可接受",
+        "shown_ms": 87
+      },
+      "v22": {
+        "zh": "我听不见。",
+        "correct": true,
+        "style": "省略宾语，口语可接受",
+        "shown_ms": 77
+      }
+    },
+    {
+      "id": 58,
+      "source": "Find the toy store.",
+      "meaning": "寻找玩具店",
+      "v21": {
+        "zh": "找到玩具店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 77
+      },
+      "v22": {
+        "zh": "找到玩具店。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 11
+      }
+    },
+    {
+      "id": 59,
+      "source": "He is still outside.",
+      "meaning": "他仍在外面",
+      "v21": {
+        "zh": "他还在外面。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 78
+      },
+      "v22": {
+        "zh": "他还在外面。",
+        "correct": true,
+        "style": "通顺",
+        "shown_ms": 68
+      }
+    }
+  ]
+}

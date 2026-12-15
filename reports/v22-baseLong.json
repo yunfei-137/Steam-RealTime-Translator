@@ -1,0 +1,821 @@
+{
+  "read": 10,
+  "full": 10,
+  "meaning": 9,
+  "gaps": 9,
+  "extra_layers": 0,
+  "fragments": 15,
+  "requests": 15,
+  "discarded": 0,
+  "frames": 140,
+  "previews": 4,
+  "seconds": 22.4,
+  "cpu": 4.91,
+  "rows": [
+    {
+      "source": "We should head back to the station before the rain starts.",
+      "read_ms": 1456,
+      "full_ms": 1557,
+      "meaning": true,
+      "early_phrases": [
+        "我们应该回车站去…"
+      ],
+      "complete": [
+        "我们应该在下雨前回车站去。"
+      ],
+      "extra_layers": 0,
+      "gaps": 0,
+      "observations": [
+        [
+          1,
+          []
+        ],
+        [
+          53,
+          [
+            "We should"
+          ]
+        ],
+        [
+          181,
+          [
+            "We should head"
+          ]
+        ],
+        [
+          346,
+          [
+            "We should head back"
+          ]
+        ],
+        [
+          499,
+          [
+            "We should head back to"
+          ]
+        ],
+        [
+          677,
+          [
+            "We should head back to the"
+          ]
+        ],
+        [
+          816,
+          [
+            "We should head back to the station"
+          ]
+        ],
+        [
+          1009,
+          [
+            "We should head back to the station before"
+          ]
+        ],
+        [
+          1153,
+          [
+            "We should head back to the station before the"
+          ]
+        ],
+        [
+          1304,
+          [
+            "We should head back to the station before the rain"
+          ]
+        ],
+        [
+          1456,
+          [
+            "We should head back to the station before the rain starts."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "I thought we could wait until everyone else gets here.",
+      "read_ms": 1479,
+      "full_ms": 1566,
+      "meaning": true,
+      "early_phrases": [
+        "我们应该在下雨前回车站去。",
+        "我想我们可以等…"
+      ],
+      "complete": [
+        "我想我们可以等到其他人都来了。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          3,
+          [
+            "We should head back to the station before the rain starts."
+          ]
+        ],
+        [
+          43,
+          [
+            "I tho"
+          ]
+        ],
+        [
+          184,
+          [
+            "I thought"
+          ]
+        ],
+        [
+          371,
+          [
+            "I thought we co"
+          ]
+        ],
+        [
+          510,
+          [
+            "I thought we could wa"
+          ]
+        ],
+        [
+          664,
+          [
+            "I thought we could wait"
+          ]
+        ],
+        [
+          842,
+          [
+            "I thought we could wait until ev"
+          ]
+        ],
+        [
+          982,
+          [
+            "I thought we could wait until everyon"
+          ]
+        ],
+        [
+          1148,
+          [
+            "I thought we could wait until everyone else"
+          ]
+        ],
+        [
+          1313,
+          [
+            "I thought we could wait until everyone else gets"
+          ]
+        ],
+        [
+          1479,
+          [
+            "I thought we could wait until everyone else gets here."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "If we find some food we can share it with the others.",
+      "read_ms": 1475,
+      "full_ms": 1588,
+      "meaning": true,
+      "early_phrases": [
+        "我想我们可以等到其他人都来了。"
+      ],
+      "complete": [
+        "如果我们找到一些食物 我们可以与其他人分享它。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          13,
+          [
+            "I thought we could wait until everyone else gets here."
+          ]
+        ],
+        [
+          51,
+          [
+            "If we"
+          ]
+        ],
+        [
+          201,
+          [
+            "If we find"
+          ]
+        ],
+        [
+          341,
+          [
+            "If we find some"
+          ]
+        ],
+        [
+          517,
+          [
+            "If we find some food"
+          ]
+        ],
+        [
+          656,
+          [
+            "If we find some food we"
+          ]
+        ],
+        [
+          821,
+          [
+            "If we find some food we can"
+          ]
+        ],
+        [
+          985,
+          [
+            "If we find some food we can share"
+          ]
+        ],
+        [
+          1136,
+          [
+            "If we find some food we can share it"
+          ]
+        ],
+        [
+          1299,
+          [
+            "If we find some food we can share it with"
+          ]
+        ],
+        [
+          1475,
+          [
+            "If we find some food we can share it with the others."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "I need you to stay here and look after my little brother.",
+      "read_ms": 1468,
+      "full_ms": 1556,
+      "meaning": true,
+      "early_phrases": [
+        "如果我们找到一些食物 我们可以与其他人分享它。",
+        "我要你留在这儿…"
+      ],
+      "complete": [
+        "我要你留在这里照顾我弟弟。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          10,
+          [
+            "If we find some food we can share it with the others."
+          ]
+        ],
+        [
+          22,
+          [
+            "I nee"
+          ]
+        ],
+        [
+          175,
+          [
+            "I need you"
+          ]
+        ],
+        [
+          338,
+          [
+            "I need you to st"
+          ]
+        ],
+        [
+          503,
+          [
+            "I need you to stay her"
+          ]
+        ],
+        [
+          692,
+          [
+            "I need you to stay here and"
+          ]
+        ],
+        [
+          819,
+          [
+            "I need you to stay here and look"
+          ]
+        ],
+        [
+          997,
+          [
+            "I need you to stay here and look after"
+          ]
+        ],
+        [
+          1149,
+          [
+            "I need you to stay here and look after my lit"
+          ]
+        ],
+        [
+          1315,
+          [
+            "I need you to stay here and look after my little br"
+          ]
+        ],
+        [
+          1468,
+          [
+            "I need you to stay here and look after my little brother."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "We have to make sure that nobody gets left behind.",
+      "read_ms": 1471,
+      "full_ms": 1572,
+      "meaning": false,
+      "early_phrases": [
+        "我要你留在这里照顾我弟弟。"
+      ],
+      "complete": [
+        "我们必须确保没有人被抛在后头。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          2,
+          [
+            "I need you to stay here and look after my little brother."
+          ]
+        ],
+        [
+          39,
+          [
+            "We have"
+          ]
+        ],
+        [
+          368,
+          [
+            "We have to"
+          ]
+        ],
+        [
+          522,
+          [
+            "We have to make"
+          ]
+        ],
+        [
+          662,
+          [
+            "We have to make sure"
+          ]
+        ],
+        [
+          825,
+          [
+            "We have to make sure that"
+          ]
+        ],
+        [
+          992,
+          [
+            "We have to make sure that nobody"
+          ]
+        ],
+        [
+          1155,
+          [
+            "We have to make sure that nobody gets"
+          ]
+        ],
+        [
+          1319,
+          [
+            "We have to make sure that nobody gets left"
+          ]
+        ],
+        [
+          1471,
+          [
+            "We have to make sure that nobody gets left behind."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "Do you know where we can find another working radio?",
+      "read_ms": 1471,
+      "full_ms": 1611,
+      "meaning": true,
+      "early_phrases": [
+        "我们必须确保没有人被抛在后头。"
+      ],
+      "complete": [
+        "你知道我们在哪里可以找到另一台能用的收音机吗？"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          4,
+          [
+            "We have to make sure that nobody gets left behind."
+          ]
+        ],
+        [
+          16,
+          [
+            "Do yo"
+          ]
+        ],
+        [
+          181,
+          [
+            "Do you kno"
+          ]
+        ],
+        [
+          345,
+          [
+            "Do you know whe"
+          ]
+        ],
+        [
+          498,
+          [
+            "Do you know where we"
+          ]
+        ],
+        [
+          662,
+          [
+            "Do you know where we can"
+          ]
+        ],
+        [
+          826,
+          [
+            "Do you know where we can find a"
+          ]
+        ],
+        [
+          990,
+          [
+            "Do you know where we can find anothe"
+          ]
+        ],
+        [
+          1155,
+          [
+            "Do you know where we can find another wor"
+          ]
+        ],
+        [
+          1307,
+          [
+            "Do you know where we can find another working"
+          ]
+        ],
+        [
+          1471,
+          [
+            "Do you know where we can find another working radio?"
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "I didn't have enough time to tell you what happened.",
+      "read_ms": 1472,
+      "full_ms": 1547,
+      "meaning": true,
+      "early_phrases": [
+        "你知道我们在哪里可以找到另一台能用的收音机吗？",
+        "我没有足够时间",
+        "我没有足够时间…"
+      ],
+      "complete": [
+        "我没有足够的时间告诉你发生了什么。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          4,
+          [
+            "Do you know where we can find another working radio?"
+          ]
+        ],
+        [
+          29,
+          [
+            "I didn't"
+          ]
+        ],
+        [
+          370,
+          [
+            "I didn't have"
+          ]
+        ],
+        [
+          522,
+          [
+            "I didn't have enough"
+          ]
+        ],
+        [
+          674,
+          [
+            "I didn't have enough time"
+          ]
+        ],
+        [
+          978,
+          [
+            "I didn't have enough time to tell"
+          ]
+        ],
+        [
+          1143,
+          [
+            "I didn't have enough time to tell you"
+          ]
+        ],
+        [
+          1308,
+          [
+            "I didn't have enough time to tell you what"
+          ]
+        ],
+        [
+          1472,
+          [
+            "I didn't have enough time to tell you what happened."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "The lights are on but there is nobody inside the house.",
+      "read_ms": 1477,
+      "full_ms": 1576,
+      "meaning": true,
+      "early_phrases": [
+        "我没有足够的时间告诉你发生了什么。"
+      ],
+      "complete": [
+        "灯亮了 但屋里没人。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          6,
+          [
+            "I didn't have enough time to tell you what happened."
+          ]
+        ],
+        [
+          43,
+          [
+            "The I"
+          ]
+        ],
+        [
+          183,
+          [
+            "The lights"
+          ]
+        ],
+        [
+          334,
+          [
+            "The lights are o"
+          ]
+        ],
+        [
+          523,
+          [
+            "The lights are on but"
+          ]
+        ],
+        [
+          689,
+          [
+            "The lights are on but there"
+          ]
+        ],
+        [
+          816,
+          [
+            "The lights are on but there is n"
+          ]
+        ],
+        [
+          981,
+          [
+            "The lights are on but there is nobody"
+          ]
+        ],
+        [
+          1172,
+          [
+            "The lights are on but there is nobody insid"
+          ]
+        ],
+        [
+          1312,
+          [
+            "The lights are on but there is nobody inside the"
+          ]
+        ],
+        [
+          1477,
+          [
+            "The lights are on but there is nobody inside the house."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "You need to get back to the car as fast as you can.",
+      "read_ms": 1464,
+      "full_ms": 1526,
+      "meaning": true,
+      "early_phrases": [
+        "灯亮了 但屋里没人。"
+      ],
+      "complete": [
+        "你得尽快回车上去。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          9,
+          [
+            "The lights are on but there is nobody inside the house."
+          ]
+        ],
+        [
+          22,
+          [
+            "You need"
+          ]
+        ],
+        [
+          185,
+          [
+            "You need to"
+          ]
+        ],
+        [
+          362,
+          [
+            "You need to get"
+          ]
+        ],
+        [
+          502,
+          [
+            "You need to get back"
+          ]
+        ],
+        [
+          691,
+          [
+            "You need to get back to"
+          ]
+        ],
+        [
+          842,
+          [
+            "You need to get back to the car"
+          ]
+        ],
+        [
+          981,
+          [
+            "You need to get back to the car as"
+          ]
+        ],
+        [
+          1135,
+          [
+            "You need to get back to the car as fast"
+          ]
+        ],
+        [
+          1300,
+          [
+            "You need to get back to the car as fast as"
+          ]
+        ],
+        [
+          1464,
+          [
+            "You need to get back to the car as fast as you can."
+          ]
+        ]
+      ]
+    },
+    {
+      "source": "We can cross the river when the water goes down.",
+      "read_ms": 1469,
+      "full_ms": 1594,
+      "meaning": true,
+      "early_phrases": [
+        "你得尽快回车上去。",
+        "我们可以渡河…"
+      ],
+      "complete": [
+        "水位下降时可以过河。"
+      ],
+      "extra_layers": 0,
+      "gaps": 1,
+      "observations": [
+        [
+          13,
+          [
+            "You need to get back to the car as fast as you can."
+          ]
+        ],
+        [
+          51,
+          [
+            "We ca"
+          ]
+        ],
+        [
+          217,
+          [
+            "We can cr"
+          ]
+        ],
+        [
+          380,
+          [
+            "We can cross t"
+          ]
+        ],
+        [
+          494,
+          [
+            "We can cross the ri"
+          ]
+        ],
+        [
+          660,
+          [
+            "We can cross the river"
+          ]
+        ],
+        [
+          825,
+          [
+            "We can cross the river when"
+          ]
+        ],
+        [
+          982,
+          [
+            "We can cross the river when the w"
+          ]
+        ],
+        [
+          1136,
+          [
+            "We can cross the river when the water"
+          ]
+        ],
+        [
+          1316,
+          [
+            "We can cross the river when the water goes"
+          ]
+        ],
+        [
+          1469,
+          [
+            "We can cross the river when the water goes down."
+          ]
+        ]
+      ]
+    }
+  ]
+}

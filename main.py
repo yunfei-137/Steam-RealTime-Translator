@@ -54,7 +54,7 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v2.1  ·  Steam实时翻译工具")
+        root.title("映词 v2.2  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
@@ -408,9 +408,9 @@ class App:
         p=self.pipe
         if self.freeze=="pending" and (now>self.freeze_until or p.black_since is not None or (
                 p.ocr_started is None and p.batch is None and
-                all(t.output or t.failed for t in p.live().values() if t.reading))):
+                all(t.settled() for t in p.live().values() if t.reading))):
             self.freeze=None
-            results=[(t.reading,t.output) for t in p.live().values()
+            results=[(t.reading,t.shown()[1] if t.shown() else None) for t in p.live().values()
                      if t.reading and t.missing is None]
             if p.last is not None and p.ocr_started is None:
                 self.snapshot=(p.last.copy(),results)
@@ -539,8 +539,8 @@ class App:
         if p.black_since is not None:
             self.finish_check("这一帧为黑屏，请切换窗口化后重试。",[])
         elif p.ocr_started is None and p.batch is None and all(
-                tr.output or tr.failed for tr in p.live().values() if tr.reading):
-            results=[(tr.reading,tr.output) for tr in p.live().values() if tr.reading]
+                tr.settled() for tr in p.live().values() if tr.reading):
+            results=[(tr.reading,tr.shown()[1] if tr.shown() else None) for tr in p.live().values() if tr.reading]
             self.timeline.last_good=self.timeline.describe(p,0,now)
             self.finish_check(f"单帧识别 {len(results)} 块。预览仅在本机保留，已暂停。",results)
         elif now>self.check_time+20:
@@ -560,6 +560,8 @@ class App:
             code,msg="live",f"已提交 {n} 条译文。看不到时请点「测试蒙版」。"
         elif p.batch is not None:
             code,msg="translate","已识别英文，正在本机翻译。"
+        elif p.waiting_signs:
+            code,msg="sign","等待招牌完整，其他区域继续翻译。"
         elif p.blocks:
             code,msg="stable","已读到英文，正在确认文字是否稳定。"
         elif p.last is None or not p.returned:
@@ -568,6 +570,9 @@ class App:
             code,msg="filtered","只读到数字或短标记。若有对白请点「单帧诊断」。"
         else:
             code,msg="empty","画面已采集，未读到英文。有字幕时请点「单帧诊断」。"
+        count=sum(bool(t.output) for tr in p.live().values() if tr.parts and not tr.output for t in tr.parts)
+        if code=="live" and count:
+            msg=f"已完成 {count} 句，下一句识别中。"
         self.timeline.change(code,now)
         self.status(msg)
         if p.black_since is None and p.last_frame is not None:

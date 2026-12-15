@@ -1,0 +1,1572 @@
+{
+  "old": {
+    "quick": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 112.0,
+        "p95": 293.9,
+        "mean_spare_ms": 906.9,
+        "cpu": 3.469,
+        "peak": 357.5,
+        "startup": 523.6,
+        "warm": [
+          13,
+          17.5,
+          33.8
+        ],
+        "slowest": [
+          "Where is the exit?",
+          295.2
+        ],
+        "gaps": 0,
+        "stale": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 105.0,
+        "p95": 249.2,
+        "mean_spare_ms": 910.4,
+        "cpu": 3.281,
+        "peak": 357.3,
+        "startup": 533.3,
+        "warm": [
+          13,
+          17.4,
+          34.4
+        ],
+        "slowest": [
+          "Where is the exit?",
+          293.3
+        ],
+        "gaps": 0,
+        "stale": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 118.9,
+        "p95": 255.1,
+        "mean_spare_ms": 906.4,
+        "cpu": 3.25,
+        "peak": 357.4,
+        "startup": 524.7,
+        "warm": [
+          13,
+          17.8,
+          34.6
+        ],
+        "slowest": [
+          "Where is the exit?",
+          299.4
+        ],
+        "gaps": 0,
+        "stale": 0,
+        "overlap": 0
+      }
+    ],
+    "marks": {
+      "raw": {
+        "exact": 39,
+        "correct": 89,
+        "returned": 89,
+        "expected": 92,
+        "precision": 1.0,
+        "recall": 0.967
+      },
+      "read": {
+        "exact": 39,
+        "correct": 89,
+        "returned": 89,
+        "expected": 92,
+        "precision": 1.0,
+        "recall": 0.967
+      },
+      "output": {
+        "exact": 35,
+        "correct": 77,
+        "returned": 77,
+        "expected": 84,
+        "precision": 1.0,
+        "recall": 0.917
+      },
+      "controls": {
+        "n": 20,
+        "read": 16,
+        "number_changes": [],
+        "skipped": [
+          "11:30",
+          "11%",
+          "3.5",
+          "[F11]"
+        ]
+      }
+    },
+    "play": {
+      "total": 80,
+      "completed": [
+        78,
+        47.5,
+        119
+      ],
+      "after_start": [
+        78,
+        187.5,
+        259
+      ],
+      "spare": 1118.8,
+      "holes": 21,
+      "overlap": 0,
+      "partial_changes": 32,
+      "partial_per_min": 274.3,
+      "partial_shown": 23,
+      "partial_returns": 8,
+      "sign_correct": [
+        2,
+        191.5,
+        249
+      ],
+      "sign_visible": [
+        10,
+        216.5,
+        295
+      ],
+      "sign_exit_ms": [
+        10,
+        264.5,
+        271
+      ],
+      "prompt": 10,
+      "model_items": 34,
+      "cpu": 17.31
+    }
+  },
+  "final": {
+    "quick": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 104.7,
+        "p95": 274.3,
+        "mean_spare_ms": 912.3,
+        "cpu": 2.859,
+        "peak": 357.2,
+        "startup": 519.9,
+        "warm": [
+          13,
+          17.9,
+          33.7
+        ],
+        "slowest": [
+          "He is waiting for us.",
+          284.4
+        ],
+        "gaps": 0,
+        "stale": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 121.1,
+        "p95": 238.3,
+        "mean_spare_ms": 908.9,
+        "cpu": 2.859,
+        "peak": 357.2,
+        "startup": 519.9,
+        "warm": [
+          13,
+          17.5,
+          33.9
+        ],
+        "slowest": [
+          "He is waiting for us.",
+          267.0
+        ],
+        "gaps": 0,
+        "stale": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 110.2,
+        "p95": 260.8,
+        "mean_spare_ms": 907.5,
+        "cpu": 2.75,
+        "peak": 357.4,
+        "startup": 527.0,
+        "warm": [
+          13,
+          17.5,
+          34.0
+        ],
+        "slowest": [
+          "He is waiting for us.",
+          269.2
+        ],
+        "gaps": 0,
+        "stale": 0,
+        "overlap": 0
+      }
+    ],
+    "marks": {
+      "raw": {
+        "exact": 39,
+        "correct": 89,
+        "returned": 89,
+        "expected": 92,
+        "precision": 1.0,
+        "recall": 0.967
+      },
+      "read": {
+        "exact": 39,
+        "correct": 89,
+        "returned": 89,
+        "expected": 92,
+        "precision": 1.0,
+        "recall": 0.967
+      },
+      "output": {
+        "exact": 39,
+        "correct": 81,
+        "returned": 81,
+        "expected": 84,
+        "precision": 1.0,
+        "recall": 0.964
+      },
+      "controls": {
+        "n": 20,
+        "read": 16,
+        "number_changes": [],
+        "skipped": [
+          "11:30",
+          "11%",
+          "3.5",
+          "[F11]"
+        ]
+      }
+    },
+    "play": {
+      "total": 80,
+      "completed": [
+        80,
+        20.0,
+        81
+      ],
+      "after_start": [
+        80,
+        160.0,
+        221
+      ],
+      "spare": 1155.4,
+      "holes": 0,
+      "overlap": 0,
+      "partial_changes": 0,
+      "partial_per_min": 0.0,
+      "partial_shown": 0,
+      "partial_returns": 0,
+      "sign_correct": [
+        10,
+        19.0,
+        34
+      ],
+      "sign_visible": [
+        10,
+        19.0,
+        34
+      ],
+      "sign_exit_ms": [
+        10,
+        267.0,
+        310
+      ],
+      "prompt": 10,
+      "model_items": 0,
+      "cpu": 8.05
+    }
+  },
+  "paired": [
+    {
+      "source": "TV Store",
+      "v21": {
+        "read": "TV Store",
+        "output": "电视存储器",
+        "first": [
+          183,
+          "电视存储器"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "TV Store",
+        "output": "电视机店",
+        "first": [
+          52,
+          "电视机店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Pet Store",
+      "v21": {
+        "read": "pet Store",
+        "output": "宠物存储器",
+        "first": [
+          116,
+          "宠物存储器"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "pet Store",
+        "output": "宠物店",
+        "first": [
+          30,
+          "宠物店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Book Store",
+      "v21": {
+        "read": "Book Store",
+        "output": "书库",
+        "first": [
+          105,
+          "书库"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Book Store",
+        "output": "书店",
+        "first": [
+          11,
+          "书店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Toy Store",
+      "v21": {
+        "read": "Toy Store",
+        "output": "玩具仓库",
+        "first": [
+          106,
+          "玩具仓库"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Toy Store",
+        "output": "玩具店",
+        "first": [
+          29,
+          "玩具店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Shoe Store",
+      "v21": {
+        "read": "Shoe Store",
+        "output": "鞋类仓库",
+        "first": [
+          111,
+          "鞋类仓库"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Shoe Store",
+        "output": "鞋店",
+        "first": [
+          11,
+          "鞋店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Grocery Store",
+      "v21": {
+        "read": "Grocery Store",
+        "output": "杂货店",
+        "first": [
+          106,
+          "杂货店"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Grocery Store",
+        "output": "杂货店",
+        "first": [
+          11,
+          "杂货店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Hardware Store",
+      "v21": {
+        "read": "Hardware Store",
+        "output": "硬件存储",
+        "first": [
+          104,
+          "硬件存储"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Hardware Store",
+        "output": "五金店",
+        "first": [
+          11,
+          "五金店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Furniture Store",
+      "v21": {
+        "read": "Furniture Store",
+        "output": "家具库",
+        "first": [
+          97,
+          "家具库"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Furniture Store",
+        "output": "家具店",
+        "first": [
+          11,
+          "家具店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Candy Store",
+      "v21": {
+        "read": "Candy Store",
+        "output": "糖果存储器",
+        "first": [
+          105,
+          "糖果存储器"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Candy Store",
+        "output": "糖果店",
+        "first": [
+          11,
+          "糖果店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Drug Store",
+      "v21": {
+        "read": "Drug Store",
+        "output": "药品储存",
+        "first": [
+          96,
+          "药品储存"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Drug Store",
+        "output": "药店",
+        "first": [
+          10,
+          "药店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "TV STORE",
+      "v21": {
+        "read": "TV STORE",
+        "output": "电视 Store",
+        "first": [
+          115,
+          "电视 Store"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "TV STORE",
+        "output": "电视机店",
+        "first": [
+          10,
+          "电视机店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "TV-store",
+      "v21": {
+        "read": "TV-store",
+        "output": "电视店",
+        "first": [
+          105,
+          "电视店"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "TV-store",
+        "output": "电视机店",
+        "first": [
+          29,
+          "电视机店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "tv store",
+      "v21": {
+        "read": "tv store",
+        "output": "tv 仓库",
+        "first": [
+          115,
+          "tv 仓库"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "tv store",
+        "output": "电视机店",
+        "first": [
+          11,
+          "电视机店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Room 11",
+      "v21": {
+        "read": "Room 11",
+        "output": "第11会议室",
+        "first": [
+          114,
+          "第11会议室"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Room 11",
+        "output": "11号房",
+        "first": [
+          30,
+          "11号房"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Store the water.",
+      "v21": {
+        "read": "Store the water.",
+        "output": "贮取取水。",
+        "first": [
+          125,
+          "贮取取水。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Store the water.",
+        "output": "把水存起来。",
+        "first": [
+          11,
+          "把水存起来。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Store some food.",
+      "v21": {
+        "read": "Store some food.",
+        "output": "储存一些食物。",
+        "first": [
+          76,
+          "储存一些食物。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Store some food.",
+        "output": "储存一些食物。",
+        "first": [
+          11,
+          "储存一些食物。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Data store",
+      "v21": {
+        "read": "Data store",
+        "output": "数据存储",
+        "first": [
+          97,
+          "数据存储"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Data store",
+        "output": "数据存储",
+        "first": [
+          115,
+          "数据存储"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Storage",
+      "v21": {
+        "read": "Storage",
+        "output": "存储",
+        "first": [
+          96,
+          "存储"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Storage",
+        "output": "存储",
+        "first": [
+          96,
+          "存储"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Go to the TV store.",
+      "v21": {
+        "read": "Go to the TV store.",
+        "output": "去电视店。",
+        "first": [
+          78,
+          "去电视店。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Go to the TV store.",
+        "output": "去电视机店。",
+        "first": [
+          11,
+          "去电视机店。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "The hardware store is closed.",
+      "v21": {
+        "read": "The hardware store is closed.",
+        "output": "五金店已经关门了。",
+        "first": [
+          96,
+          "五金店已经关门了。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "The hardware store is closed.",
+        "output": "五金店关门了。",
+        "first": [
+          11,
+          "五金店关门了。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "I need a spark plug.",
+      "v21": {
+        "read": "I need a spark plug.",
+        "output": "我需要火花塞。",
+        "first": [
+          17,
+          "我需要火花塞。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "I need a spark plug.",
+        "output": "我需要火花塞。",
+        "first": [
+          11,
+          "我需要火花塞。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Fire hydrant",
+      "v21": {
+        "read": "Fire hydrant",
+        "output": "消防栓",
+        "first": [
+          10,
+          "消防栓"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Fire hydrant",
+        "output": "消防栓",
+        "first": [
+          11,
+          "消防栓"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Stay here.",
+      "v21": {
+        "read": "Stay here.",
+        "output": "呆在这里。",
+        "first": [
+          78,
+          "呆在这里。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Stay here.",
+        "output": "呆在这里。",
+        "first": [
+          68,
+          "呆在这里。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Leave now.",
+      "v21": {
+        "read": "Leave now.",
+        "output": "现在离开。",
+        "first": [
+          59,
+          "现在离开。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Leave now.",
+        "output": "马上离开。",
+        "first": [
+          11,
+          "马上离开。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Why?",
+      "v21": {
+        "read": "Why?",
+        "output": "为什么？",
+        "first": [
+          77,
+          "为什么？"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Why?",
+        "output": "为什么？",
+        "first": [
+          77,
+          "为什么？"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Open the gate.",
+      "v21": {
+        "read": "Open the gate.",
+        "output": "打开大门。",
+        "first": [
+          11,
+          "打开大门。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Open the gate.",
+        "output": "打开大门。",
+        "first": [
+          11,
+          "打开大门。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Look out!",
+      "v21": {
+        "read": "Look out!",
+        "output": "当心！",
+        "first": [
+          58,
+          "当心！"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Look out!",
+        "output": "当心！",
+        "first": [
+          58,
+          "当心！"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Are you okay?",
+      "v21": {
+        "read": "Are you okay?",
+        "output": "你还好吗？",
+        "first": [
+          59,
+          "你还好吗？"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Are you okay?",
+        "output": "你还好吗？",
+        "first": [
+          48,
+          "你还好吗？"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "We should leave.",
+      "v21": {
+        "read": "We should leave.",
+        "output": "我们该走了。",
+        "first": [
+          77,
+          "我们该走了。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "We should leave.",
+        "output": "我们该走了。",
+        "first": [
+          68,
+          "我们该走了。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Let's go!",
+      "v21": {
+        "read": "Let's go!",
+        "output": "我们走！",
+        "first": [
+          98,
+          "我们走！"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Let's go!",
+        "output": "我们走！",
+        "first": [
+          77,
+          "我们走！"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Music store",
+      "v21": {
+        "read": "Music store",
+        "output": "音乐商店",
+        "first": [
+          96,
+          "音乐商店"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Music store",
+        "output": "音像店",
+        "first": [
+          11,
+          "音像店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Clothing store",
+      "v21": {
+        "read": "Clothing store",
+        "output": "服装店",
+        "first": [
+          101,
+          "服装店"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Clothing store",
+        "output": "服装店",
+        "first": [
+          10,
+          "服装店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Electronics Store",
+      "v21": {
+        "read": "Electronics Store",
+        "output": "电子存储器",
+        "first": [
+          105,
+          "电子存储器"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Electronics Store",
+        "output": "电子产品店",
+        "first": [
+          11,
+          "电子产品店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Coffee shop",
+      "v21": {
+        "read": "Coffee shop",
+        "output": "咖啡店",
+        "first": [
+          128,
+          "咖啡店"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Coffee shop",
+        "output": "咖啡店",
+        "first": [
+          30,
+          "咖啡店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Flower shop",
+      "v21": {
+        "read": "Flower shop",
+        "output": "花铺",
+        "first": [
+          132,
+          "花铺"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Flower shop",
+        "output": "花店",
+        "first": [
+          10,
+          "花店"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Room 23",
+      "v21": {
+        "read": "Room 23",
+        "output": "第23会议室",
+        "first": [
+          114,
+          "第23会议室"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Room 23",
+        "output": "23号房",
+        "first": [
+          30,
+          "23号房"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Check the book store.",
+      "v21": {
+        "read": "Check the book store.",
+        "output": "检查书店。",
+        "first": [
+          77,
+          "检查书店。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Check the book store.",
+        "output": "查看书店。",
+        "first": [
+          11,
+          "查看书店。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "We can store these boxes here.",
+      "v21": {
+        "read": "We can store these boxes here.",
+        "output": "我们可以把这些盒子存放在这里。",
+        "first": [
+          97,
+          "我们可以把这些盒子存放在这里。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "We can store these boxes here.",
+        "output": "我们可以把这些盒子存放在这里。",
+        "first": [
+          88,
+          "我们可以把这些盒子存放在这里。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Storage room",
+      "v21": {
+        "read": "Storage room",
+        "output": "储藏室",
+        "first": [
+          97,
+          "储藏室"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Storage room",
+        "output": "储藏室",
+        "first": [
+          95,
+          "储藏室"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "I need a spare tire.",
+      "v21": {
+        "read": "I need a spare tire.",
+        "output": "我需要备胎。",
+        "first": [
+          16,
+          "我需要备胎。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "I need a spare tire.",
+        "output": "我需要备胎。",
+        "first": [
+          11,
+          "我需要备胎。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Don't leave me.",
+      "v21": {
+        "read": "Don't leave me.",
+        "output": "不要离开我。",
+        "first": [
+          67,
+          "不要离开我。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Don't leave me.",
+        "output": "不要离开我。",
+        "first": [
+          68,
+          "不要离开我。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Can you hear me?",
+      "v21": {
+        "read": "Can you hear me?",
+        "output": "你能听到我说话吗？",
+        "first": [
+          97,
+          "你能听到我说话吗？"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Can you hear me?",
+        "output": "你能听到我说话吗？",
+        "first": [
+          88,
+          "你能听到我说话吗？"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "The pet store is open.",
+      "v21": {
+        "read": "The pet store is open.",
+        "output": "宠物店开业。",
+        "first": [
+          97,
+          "宠物店开业。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "The pet store is open.",
+        "output": "宠物店还开着。",
+        "first": [
+          10,
+          "宠物店还开着。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "He is waiting for us.",
+      "v21": {
+        "read": "He is waiting for us.",
+        "output": "他在等我们。",
+        "first": [
+          77,
+          "他在等我们。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "He is waiting for us.",
+        "output": "他在等我们。",
+        "first": [
+          77,
+          "他在等我们。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "I don't trust her.",
+      "v21": {
+        "read": "I don't trust her.",
+        "output": "我不信任她。",
+        "first": [
+          10,
+          "我不信任她。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "I don't trust her.",
+        "output": "我不信任她。",
+        "first": [
+          11,
+          "我不信任她。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "They can store the food here.",
+      "v21": {
+        "read": "They can store the food here.",
+        "output": "他们可以在这里储存食物。",
+        "first": [
+          96,
+          "他们可以在这里储存食物。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "They can store the food here.",
+        "output": "他们可以在这里储存食物。",
+        "first": [
+          96,
+          "他们可以在这里储存食物。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Can we get back before dark?",
+      "v21": {
+        "read": "Can we get back before dark?",
+        "output": "我们能在天黑前回去吗？",
+        "first": [
+          124,
+          "我们能在天黑前回去吗？"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Can we get back before dark?",
+        "output": "我们能在天黑前回去吗？",
+        "first": [
+          117,
+          "我们能在天黑前回去吗？"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Go to the clothing store.",
+      "v21": {
+        "read": "Go to the clothing store.",
+        "output": "去服装店。",
+        "first": [
+          87,
+          "去服装店。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Go to the clothing store.",
+        "output": "去服装店。",
+        "first": [
+          11,
+          "去服装店。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "The shoe shop is closed.",
+      "v21": {
+        "read": "The shoe shop is closed.",
+        "output": "鞋店关门了。",
+        "first": [
+          87,
+          "鞋店关门了。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "The shoe shop is closed.",
+        "output": "鞋店关门了。",
+        "first": [
+          11,
+          "鞋店关门了。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Search the drug store.",
+      "v21": {
+        "read": "Search the drug store.",
+        "output": "搜查药店。",
+        "first": [
+          77,
+          "搜查药店。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Search the drug store.",
+        "output": "搜查药店。",
+        "first": [
+          11,
+          "搜查药店。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Open the back door.",
+      "v21": {
+        "read": "Open the back door.",
+        "output": "打开后门。",
+        "first": [
+          21,
+          "打开后门。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Open the back door.",
+        "output": "打开后门。",
+        "first": [
+          10,
+          "打开后门。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "That's not our car.",
+      "v21": {
+        "read": "That's not our car.",
+        "output": "这不是我们的车。",
+        "first": [
+          78,
+          "这不是我们的车。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "That's not our car.",
+        "output": "这不是我们的车。",
+        "first": [
+          68,
+          "这不是我们的车。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Visit the furniture store.",
+      "v21": {
+        "read": "Visit the furniture store.",
+        "output": "参观家具店。",
+        "first": [
+          77,
+          "参观家具店。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Visit the furniture store.",
+        "output": "去家具店。",
+        "first": [
+          11,
+          "去家具店。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "We still have 11 minutes.",
+      "v21": {
+        "read": "We still have 11 minutes.",
+        "output": "我们还有11分钟。",
+        "first": [
+          106,
+          "我们还有11分钟。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "We still have 11 minutes.",
+        "output": "我们还有11分钟。",
+        "first": [
+          96,
+          "我们还有11分钟。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Where is the shelter?",
+      "v21": {
+        "read": "Where is the shelter?",
+        "output": "避难所在哪里？",
+        "first": [
+          58,
+          "避难所在哪里？"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Where is the shelter?",
+        "output": "避难所在哪儿？",
+        "first": [
+          11,
+          "避难所在哪儿？"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "She has a broken radio.",
+      "v21": {
+        "read": "She has a broken radio.",
+        "output": "她的收音机断了。",
+        "first": [
+          105,
+          "她的收音机断了。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "She has a broken radio.",
+        "output": "她的收音机断了。",
+        "first": [
+          106,
+          "她的收音机断了。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Leave the flower shop.",
+      "v21": {
+        "read": "Leave the flower shop.",
+        "output": "离开花店。",
+        "first": [
+          77,
+          "离开花店。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Leave the flower shop.",
+        "output": "离开花店。",
+        "first": [
+          11,
+          "离开花店。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "I can't hear you.",
+      "v21": {
+        "read": "I can't hear you.",
+        "output": "我听不见。",
+        "first": [
+          87,
+          "我听不见。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "I can't hear you.",
+        "output": "我听不见。",
+        "first": [
+          77,
+          "我听不见。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "Find the toy store.",
+      "v21": {
+        "read": "Find the toy store.",
+        "output": "找到玩具店。",
+        "first": [
+          77,
+          "找到玩具店。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "Find the toy store.",
+        "output": "找到玩具店。",
+        "first": [
+          11,
+          "找到玩具店。"
+        ],
+        "matches": true
+      }
+    },
+    {
+      "source": "He is still outside.",
+      "v21": {
+        "read": "He is still outside.",
+        "output": "他还在外面。",
+        "first": [
+          78,
+          "他还在外面。"
+        ],
+        "matches": true
+      },
+      "v22": {
+        "read": "He is still outside.",
+        "output": "他还在外面。",
+        "first": [
+          68,
+          "他还在外面。"
+        ],
+        "matches": true
+      }
+    }
+  ]
+}
