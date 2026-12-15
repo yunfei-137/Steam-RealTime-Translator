@@ -1,10 +1,10 @@
-# Steam实时翻译工具 · 映词 v2.1 本地体验版
+# Steam实时翻译工具 · 映词 v2.1
 
 在 Windows 上选择一个游戏窗口，点击 **开始全局翻译**。映词在本机识别英文，将简体中文放在对应原文旁边。一次可以翻译多处对白、选项和菜单。无需账号或翻译 API 密钥。
 
-**[回退到 v2 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2/Yingci-v2-Windows.zip)** · [v2 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2) · [v1.1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
+**[下载 v2.1 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2.1/Yingci-v2.1-Windows.zip)** · [v2.1 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2.1) · [v2](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2) · [v1.1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
 
-**使用本地新版**　退出所有旧版映词，双击当前项目的「启动翻译.cmd」，核对标题为「映词 v2.1」。已有 v2 环境可直接复用，模型和依赖没有改变。v2.1 暂未公开，上方链接提供旧版。新机器请先按[第一次安装](#第一次安装)配置 Python 3.12 和本地模型。
+**开始使用**　把 ZIP 完整解压到新文件夹。按[第一次安装](#第一次安装)准备 Python 3.12 和本地模型，双击「安装依赖.cmd」，完成后双击「启动翻译.cmd」。升级前先退出旧版。已有项目目录的 v2 环境可复用，模型和依赖没有改变。
 
 **快速检查**　让英文保持可见。中文应该紧邻当前句，换人讲话时上一句应退出，几条同时出现的选项各自保留。遇到漏译，在游戏前台按 Ctrl + F10，随后切回映词点「查看单帧」。检查是否读对英文、按键和物品名。如果英文正确但中文不合适，可只反馈该短词和对应译文。若面板显示已有图层却看不到中文，先用 Ctrl + F9 测试蒙版。无需上传游戏截图。
 
@@ -13,6 +13,8 @@
 **两三行长句**　相邻行位置对齐、语法相连时会尽量合成一句翻译。临时只读到首行或末行时，会用下一帧复核。已译完且有句末标点或读到两次的长文本（至少 40 个英文字符，含空格），在原位置没有新文字时多留约 60 毫秒。新句出现、暂停或切出游戏不用等这段时间。预览和短答不延长。工具还会合并识别时被拆开的撇号，尽量保留问号、叹号和省略号。完全没读到的标点仍可能丢失。
 
 **兼容性**　《The Walking Dead》已有玩家实测反馈，全屏时能看到实时双语蒙版。具体全屏模式未确认，建议优先用无边框全屏。快速换句可能漏译、闪烁或重叠，短物品名称有时误译或保留英文。游戏拒绝布局切换时请手动选择 ENG。
+
+**已知局限**　店铺招牌的大小写有时会影响词义，例如 TV Store 可能被误译为“电视存储器”。玩家还反馈引号偶尔被当成数字、远景残字反复变译，以及多句逐行出现时前句迟到。可用手动框选暂时排除干扰区域。
 
 ## 第一次启动 v2.1
 
@@ -33,7 +35,7 @@
 
 1. 在 Windows 11 x64 上安装 [Python 3.12 x64](https://www.python.org/downloads/windows/)，保留 Tcl/Tk 和 Python Launcher。安装时可勾选将 Python 加入 PATH。
 2. 在「设置 → 时间和语言 → 语言和区域」里添加英语（美国）。如识别引擎无法加载，检查语言选项的基本键入和英语 OCR 组件，必要时请设备管理员安装。
-3. 在当前本地 v2.1 文件夹操作。若使用独立下载的 v2 压缩包，请先完整解压。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
+3. 打开解压后的 v2.1 文件夹。双击「安装依赖.cmd」，等待出现安装完成。脚本在当前目录创建 .venv，从 PyPI 安装 [固定依赖](requirements.txt)，并从 [Argos](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 下载约 71 MB 的英中模型，校验 SHA-256。网络中断时再次运行可尝试续传。
 4. 双击「启动翻译.cmd」。右上角出现「离线引擎就绪」即可使用。以后只需启动这一个脚本，首次安装后允许断网使用。
 
 从旧版升级时请把两个版本解压到不同文件夹，各自安装，保留原目录。可把已下载的 `models/translate-en_zh-1_9.argosmodel` 复制到新版同名位置复用，安装脚本会重新校验。切换版本前先退出映词，避免快捷键冲突。
