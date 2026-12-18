@@ -172,8 +172,12 @@ def run(app):
     app.running=True  # passive mode: do not request focus or restore the game
     print("请切回游戏并停在有英文的画面。收到首帧后观察 60 秒，等待上限 120 秒。",flush=True)
     deadline=clock()+120
+    last_wait=None
     while app.running and not app.pipe.frames and clock()<deadline:
         app.root.update()
+        if app.timeline.state!=last_wait:
+            last_wait=app.timeline.state
+            print("waiting",last_wait,flush=True)
         sleep(.016)
     if not app.running or not app.pipe.frames:
         print("没有有效帧，观察未开始。",app.timeline.state,flush=True)
@@ -247,6 +251,8 @@ def run(app):
                           capture_count_median_p95_ms=stats(capture_ms),ocr_count_median_p95_ms=stats(ocr_ms),
                           direct=app.pipe.direct,cache=app.pipe.hits,model=app.pipe.success,
                           clause_previews=app.pipe.previews,
+                          continuations=app.pipe.flow.joins,local_reads=app.pipe.local_reads,
+                          corrected_blocks=app.pipe.repairs,
                           visible_in_bounds=bounds_ok if peak else None,
                           nonempty_to_empty=losses,gaps=gaps.report(),paints=app.paint_count,
                           hud=bool(app.hud and app.hud.shown))),flush=True)

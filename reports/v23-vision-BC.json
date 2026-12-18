@@ -1,0 +1,894 @@
+{
+  "mode": "BC",
+  "seconds": 9.761,
+  "cpu": 3.516,
+  "rows": [
+    {
+      "n": 0,
+      "source": "We should",
+      "read": [
+        "We should"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 202.7,
+      "local": 0
+    },
+    {
+      "n": 1,
+      "source": "We should wait",
+      "read": [
+        "We should wait"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 16.4,
+      "local": 1
+    },
+    {
+      "n": 2,
+      "source": "We should wait for",
+      "read": [
+        "We should wait for"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 20.3,
+      "local": 1
+    },
+    {
+      "n": 3,
+      "source": "We should wait for her.",
+      "read": [
+        "We should wait for her."
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 15.9,
+      "local": 2
+    },
+    {
+      "n": 4,
+      "source": "We should wait for her. I",
+      "read": [
+        "We should wait for her. I"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 19.3,
+      "local": 2
+    },
+    {
+      "n": 5,
+      "source": "We should wait for her. I think",
+      "read": [
+        "We should wait for her. I think"
+      ],
+      "exact": true,
+      "option": true,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 19.1,
+      "local": 3
+    },
+    {
+      "n": 6,
+      "source": "We should wait for her. I think she",
+      "read": [
+        "We should wait for her. I think she",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 22.9,
+      "local": 3
+    },
+    {
+      "n": 7,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 19.1,
+      "local": 4
+    },
+    {
+      "n": 8,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 22.0,
+      "local": 4
+    },
+    {
+      "n": 9,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 19.8,
+      "local": 5
+    },
+    {
+      "n": 10,
+      "source": "Take care!",
+      "read": [
+        "Take cajeu",
+        "OPTIONS",
+        "Take care!"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [],
+      "ms": 22.5,
+      "local": 5
+    },
+    {
+      "n": 11,
+      "source": "Take care!",
+      "read": [
+        "Take cajeu",
+        "OPTIONS",
+        "Take care!"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 29.7,
+      "local": 5
+    },
+    {
+      "n": 12,
+      "source": "Take care!",
+      "read": [
+        "Take cajeu",
+        "OPTIONS",
+        "Take care!"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 21.2,
+      "local": 5
+    },
+    {
+      "n": 13,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 16.6,
+      "local": 5
+    },
+    {
+      "n": 14,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 12.1,
+      "local": 5
+    },
+    {
+      "n": 15,
+      "source": "We should",
+      "read": [
+        "We should"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 39.8,
+      "local": 0
+    },
+    {
+      "n": 16,
+      "source": "We should wait",
+      "read": [
+        "We should wait"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 16.7,
+      "local": 1
+    },
+    {
+      "n": 17,
+      "source": "We should wait for",
+      "read": [
+        "We should wait for"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 20.2,
+      "local": 1
+    },
+    {
+      "n": 18,
+      "source": "We should wait for her.",
+      "read": [
+        "We should wait for her."
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 15.7,
+      "local": 2
+    },
+    {
+      "n": 19,
+      "source": "We should wait for her. I",
+      "read": [
+        "We should want for hero 0"
+      ],
+      "exact": false,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 20.8,
+      "local": 2
+    },
+    {
+      "n": 20,
+      "source": "We should wait for her. I think",
+      "read": [
+        "We should wait for her. I think"
+      ],
+      "exact": true,
+      "option": true,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 9.5,
+      "local": 3
+    },
+    {
+      "n": 21,
+      "source": "We should wait for her. I think she",
+      "read": [
+        "We should want for hero 0 thbnk she",
+        "OPTIONS"
+      ],
+      "exact": false,
+      "option": true,
+      "found": true,
+      "shown": [],
+      "ms": 19.1,
+      "local": 3
+    },
+    {
+      "n": 22,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 12.3,
+      "local": 4
+    },
+    {
+      "n": 23,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should want for hero 0 thbnk she knowso",
+        "OPTIONS"
+      ],
+      "exact": false,
+      "option": true,
+      "found": true,
+      "shown": [],
+      "ms": 23.2,
+      "local": 4
+    },
+    {
+      "n": 24,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 16.5,
+      "local": 5
+    },
+    {
+      "n": 25,
+      "source": "Take care!",
+      "read": [
+        "Take cajeu",
+        "OPTIONS",
+        "Take care!"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 19.6,
+      "local": 5
+    },
+    {
+      "n": 26,
+      "source": "Take care!",
+      "read": [
+        "Take cajeu",
+        "OPTIONS",
+        "Take care!"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 28.4,
+      "local": 5
+    },
+    {
+      "n": 27,
+      "source": "Take care!",
+      "read": [
+        "OPTIONS",
+        "Take care!"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 37.6,
+      "local": 5
+    },
+    {
+      "n": 28,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "带上卡吉",
+        "小心点！"
+      ],
+      "ms": 15.6,
+      "local": 5
+    },
+    {
+      "n": 29,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 12.9,
+      "local": 5
+    },
+    {
+      "n": 30,
+      "source": "We should",
+      "read": [
+        "We should"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 26.0,
+      "local": 0
+    },
+    {
+      "n": 31,
+      "source": "We should wait",
+      "read": [
+        "We should wait"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 18.0,
+      "local": 1
+    },
+    {
+      "n": 32,
+      "source": "We should wait for",
+      "read": [
+        "We should wait for"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 20.9,
+      "local": 1
+    },
+    {
+      "n": 33,
+      "source": "We should wait for her.",
+      "read": [
+        "We should wait for her."
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 15.9,
+      "local": 2
+    },
+    {
+      "n": 34,
+      "source": "We should wait for her. I",
+      "read": [
+        "We should want for hero 0"
+      ],
+      "exact": false,
+      "option": false,
+      "found": false,
+      "shown": [
+        "我们应该要英雄0"
+      ],
+      "ms": 19.1,
+      "local": 2
+    },
+    {
+      "n": 35,
+      "source": "We should wait for her. I think",
+      "read": [
+        "We should wait for her. I think"
+      ],
+      "exact": true,
+      "option": true,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 11.8,
+      "local": 3
+    },
+    {
+      "n": 36,
+      "source": "We should wait for her. I think she",
+      "read": [
+        "We should want for hero 0 thänk she",
+        "OPTIONS"
+      ],
+      "exact": false,
+      "option": true,
+      "found": true,
+      "shown": [],
+      "ms": 19.3,
+      "local": 3
+    },
+    {
+      "n": 37,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 11.9,
+      "local": 4
+    },
+    {
+      "n": 38,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should want for hero 0 thänk she knouo",
+        "OPTIONS"
+      ],
+      "exact": false,
+      "option": true,
+      "found": true,
+      "shown": [],
+      "ms": 25.2,
+      "local": 4
+    },
+    {
+      "n": 39,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 13.4,
+      "local": 5
+    },
+    {
+      "n": 40,
+      "source": "Take care!",
+      "read": [
+        "Take care!",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 38.9,
+      "local": 5
+    },
+    {
+      "n": 41,
+      "source": "Take care!",
+      "read": [
+        "Take care!",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 12.3,
+      "local": 6
+    },
+    {
+      "n": 42,
+      "source": "Take care!",
+      "read": [
+        "Take care!",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 37.1,
+      "local": 6
+    },
+    {
+      "n": 43,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 16.5,
+      "local": 6
+    },
+    {
+      "n": 44,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 9.6,
+      "local": 6
+    },
+    {
+      "n": 45,
+      "source": "We should",
+      "read": [
+        "We should"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 12.4,
+      "local": 0
+    },
+    {
+      "n": 46,
+      "source": "We should wait",
+      "read": [
+        "We should wait"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 16.6,
+      "local": 1
+    },
+    {
+      "n": 47,
+      "source": "We should wait for",
+      "read": [
+        "We should wait for"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [],
+      "ms": 12.9,
+      "local": 1
+    },
+    {
+      "n": 48,
+      "source": "We should wait for her.",
+      "read": [
+        "We should wait for her."
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 16.4,
+      "local": 2
+    },
+    {
+      "n": 49,
+      "source": "We should wait for her. I",
+      "read": [
+        "We should wait for her. I"
+      ],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 12.2,
+      "local": 2
+    },
+    {
+      "n": 50,
+      "source": "We should wait for her. I think",
+      "read": [
+        "We should wait for her. I think"
+      ],
+      "exact": true,
+      "option": true,
+      "found": false,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 16.4,
+      "local": 3
+    },
+    {
+      "n": 51,
+      "source": "We should wait for her. I think she",
+      "read": [
+        "We should wait for her. I think she",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。"
+      ],
+      "ms": 15.9,
+      "local": 3
+    },
+    {
+      "n": 52,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 18.6,
+      "local": 4
+    },
+    {
+      "n": 53,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 16.2,
+      "local": 4
+    },
+    {
+      "n": 54,
+      "source": "We should wait for her. I think she knows.",
+      "read": [
+        "We should wait for her. I think she knows.",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "我们应该等她。我认为她知道。"
+      ],
+      "ms": 24.0,
+      "local": 5
+    },
+    {
+      "n": 55,
+      "source": "Take care!",
+      "read": [
+        "Take care!",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 12.6,
+      "local": 5
+    },
+    {
+      "n": 56,
+      "source": "Take care!",
+      "read": [
+        "Take care!",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 16.6,
+      "local": 6
+    },
+    {
+      "n": 57,
+      "source": "Take care!",
+      "read": [
+        "Take care!",
+        "OPTIONS"
+      ],
+      "exact": true,
+      "option": true,
+      "found": true,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 12.6,
+      "local": 6
+    },
+    {
+      "n": 58,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 19.6,
+      "local": 6
+    },
+    {
+      "n": 59,
+      "source": "",
+      "read": [],
+      "exact": true,
+      "option": false,
+      "found": false,
+      "shown": [
+        "小心点！"
+      ],
+      "ms": 9.5,
+      "local": 6
+    }
+  ]
+}

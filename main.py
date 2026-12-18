@@ -10,6 +10,7 @@ from pipeline import Pipeline
 from diagnostics import Timeline
 from input_mode import LayoutGuard
 from window_mode import Borderless
+from local_mt import backend
 
 BG, INK, GREEN, MUTED = "#f1f5f5", "#172f39", "#08786b", "#506672"
 
@@ -50,11 +51,11 @@ class App:
         self.refresh()
         self.status("请选择游戏窗口，或点「打开练习场」试用。")
         root.protocol("WM_DELETE_WINDOW", self.close)
-        root.after(35,self.tick)
+        self.tick_id=root.after(35,self.tick)
 
     def ui(self):
         root = self.root
-        root.title("映词 v2.2  ·  Steam实时翻译工具")
+        root.title("映词 v2.3  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
@@ -573,6 +574,10 @@ class App:
         count=sum(bool(t.output) for tr in p.live().values() if tr.parts and not tr.output for t in tr.parts)
         if code=="live" and count:
             msg=f"已完成 {count} 句，下一句识别中。"
+        if code in ("stable","translate","live") and p.flow.joined:
+            msg="已接上前一屏未完的对白。" if code=="live" else "正在接上一屏的对白。"
+        elif code=="layout":
+            msg="译文等待位置，试试缩小字号或手动框选。"
         self.timeline.change(code,now)
         self.status(msg)
         if p.black_since is None and p.last_frame is not None:
@@ -653,7 +658,9 @@ class App:
                 and p.ocr_started is None and not ready_text):
             self.next_frame=now+p.sample_interval()
             before=time.perf_counter()
-            pixels=d.capture(area).convert("L")
+            pixels=d.capture(area)
+            if not p.global_mode or not p.rgb:
+                pixels=pixels.convert("L")
             duration=time.perf_counter()-before
             self.capture_seconds+=duration
             self.timeline.capture_ms=duration*1000
@@ -661,7 +668,7 @@ class App:
                 self.blocked("moved","窗口变化，已丢弃本帧。保持游戏在前台即可继续。")
                 return
             if self.check_mode=="probe":
-                self.shot=pixels
+                self.shot=pixels.convert("L")
             now=time.perf_counter()
             if self.freeze=="request":
                 self.freeze="pending"
@@ -700,6 +707,7 @@ class App:
         self.inspect_live(now,area)
 
     def tick(self):
+        self.tick_id=None
         if self.closed:
             return
         try:
@@ -710,8 +718,9 @@ class App:
             if self.snapshot and time.perf_counter()>=self.snapshot_until:
                 self.clear_snapshot()
             if self.pipe.ready:
-                if self.ready_label["text"]!="●  离线引擎就绪":
-                    self.ready_label.configure(text="●  离线引擎就绪")
+                status="●  "+("离线引擎就绪" if backend.status=="标准离线" else backend.status)
+                if self.ready_label["text"]!=status:
+                    self.ready_label.configure(text=status)
             if not self.running or not self.pipe.ready:
                 self.pipe.pump()
                 if self.pipe.failed:
@@ -727,7 +736,7 @@ class App:
             self.timeline.change("error",time.perf_counter())
         finally:
             if not self.closed:
-                self.root.after(self.poll_interval(),self.tick)
+                self.tick_id=self.root.after(self.poll_interval(),self.tick)
 
     def poll_interval(self):
         if not self.running or not self.tracking:
@@ -741,6 +750,9 @@ class App:
         if self.closed:
             return
         self.closed=True
+        if getattr(self,"tick_id",None):
+            self.root.after_cancel(self.tick_id)
+            self.tick_id=None
         self.language.release()
         try:
             self.border.close()

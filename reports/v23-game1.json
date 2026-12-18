@@ -1,0 +1,114 @@
+{
+  "longest_active_s": 59.99,
+  "first_layer_s": 1.082,
+  "stream": {
+    "transitions": {
+      "no_lower_text": 75,
+      "appeared": 19,
+      "multiple_rows": 30,
+      "complete_mark": 116,
+      "long": 137,
+      "translated_lower": 149,
+      "queued": 95,
+      "different": 30,
+      "similar": 31,
+      "prefix_grew": 107,
+      "same": 118,
+      "prefix_shrank": 4
+    },
+    "length_count_median_p95": [
+      309,
+      31,
+      74
+    ],
+    "batch_count_median_p95_ms": [
+      71,
+      115.4,
+      795.7
+    ],
+    "lower_preview_versions": 0,
+    "sentence_versions": 22,
+    "submitted_sentences": 22,
+    "prefixes": 5,
+    "prefix_without_layer": 0,
+    "deferred_sign_frames": 71,
+    "quote_checks": 0,
+    "multi_sentence_frames": 66,
+    "deferred_sign_blocks": 74,
+    "failed_without_layer": 0,
+    "long_punctuated_versions": 6,
+    "long_rendered_count_median_p95_ms": [
+      6,
+      249.6,
+      332.1
+    ],
+    "discarded": 22,
+    "requests": 90
+  },
+  "frames": 384,
+  "peak": 4,
+  "peak_lower": 3,
+  "layer_overlap_samples": 0,
+  "reserved_overlap_samples": 0,
+  "capture_count_median_p95_ms": [
+    384,
+    44.8,
+    52.2
+  ],
+  "ocr_count_median_p95_ms": [
+    383,
+    93.6,
+    168.5
+  ],
+  "direct": 8,
+  "cache": 45,
+  "model": 88,
+  "clause_previews": 0,
+  "continuations": 0,
+  "local_reads": 23,
+  "corrected_blocks": 71,
+  "visible_in_bounds": true,
+  "nonempty_to_empty": 26,
+  "gaps": {
+    "started": 26,
+    "initial_state": {
+      "empty": 9,
+      "stable": 6,
+      "translate": 10,
+      "sign": 1
+    },
+    "same_text_return": 1,
+    "other_text_return": 24,
+    "interrupted": 0,
+    "unfinished": 1,
+    "completed_gap_ms": [
+      977.1,
+      307.1,
+      342.6,
+      733.3,
+      711.4,
+      178.0,
+      119.6,
+      887.4,
+      1550.5,
+      653.3,
+      314.2,
+      1066.0,
+      2778.5,
+      376.2,
+      103.5,
+      96.3,
+      165.7,
+      791.9,
+      217.5,
+      750.0,
+      40.8,
+      115.0,
+      1295.6,
+      1038.3,
+      88.3
+    ]
+  },
+  "paints": 148,
+  "hud": true
+}

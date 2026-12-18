@@ -5,6 +5,7 @@ from threading import Thread
 import tkinter as tk
 from functools import lru_cache
 import desktop as d
+from continuity import enabled
 
 
 def intersects(a,b):
@@ -105,12 +106,42 @@ def arrange(items,reserved,size,px,alpha,previous=None):
         if i in out:
             continue
         l,t,r,b=reading.box
+        # Reserve a stable left edge for growing dialogue. Do not let the
+        # moving right edge drag finished sentences along with it.
+        caption=(enabled("B") and t>.45*h and
+                 (len(reading.text.split())>=3 or reading.text.endswith((".","?","!"))))
+        if caption:
+            width=min(w-8,max(420,round(.72*w)))
+            img=cached_panel(text,px,alpha,width)
+            start=max(2,min(l-10,w-img.width-3))
+            if i in previous:
+                (_,x,y),(a,u,c,v),style=previous[i]
+                if (style[1:]==(px,alpha) and abs(t-u)<max(44,(b-t)*1.1)
+                        and min(abs(a-l),abs(a+c-l-r)/2)<max(24,b-t)
+                        and fits(x,y,img)):
+                    out[i]=(img,x,y)
+                    continue
+            # Place a low single line above its source if a second line
+            # would force an immediate flip. Fit the whole panel first.
+            below=b+8
+            above=t-8-img.height
+            reserve=max(28,round(1.25*(b-t)))+round(1.45*px)
+            if below+img.height+reserve<h:
+                places=[below+reserve-round(1.45*px),below,above]
+            else:
+                places=[above,below]
+            for y in places:
+                if fits(start,y,img):
+                    out[i]=(img,start,y)
+                    break
+            if i in out:
+                continue
         for font_size in dict.fromkeys([px,min(px,20),min(px,16),14]):
             width=min(w-6,max(260,min(780,max(r-l+48,w//3))))
             img=cached_panel(text,font_size,alpha,width)
             a=max(2,min((l+r-img.width)//2,w-img.width-2))
             mid=(t+b-img.height)//2
-            places=[(a,b+8),(r+14,mid),(l-img.width-14,mid),(a,t-img.height-8)]
+            places=[(a,b+8),(a,t-img.height-8),(r+14,mid),(l-img.width-14,mid)]
             if font_size<=16:
                 # Tight menu rows can share a side column while preserving row alignment.
                 places.extend((x,mid) for x in range(r+22,w-img.width,24))

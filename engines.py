@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from model_file import ARCHIVE, verified
 from vocabulary import fix_key, item, with_terms, RETAIL
 from text_rules import PAIR, reconcile_quotes
+from contextual import contextual_label, naturalize, condition
+from local_mt import backend
 
 
 @dataclass(frozen=True)
@@ -49,6 +51,42 @@ class Recognizer:
         from regions import split_lines
         self.repairs=[]
         return split_lines(lines,scale,self.repairs)
+
+    async def menu_check(self,source,scene):
+        """Re-read at most two ambiguous labels. Demand an independent pixel match."""
+        from PIL import ImageOps
+        from dataclasses import replace
+        from difflib import SequenceMatcher
+        labels=glossary()
+        blocks=list(scene.blocks)
+        budget=2
+        for i,row in enumerate(blocks):
+            if not budget:
+                break
+            raw=row.text.rstrip("._ ").casefold()
+            if (raw in labels or len(raw)>24 or " " not in raw or
+                    not re.fullmatch(r"[a-z]+ [a-z]+",raw)):
+                continue
+            candidates=[label for label in labels if label.startswith(raw.split()[0]+" ")
+                        and abs(len(label)-len(raw))<=1 and
+                        SequenceMatcher(None,raw,label).ratio()>=.73]
+            if len(candidates)!=1:
+                continue
+            l,t,r,b=row.box
+            if b<=t or r-l>800 or b-t>96:
+                continue
+            roi=ImageOps.expand(source.crop(row.box),8,fill=28)
+            for height in (68,32):
+                if not budget:
+                    break
+                budget-=1
+                crop=roi.resize((max(1,round(height*roi.width/roi.height)),height))
+                check=await self.read(crop,verify=False)
+                if check and check.text.rstrip("._ ").casefold()==candidates[0]:
+                    blocks[i]=Reading(check.text.rstrip("._ "),row.box)
+                    break
+        return replace(scene,blocks=tuple(blocks),recovered=scene.recovered+
+                       sum(x!=y for x,y in zip(blocks,scene.blocks)))
 
     async def verify_quotes(self,image,row):
         if not row or not PAIR.search(row.text):
@@ -153,6 +191,8 @@ class Recognizer:
                         box=(left+a,top+u,left+c,top+v)
                         scene=Scene((Reading(read.text,box),))
                 break
+        if verify and any(" " in x.text and len(x.text)<=26 for x in scene.blocks):
+            scene=await self.menu_check(source,scene)
         slots=value_gaps(scene,source.size)
         uncertain=[i for i,row in enumerate(scene.blocks) if PAIR.search(row.text)][:2]
         stacked=[i for i,row in enumerate(scene.blocks) if row.text.casefold() in {"store","shop"}][:1]
@@ -196,9 +236,12 @@ class Recognizer:
             blocks[i]=await self.verify_quotes(source,blocks[i])
         for i in stacked:
             blocks[i]=await self.stacked_label(source,blocks[i],blocks)
-        return Scene(tuple(blocks),tuple(obstacles),len(uncertain))
+        return Scene(tuple(blocks),tuple(obstacles),len(uncertain),recovered=scene.recovered)
 
     def __call__(self, image):
+        from vision import WindowFrame,recognize
+        if isinstance(image,WindowFrame):
+            return asyncio.run(recognize(self,image))
         return asyncio.run(self.read(image))
 
 
@@ -279,6 +322,9 @@ def term(text,words=None,*,menu_only=False):
     key=clean.casefold()
     if key in words:
         return words[key]
+    contextual=contextual_label(clean,menu_only)
+    if contextual:
+        return contextual
     if not menu_only:
         if fixed:=item(clean) or negative_clause(clean):
             return fixed
@@ -392,7 +438,10 @@ class Translator:
         elif ORDER.match(source) and not re.search(r"[.?!].",source):
             feed="You must "+source[0].lower()+source[1:]
             order=True
-        return feed,(body,source,mapping,prefix,order)
+        clause=condition(source)
+        if clause:
+            feed=clause[0]+"."
+        return naturalize(feed),(body,source,mapping,prefix,order)
 
     def finish(self,result,meta):
         body,source,mapping,prefix,order=meta
@@ -435,7 +484,15 @@ class Translator:
                 result.casefold().strip(" !?.。！？")==body.casefold().strip(" !?.。！？")
                 and not re.fullmatch(r"(?:[A-Z]{2,5}|Steam|\[[^\]]+\])",body)):
             raise RuntimeError("未获得有效翻译，请重新框选。")
-        return prefix+dialogue_punctuation(body,result)
+        if re.search(r"美元|美金|欧元|英镑|日元",result) and not re.search(
+                r"\$|[€£¥]|\b(?:dollars?|bucks?|pounds?|euros?|yen|usd|cash|money|cents?)\b",body,re.I):
+            raise RuntimeError("未获得有效翻译，请重新框选。")
+        if re.search(r"[(（]中文\s*[(（]简体",result) and "chinese" not in body.lower():
+            raise RuntimeError("未获得有效翻译，请重新框选。")
+        if clause:=condition(source):
+            result=clause[1]+result.rstrip("。.！! ")+"，就"+clause[2]+"。"
+        result=dialogue_punctuation(body,result)
+        return prefix+re.sub(r"(?<=[一-鿿]) +(?=[一-鿿])","",result)
 
     def resolved(self,feed,meta,value,*,tried=False):
         try:
@@ -456,6 +513,10 @@ class Translator:
             fixed=term(text,getattr(self,"words",{}))
             if fixed:
                 return fixed
+            if backend.status=="混元对白":
+                value=self([text])[0]
+                if value:
+                    return value
             feed,meta=self.prepare(text)
             return self.resolved(feed,meta,None)
         # Batch distinct uncached blocks. Isolate bad blocks from healthy neighbours.
@@ -470,6 +531,7 @@ class Translator:
                     work.append((i,*self.prepare(s)))
                 except RuntimeError:
                     pass
+        future=backend.begin(text[work[0][0]]) if len(work)==1 else None
         if work:
             try:
                 values=self.infer([w[1] for w in work],isolate=True)
@@ -480,6 +542,11 @@ class Translator:
                     out[i]=self.resolved(feed,meta,value,tried=True)
                 except RuntimeError:
                     pass
+        if future is not None:
+            n=work[0][0]
+            chosen=backend.choose(future,out[n],text[n])
+            if chosen:
+                out[n]=dialogue_punctuation(text[n],chosen)
         return out
 
 

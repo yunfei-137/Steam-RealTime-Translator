@@ -10,6 +10,10 @@ class Scene:
     blocks: tuple
     obstacles: tuple = ()
     quote_checks: int = 0
+    voices: tuple = ()
+    cut: bool = False
+    local: bool = False
+    recovered: int = 0
 
 
 def union(a,b):
@@ -47,6 +51,12 @@ def split_lines(lines,scale,repairs=None):
         for word in line.words:
             w=word.bounding_rect
             b=tuple(round(v/scale) for v in (w.x,w.y,w.x+w.width,w.y+w.height))
+            if re.fullmatch(r"(?:\d{1,4}[-/.]){2}\d{1,4}|\d{1,2}:\d{2}(?::\d{2})?",word.text):
+                if run:
+                    runs.append((box,run))
+                    run,box=[],None
+                obstacles.append(b)
+                continue
             if box and b[0]-box[2] > max(14,1.4*max(box[3]-box[1],b[3]-b[1])):
                 runs.append((box,run))
                 run,box=[],None
@@ -106,6 +116,8 @@ def split_lines(lines,scale,repairs=None):
             # Split subjects and auxiliary verbs lose negation when translated
             # independently. Only join closely aligned, lower-case continuations.
             fragment=re.fullmatch(r"(?:I|You|We|He|She|They|It|Do|Don['’]t|Can['’]t|Won['’]t)",prev.text,re.I)
+            if re.fullmatch(r"(?:no|any|some|every)(?:one|body|thing)|no one",prev.text,re.I):
+                fragment=re.match(r"^(?:is|was|has|had|will|can|could|would|should|does|did)\b",line.text)
             aligned=abs(l-a)<h or abs(l+r-a-c)<2*h
             # A short lowercase auxiliary often has no ascenders, so its ink
             # starts further down than the next line's normal cap height.

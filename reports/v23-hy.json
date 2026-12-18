@@ -1,0 +1,550 @@
+{
+  "load_seconds": 5.57,
+  "used_mib": [
+    728,
+    1928,
+    1931
+  ],
+  "rows": [
+    {
+      "source": "New Game",
+      "ms": 1833.6,
+      "output": "新游戏",
+      "complete": true
+    },
+    {
+      "source": "DELETE",
+      "ms": 49.3,
+      "output": "删除",
+      "complete": true
+    },
+    {
+      "source": "Delete",
+      "ms": 40.2,
+      "output": "删除",
+      "complete": true
+    },
+    {
+      "source": "Episode 2",
+      "ms": 636.2,
+      "output": "第2集",
+      "complete": true
+    },
+    {
+      "source": "Game 3",
+      "ms": 942.0,
+      "output": "第三场比赛",
+      "complete": true
+    },
+    {
+      "source": "SAVE",
+      "ms": 797.6,
+      "output": "拯救",
+      "complete": true
+    },
+    {
+      "source": "Chapter 9",
+      "ms": 72.7,
+      "output": "第九章",
+      "complete": true
+    },
+    {
+      "source": "New Name",
+      "ms": 77.6,
+      "output": "新名字",
+      "complete": true
+    },
+    {
+      "source": "New Gang",
+      "ms": 62.3,
+      "output": "新帮派",
+      "complete": true
+    },
+    {
+      "source": "SODA FOUNTAIN",
+      "ms": 101.0,
+      "output": "SODA喷泉",
+      "complete": true
+    },
+    {
+      "source": "Kenny, Katjaa, and Duck",
+      "ms": 662.7,
+      "output": "肯尼、卡佳和鸭子",
+      "complete": true
+    },
+    {
+      "source": "Talk To Alex and Duck",
+      "ms": 113.3,
+      "output": "请与亚历克斯和达克交谈吧。",
+      "complete": true
+    },
+    {
+      "source": "Ask Sam",
+      "ms": 77.1,
+      "output": "问问萨姆吧",
+      "complete": true
+    },
+    {
+      "source": "Open the door.",
+      "ms": 63.8,
+      "output": "打开门吧。",
+      "complete": true
+    },
+    {
+      "source": "Talk to the guard",
+      "ms": 96.8,
+      "output": "请与警卫交谈一下。",
+      "complete": true
+    },
+    {
+      "source": "Look at the window",
+      "ms": 89.4,
+      "output": "看向窗外吧",
+      "complete": true
+    },
+    {
+      "source": "Check the car",
+      "ms": 82.0,
+      "output": "检查一下汽车的状况。",
+      "complete": true
+    },
+    {
+      "source": "Wait for us.",
+      "ms": 128.4,
+      "output": "请稍等一会儿，我们会回来。",
+      "complete": true
+    },
+    {
+      "source": "Follow her.",
+      "ms": 105.6,
+      "output": "跟着她一起走吧。",
+      "complete": true
+    },
+    {
+      "source": "I saw a duck.",
+      "ms": 74.7,
+      "output": "我看到了一只鸭子。",
+      "complete": true
+    },
+    {
+      "source": "Duck!",
+      "ms": 72.4,
+      "output": "鸭子！",
+      "complete": true
+    },
+    {
+      "source": "The weather took a turn for the worse.",
+      "ms": 87.1,
+      "output": "天气状况变得越来越糟糕了。",
+      "complete": true
+    },
+    {
+      "source": "His condition took a turn for the better.",
+      "ms": 76.3,
+      "output": "他的状况有所好转。",
+      "complete": true
+    },
+    {
+      "source": "Tell me if she gets worse.",
+      "ms": 147.0,
+      "output": "如果她的状况变得更糟了，请告诉我。",
+      "complete": true
+    },
+    {
+      "source": "Please turn around.",
+      "ms": 84.9,
+      "output": "请转过身来。",
+      "complete": true
+    },
+    {
+      "source": "It's your turn.",
+      "ms": 97.3,
+      "output": "现在轮到你了。",
+      "complete": true
+    },
+    {
+      "source": "Take a break.",
+      "ms": 83.7,
+      "output": "休息一下吧。",
+      "complete": true
+    },
+    {
+      "source": "We are going to rest for a bit.",
+      "ms": 89.7,
+      "output": "我们打算休息一会儿。",
+      "complete": true
+    },
+    {
+      "source": "She has a broken radio.",
+      "ms": 94.7,
+      "output": "她的收音机坏了。",
+      "complete": true
+    },
+    {
+      "source": "The car broke down.",
+      "ms": 90.4,
+      "output": "汽车抛锚了。",
+      "complete": true
+    },
+    {
+      "source": "He does not know her.",
+      "ms": 75.2,
+      "output": "他并不认识她。",
+      "complete": true
+    },
+    {
+      "source": "Don't open the door.",
+      "ms": 76.2,
+      "output": "不要开门。",
+      "complete": true
+    },
+    {
+      "source": "We have 11 bottles.",
+      "ms": 97.1,
+      "output": "我们总共有11瓶。",
+      "complete": true
+    },
+    {
+      "source": "I can't hear him.",
+      "ms": 85.4,
+      "output": "我听不到他的声音。",
+      "complete": true
+    },
+    {
+      "source": "Turn left.",
+      "ms": 57.8,
+      "output": "向左转。",
+      "complete": true
+    },
+    {
+      "source": "We need a new tire.",
+      "ms": 83.6,
+      "output": "我们需要更换一副新轮胎。",
+      "complete": true
+    },
+    {
+      "source": "I will come back.",
+      "ms": 79.9,
+      "output": "我会回来的。",
+      "complete": true
+    },
+    {
+      "source": "Please come inside.",
+      "ms": 94.7,
+      "output": "请进入室内吧。",
+      "complete": true
+    },
+    {
+      "source": "They have no food.",
+      "ms": 66.1,
+      "output": "他们没有任何食物。",
+      "complete": true
+    },
+    {
+      "source": "The shop is closed.",
+      "ms": 99.9,
+      "output": "这家商店已经关门了。",
+      "complete": true
+    },
+    {
+      "source": "Slot 6",
+      "ms": 69.5,
+      "output": "第6个插槽",
+      "complete": true
+    },
+    {
+      "source": "Continue",
+      "ms": 54.3,
+      "output": "继续下去",
+      "complete": true
+    },
+    {
+      "source": "Are you sure?",
+      "ms": 66.4,
+      "output": "你确定吗？",
+      "complete": true
+    },
+    {
+      "source": "Cancel",
+      "ms": 48.1,
+      "output": "取消",
+      "complete": true
+    },
+    {
+      "source": "Speak with Max and Rose",
+      "ms": 133.4,
+      "output": "请和马克斯以及罗斯谈谈吧。",
+      "complete": true
+    },
+    {
+      "source": "Help Jack",
+      "ms": 84.4,
+      "output": "帮助杰克吧。",
+      "complete": true
+    },
+    {
+      "source": "A rose for you.",
+      "ms": 89.4,
+      "output": "一朵玫瑰献给你。",
+      "complete": true
+    },
+    {
+      "source": "The crane is broken.",
+      "ms": 94.1,
+      "output": "那台起重机坏了。",
+      "complete": true
+    },
+    {
+      "source": "Press the button twice.",
+      "ms": 85.0,
+      "output": "请按这个按钮两次。",
+      "complete": true
+    },
+    {
+      "source": "He isn't my brother.",
+      "ms": 74.1,
+      "output": "他不是我的兄弟。",
+      "complete": true
+    },
+    {
+      "source": "Don't move!",
+      "ms": 55.2,
+      "output": "请不要移动！",
+      "complete": true
+    },
+    {
+      "source": "We have two minutes left.",
+      "ms": 84.4,
+      "output": "我们还剩下两分钟了。",
+      "complete": true
+    },
+    {
+      "source": "She didn't take it.",
+      "ms": 75.4,
+      "output": "她没有接受它。",
+      "complete": true
+    },
+    {
+      "source": "I have your back.",
+      "ms": 66.4,
+      "output": "我会支持你的。",
+      "complete": true
+    },
+    {
+      "source": "You can count on me.",
+      "ms": 89.8,
+      "output": "你可以放心依赖我。",
+      "complete": true
+    },
+    {
+      "source": "This is getting out of hand.",
+      "ms": 94.4,
+      "output": "这种情况已经失控了。",
+      "complete": true
+    },
+    {
+      "source": "It's getting dark.",
+      "ms": 98.2,
+      "output": "天色已经变暗了。",
+      "complete": true
+    },
+    {
+      "source": "The power is out.",
+      "ms": 56.7,
+      "output": "停电了。",
+      "complete": true
+    },
+    {
+      "source": "He is running out of time.",
+      "ms": 86.1,
+      "output": "他的时间快用完了。",
+      "complete": true
+    },
+    {
+      "source": "The keys are on the table.",
+      "ms": 88.5,
+      "output": "钥匙在桌子上。",
+      "complete": true
+    },
+    {
+      "source": "We should go back to the farm.",
+      "ms": 75.8,
+      "output": "我们应该回到农场去。",
+      "complete": true
+    },
+    {
+      "source": "I think we can help the others.",
+      "ms": 75.2,
+      "output": "我认为我们可以帮助其他人。",
+      "complete": true
+    },
+    {
+      "source": "The kids are waiting for their parents.",
+      "ms": 112.1,
+      "output": "孩子们正在等待他们的父母回来。",
+      "complete": true
+    },
+    {
+      "source": "We need to talk about the plan.",
+      "ms": 98.9,
+      "output": "我们需要讨论一下这个计划。",
+      "complete": true
+    },
+    {
+      "source": "He was looking for his sister.",
+      "ms": 75.4,
+      "output": "他在寻找他的妹妹。",
+      "complete": true
+    },
+    {
+      "source": "He ran out of the house.",
+      "ms": 99.4,
+      "output": "他跑出了房子。",
+      "complete": true
+    },
+    {
+      "source": "We don't have enough clean water.",
+      "ms": 103.4,
+      "output": "我们的清洁水源并不充足。",
+      "complete": true
+    },
+    {
+      "source": "I left the keys in the truck.",
+      "ms": 128.4,
+      "output": "我把钥匙落在了卡车里了。",
+      "complete": true
+    },
+    {
+      "source": "The weather took a turn for the worse.",
+      "ms": 85.8,
+      "output": "天气状况变得越来越糟糕了。",
+      "complete": true
+    },
+    {
+      "source": "Her condition took a turn for the better.",
+      "ms": 95.1,
+      "output": "她的状况逐渐好转了。",
+      "complete": true
+    },
+    {
+      "source": "We are going to the station.",
+      "ms": 75.9,
+      "output": "我们即将前往车站。",
+      "complete": true
+    },
+    {
+      "source": "There is someone behind the door.",
+      "ms": 85.9,
+      "output": "门后面有个人。",
+      "complete": true
+    },
+    {
+      "source": "I have to check on my brother.",
+      "ms": 116.0,
+      "output": "我必须去查看一下我的弟弟的情况。",
+      "complete": true
+    },
+    {
+      "source": "They went back to the store.",
+      "ms": 100.6,
+      "output": "他们回到了商店里。",
+      "complete": true
+    },
+    {
+      "source": "We are running out of time.",
+      "ms": 120.7,
+      "output": "我们的时间已经所剩无几了。",
+      "complete": true
+    },
+    {
+      "source": "She needs to get some sleep.",
+      "ms": 95.2,
+      "output": "她需要好好睡一觉。",
+      "complete": true
+    },
+    {
+      "source": "They are coming through the gate.",
+      "ms": 115.4,
+      "output": "他们正穿过大门正在过来。",
+      "complete": true
+    },
+    {
+      "source": "The medicine is in the bag.",
+      "ms": 102.1,
+      "output": "药物就在那个包里。",
+      "complete": true
+    },
+    {
+      "source": "We must get out of this town.",
+      "ms": 94.2,
+      "output": "我们必须离开这个小镇。",
+      "complete": true
+    },
+    {
+      "source": "We should wait for the doctor.",
+      "ms": 93.1,
+      "output": "我们应该等待医生的到来。",
+      "complete": true
+    },
+    {
+      "source": "We can stay here for a while",
+      "ms": 94.8,
+      "output": "我们可以在这里停留一段时间。",
+      "complete": true
+    },
+    {
+      "source": "We need a little more time",
+      "ms": 82.7,
+      "output": "我们需要更多的时间。",
+      "complete": true
+    },
+    {
+      "source": "I think we should leave now",
+      "ms": 90.5,
+      "output": "我觉得我们现在应该离开了。",
+      "complete": true
+    },
+    {
+      "source": "She is still in the car",
+      "ms": 85.7,
+      "output": "她仍然在车里。",
+      "complete": true
+    },
+    {
+      "source": "He doesn't have any food",
+      "ms": 108.8,
+      "output": "他没有任何食物可吃。",
+      "complete": true
+    },
+    {
+      "source": "The road is blocked by a tree.",
+      "ms": 149.6,
+      "output": "这条路被一棵树挡住了，无法通行。",
+      "complete": true
+    },
+    {
+      "source": "We can't get across the river.",
+      "ms": 100.0,
+      "output": "我们无法渡过那条河。",
+      "complete": true
+    },
+    {
+      "source": "We can't leave without her.",
+      "ms": 105.0,
+      "output": "没有她的话，我们就无法离开。",
+      "complete": true
+    },
+    {
+      "source": "She will be back in an hour.",
+      "ms": 113.4,
+      "output": "她将在一小时后回来。",
+      "complete": true
+    },
+    {
+      "source": "We couldn't find your friend.",
+      "ms": 104.6,
+      "output": "我们找不到你的朋友了。",
+      "complete": true
+    }
+  ]
+}

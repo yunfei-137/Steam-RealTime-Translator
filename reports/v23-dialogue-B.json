@@ -1,0 +1,1318 @@
+{
+  "mode": "B",
+  "seconds": 64.087,
+  "cpu": 6.734,
+  "rows": [
+    {
+      "first": "Wait!",
+      "second": "We should go back to the farm.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          2,
+          [
+            [
+              "Wait!",
+              "等等！",
+              77,
+              518
+            ]
+          ]
+        ],
+        [
+          1204,
+          []
+        ],
+        [
+          1413,
+          [
+            [
+              "We should go back to the farm.",
+              "我们应该回农场去。",
+              27,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Stop!",
+      "second": "I think we can help the others.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          1,
+          [
+            [
+              "Stop!",
+              "停下！",
+              77,
+              518
+            ]
+          ]
+        ],
+        [
+          1097,
+          [
+            [
+              "Stop!",
+              "停下！",
+              113,
+              518
+            ],
+            [
+              "I think we can help",
+              "我想我们可以帮忙",
+              113,
+              518
+            ]
+          ]
+        ],
+        [
+          1201,
+          []
+        ],
+        [
+          1400,
+          [
+            [
+              "the others.",
+              "其他人，他们。",
+              67,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Listen!",
+      "second": "The kids are waiting for their parents.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "Listen!",
+              "听着！",
+              91,
+              518
+            ]
+          ]
+        ],
+        [
+          1203,
+          []
+        ],
+        [
+          1403,
+          [
+            [
+              "The kids are waiting for their parents.",
+              "孩子们在等父母。",
+              75,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "I know.",
+      "second": "We need to talk about the plan.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          1,
+          [
+            [
+              "I know.",
+              "我知道了。",
+              65,
+              518
+            ]
+          ]
+        ],
+        [
+          1202,
+          []
+        ],
+        [
+          1383,
+          [
+            [
+              "We need to talk about the plan.",
+              "我们得谈谈计划。",
+              40,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "I'm sorry.",
+      "second": "He was looking for his sister.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "I'm sorry.",
+              "对不起。",
+              99,
+              518
+            ]
+          ]
+        ],
+        [
+          1082,
+          []
+        ],
+        [
+          1300,
+          [
+            [
+              "He was looking for his sister.",
+              "他正在寻找他的妹妹。",
+              28,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Look out!",
+      "second": "He ran out of the house.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "Look out!",
+              "当心！",
+              105,
+              518
+            ]
+          ]
+        ],
+        [
+          1087,
+          []
+        ],
+        [
+          1314,
+          [
+            [
+              "He ran out of the house.",
+              "出家出家出门。",
+              60,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "No.",
+      "second": "We don't have enough clean water.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": true,
+      "events": [
+        [
+          1,
+          [
+            [
+              "No.",
+              "不。",
+              76,
+              518
+            ]
+          ]
+        ],
+        [
+          1089,
+          []
+        ],
+        [
+          1271,
+          [
+            [
+              "We don't have enough clean water.",
+              "我们没有足够的清洁水。",
+              22,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Stay here.",
+      "second": "I left the keys in the truck.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          57,
+          [
+            [
+              "Stay here.",
+              "呆在这里。",
+              86,
+              518
+            ]
+          ]
+        ],
+        [
+          1201,
+          []
+        ],
+        [
+          1410,
+          [
+            [
+              "I left the keys in the truck.",
+              "我把钥匙忘在卡车里了。",
+              8,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Why?",
+      "second": "The weather took a turn for the worse.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          1,
+          []
+        ],
+        [
+          49,
+          [
+            [
+              "Why?",
+              "为什么？",
+              57,
+              518
+            ]
+          ]
+        ],
+        [
+          1326,
+          []
+        ],
+        [
+          1535,
+          [
+            [
+              "The weather took a turn for the worse.",
+              "天气变差了。",
+              73,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Go now.",
+      "second": "Her condition took a turn for the better.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          1,
+          [
+            [
+              "Go now.",
+              "马上走。",
+              78,
+              518
+            ]
+          ]
+        ],
+        [
+          1329,
+          []
+        ],
+        [
+          1528,
+          [
+            [
+              "Her condition took a turn for the better.",
+              "她的病情好转了。",
+              54,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Help!",
+      "second": "We are going to the station.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          1,
+          [
+            [
+              "Help!",
+              "救命！",
+              77,
+              518
+            ]
+          ]
+        ],
+        [
+          1269,
+          [
+            [
+              "Help!",
+              "救命！",
+              189,
+              518
+            ],
+            [
+              "We are going to the station.",
+              "我们要去车站。",
+              189,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Quiet!",
+      "second": "There is someone behind the door.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          1,
+          [
+            [
+              "Quiet!",
+              "安静！",
+              84,
+              518
+            ]
+          ]
+        ],
+        [
+          454,
+          [
+            [
+              "Quiet!",
+              "安静！",
+              100,
+              518
+            ],
+            [
+              "There",
+              "那边",
+              100,
+              518
+            ]
+          ]
+        ],
+        [
+          483,
+          [
+            [
+              "Quiet!",
+              "安静！",
+              147,
+              518
+            ]
+          ]
+        ],
+        [
+          1264,
+          [
+            [
+              "Quiet!",
+              "安静！",
+              257,
+              518
+            ],
+            [
+              "There is someone behind the door.",
+              "门后有人。",
+              257,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Thanks.",
+      "second": "I have to check on my brother.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          1,
+          [
+            [
+              "Thanks.",
+              "谢谢。",
+              91,
+              518
+            ]
+          ]
+        ],
+        [
+          1414,
+          [
+            [
+              "Thanks.",
+              "谢谢。",
+              191,
+              518
+            ],
+            [
+              "I have to check on my brother.",
+              "我得去看看我弟弟。",
+              191,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Come on!",
+      "second": "They went back to the store.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "Come on!",
+              "来吧！",
+              98,
+              518
+            ]
+          ]
+        ],
+        [
+          1273,
+          [
+            [
+              "Come on!",
+              "来吧！",
+              197,
+              518
+            ],
+            [
+              "They went back to the store.",
+              "他们回到了商店。",
+              197,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Hurry!",
+      "second": "We are running out of time.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          1,
+          [
+            [
+              "Hurry!",
+              "快点！",
+              84,
+              518
+            ]
+          ]
+        ],
+        [
+          1390,
+          [
+            [
+              "Hurry!",
+              "快点！",
+              202,
+              518
+            ],
+            [
+              "We are running out of time.",
+              "时间不多了。",
+              202,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "It's late.",
+      "second": "She needs to get some sleep.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          78,
+          [
+            [
+              "It's late.",
+              "时已来迟。",
+              86,
+              518
+            ]
+          ]
+        ],
+        [
+          1396,
+          [
+            [
+              "It's late.",
+              "时已来迟。",
+              211,
+              518
+            ],
+            [
+              "She needs to get some sleep.",
+              "她需要睡觉。",
+              211,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Run!",
+      "second": "They are coming through the gate.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          1,
+          [
+            [
+              "Run!",
+              "快跑！",
+              70,
+              518
+            ]
+          ]
+        ],
+        [
+          1270,
+          [
+            [
+              "Run!",
+              "快跑！",
+              191,
+              518
+            ],
+            [
+              "They are coming through the gate.",
+              "他们从大门过来了。",
+              191,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "I'm fine.",
+      "second": "The medicine is in the bag.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "I'm fine.",
+              "我没事。",
+              92,
+              518
+            ]
+          ]
+        ],
+        [
+          483,
+          [
+            [
+              "I'm fine.",
+              "我没事。",
+              157,
+              518
+            ],
+            [
+              "The medicine",
+              "药品",
+              157,
+              518
+            ]
+          ]
+        ],
+        [
+          606,
+          [
+            [
+              "I'm fine.",
+              "我没事。",
+              204,
+              518
+            ]
+          ]
+        ],
+        [
+          1299,
+          [
+            [
+              "I'm fine.",
+              "我没事。",
+              223,
+              518
+            ],
+            [
+              "The medicine is in the bag.",
+              "药已入囊。",
+              223,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Let's go!",
+      "second": "We must get out of this town.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "Let's go!",
+              "我们走！",
+              92,
+              518
+            ]
+          ]
+        ],
+        [
+          1393,
+          [
+            [
+              "Let's go!",
+              "我们走！",
+              159,
+              518
+            ],
+            [
+              "We must get out of this town.",
+              "我们必须离开这个小镇。",
+              159,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Stay here.",
+      "second": "We should wait for the doctor.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Stay here.",
+              "呆在这里。",
+              86,
+              518
+            ]
+          ]
+        ],
+        [
+          1271,
+          [
+            [
+              "Stay here.",
+              "呆在这里。",
+              186,
+              518
+            ],
+            [
+              "We should wait for the doctor.",
+              "我们应该等待医生。",
+              186,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Go now.",
+      "second": "We can stay here for a while",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Go now.",
+              "马上走。",
+              78,
+              518
+            ]
+          ]
+        ],
+        [
+          1600,
+          [
+            [
+              "Go now.",
+              "马上走。",
+              138,
+              518
+            ],
+            [
+              "We can stay here for a while",
+              "我们可以在这里呆一阵子",
+              138,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "I know.",
+      "second": "We need a little more time",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "I know.",
+              "我知道了。",
+              65,
+              518
+            ]
+          ]
+        ],
+        [
+          1100,
+          [
+            [
+              "I know.",
+              "我知道了。",
+              167,
+              518
+            ],
+            [
+              "We need a little more",
+              "再来一点",
+              167,
+              518
+            ]
+          ]
+        ],
+        [
+          1203,
+          [
+            [
+              "I know.",
+              "我知道了。",
+              240,
+              518
+            ]
+          ]
+        ],
+        [
+          1584,
+          [
+            [
+              "I know.",
+              "我知道了。",
+              150,
+              518
+            ],
+            [
+              "We need a little more time",
+              "我们需要一点时间",
+              150,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Wait!",
+      "second": "I think we should leave now",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Wait!",
+              "等等！",
+              77,
+              518
+            ]
+          ]
+        ],
+        [
+          1099,
+          [
+            [
+              "Wait!",
+              "等等！",
+              154,
+              518
+            ],
+            [
+              "I think we should leave",
+              "我想我们该走了",
+              154,
+              518
+            ]
+          ]
+        ],
+        [
+          1204,
+          [
+            [
+              "Wait!",
+              "等等！",
+              266,
+              518
+            ]
+          ]
+        ],
+        [
+          1577,
+          [
+            [
+              "Wait!",
+              "等等！",
+              169,
+              518
+            ],
+            [
+              "I think we should leave now",
+              "我觉得我们该走了",
+              169,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Help!",
+      "second": "She is still in the car",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Help!",
+              "救命！",
+              77,
+              518
+            ]
+          ]
+        ],
+        [
+          1452,
+          [
+            [
+              "Help!",
+              "救命！",
+              180,
+              518
+            ],
+            [
+              "She is still in the car",
+              "她还在车里",
+              180,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Stop!",
+      "second": "He doesn't have any food",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Stop!",
+              "停下！",
+              77,
+              518
+            ]
+          ]
+        ],
+        [
+          1448,
+          [
+            [
+              "Stop!",
+              "停下！",
+              187,
+              518
+            ],
+            [
+              "He doesn't have any food",
+              "他没有食物",
+              187,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Look out!",
+      "second": "The road is blocked by a tree.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Look out!",
+              "当心！",
+              105,
+              518
+            ]
+          ]
+        ],
+        [
+          1431,
+          [
+            [
+              "Look out!",
+              "当心！",
+              231,
+              518
+            ],
+            [
+              "The road is blocked by a tree.",
+              "道被一树所阻。",
+              231,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Why?",
+      "second": "We can't get across the river.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Why?",
+              "为什么？",
+              57,
+              518
+            ]
+          ]
+        ],
+        [
+          976,
+          [
+            [
+              "Why?",
+              "为什么？",
+              119,
+              518
+            ],
+            [
+              "We can't get across",
+              "我们不能过去",
+              119,
+              518
+            ]
+          ]
+        ],
+        [
+          1089,
+          [
+            [
+              "Why?",
+              "为什么？",
+              218,
+              518
+            ]
+          ]
+        ],
+        [
+          1280,
+          [
+            [
+              "Why?",
+              "为什么？",
+              157,
+              518
+            ],
+            [
+              "We can't get across the river.",
+              "我们无法渡过河流。",
+              157,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "No.",
+      "second": "We can't leave without her.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "No.",
+              "不。",
+              76,
+              518
+            ]
+          ]
+        ],
+        [
+          1278,
+          [
+            [
+              "No.",
+              "不。",
+              142,
+              518
+            ],
+            [
+              "We can't leave without her.",
+              "我们不能离开没有她。",
+              142,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Thanks.",
+      "second": "She will be back in an hour.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "Thanks.",
+              "谢谢。",
+              91,
+              518
+            ]
+          ]
+        ],
+        [
+          1394,
+          [
+            [
+              "Thanks.",
+              "谢谢。",
+              190,
+              518
+            ],
+            [
+              "She will be back in an hour.",
+              "她一小时后回来。",
+              190,
+              518
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "I'm sorry.",
+      "second": "We couldn't find your friend.",
+      "full_ms": 1080,
+      "exit_ms": 1920,
+      "roll": false,
+      "events": [
+        [
+          0,
+          [
+            [
+              "I'm sorry.",
+              "对不起。",
+              99,
+              518
+            ]
+          ]
+        ],
+        [
+          846,
+          [
+            [
+              "I'm sorry.",
+              "对不起。",
+              153,
+              518
+            ],
+            [
+              "We couldn't find",
+              "我们找不到",
+              153,
+              518
+            ]
+          ]
+        ],
+        [
+          970,
+          [
+            [
+              "I'm sorry.",
+              "对不起。",
+              239,
+              518
+            ]
+          ]
+        ],
+        [
+          1141,
+          [
+            [
+              "I'm sorry.",
+              "对不起。",
+              179,
+              518
+            ],
+            [
+              "We couldn't find your friend.",
+              "我们找不到你的朋友。",
+              179,
+              518
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

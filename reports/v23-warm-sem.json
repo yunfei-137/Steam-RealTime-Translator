@@ -1,0 +1,547 @@
+{
+  "mode": "BC",
+  "seconds": 6.926,
+  "cpu": 11.219,
+  "rows": [
+    {
+      "text": "New Game",
+      "read": "New Game",
+      "out": "新游戏",
+      "ms": 36.3,
+      "placed": true,
+      "direct": "新游戏",
+      "hold": false
+    },
+    {
+      "text": "DELETE",
+      "read": "DELETE",
+      "out": "删除",
+      "ms": 7.5,
+      "placed": true,
+      "direct": "删除",
+      "hold": false
+    },
+    {
+      "text": "Delete",
+      "read": "Delete",
+      "out": "删除",
+      "ms": 7.9,
+      "placed": true,
+      "direct": "删除",
+      "hold": false
+    },
+    {
+      "text": "Episode 2",
+      "read": "Episode 2",
+      "out": "第2集",
+      "ms": 7.1,
+      "placed": true,
+      "direct": "第2集",
+      "hold": false
+    },
+    {
+      "text": "Game 3",
+      "read": "Game 3",
+      "out": "存档 3",
+      "ms": 7.5,
+      "placed": true,
+      "direct": "存档 3",
+      "hold": false
+    },
+    {
+      "text": "SAVE",
+      "read": "SAVE",
+      "out": "保存",
+      "ms": 7.5,
+      "placed": true,
+      "direct": "保存",
+      "hold": false
+    },
+    {
+      "text": "Chapter 9",
+      "read": "Chapter 9",
+      "out": "第9章",
+      "ms": 7.3,
+      "placed": true,
+      "direct": "第9章",
+      "hold": false
+    },
+    {
+      "text": "New Name",
+      "read": "New Name",
+      "out": "新名称",
+      "ms": 76.2,
+      "placed": true,
+      "direct": "新名称",
+      "hold": false
+    },
+    {
+      "text": "New Gang",
+      "read": "New Gang",
+      "out": "新帮",
+      "ms": 54.3,
+      "placed": true,
+      "direct": "新帮",
+      "hold": false
+    },
+    {
+      "text": "SODA FOUNTAIN",
+      "read": "SODA FOUNTAIN",
+      "out": "汽水饮料台",
+      "ms": 8.7,
+      "placed": true,
+      "direct": "汽水饮料台",
+      "hold": false
+    },
+    {
+      "text": "Kenny, Katjaa, and Duck",
+      "read": "Kenny, Katjaa, and Duck",
+      "out": "Kenny、Katjaa和Duck",
+      "ms": 8.2,
+      "placed": true,
+      "direct": "Kenny、Katjaa和Duck",
+      "hold": false
+    },
+    {
+      "text": "Talk To Alex and Duck",
+      "read": "Talk To Alex and Duck",
+      "out": "与Alex和Duck交谈",
+      "ms": 9.3,
+      "placed": true,
+      "direct": "与Alex和Duck交谈",
+      "hold": false
+    },
+    {
+      "text": "Ask Sam",
+      "read": "Ask Sam",
+      "out": "询问Sam",
+      "ms": 19.3,
+      "placed": true,
+      "direct": "询问Sam",
+      "hold": false
+    },
+    {
+      "text": "Open the door.",
+      "read": "Open the door.",
+      "out": "开门。",
+      "ms": 75.8,
+      "placed": true,
+      "direct": "开门。",
+      "hold": false
+    },
+    {
+      "text": "Talk to the guard",
+      "read": "Talk to the guard",
+      "out": "和警卫说话",
+      "ms": 55.9,
+      "placed": true,
+      "direct": "和警卫说话",
+      "hold": false
+    },
+    {
+      "text": "Look at the window",
+      "read": "Look at the window",
+      "out": "看着窗子",
+      "ms": 64.3,
+      "placed": true,
+      "direct": "看着窗子",
+      "hold": false
+    },
+    {
+      "text": "Check the car",
+      "read": "Check the car",
+      "out": "检查车",
+      "ms": 54.2,
+      "placed": true,
+      "direct": "检查车",
+      "hold": false
+    },
+    {
+      "text": "Wait for us.",
+      "read": "Wait for us.",
+      "out": "等着我们。",
+      "ms": 77.6,
+      "placed": true,
+      "direct": "等着我们。",
+      "hold": false
+    },
+    {
+      "text": "Follow her.",
+      "read": "Follow her.",
+      "out": "跟着她。",
+      "ms": 55.5,
+      "placed": true,
+      "direct": "跟着她。",
+      "hold": false
+    },
+    {
+      "text": "I saw a duck.",
+      "read": "I saw a duck.",
+      "out": "我看到了一只鸭子。",
+      "ms": 81.9,
+      "placed": true,
+      "direct": "我看到了一只鸭子。",
+      "hold": false
+    },
+    {
+      "text": "Duck!",
+      "read": "Duck!",
+      "out": "快躲开！",
+      "ms": 7.5,
+      "placed": true,
+      "direct": "快躲开！",
+      "hold": false
+    },
+    {
+      "text": "The weather took a turn for the worse.",
+      "read": "The weather took a turn for the worse.",
+      "out": "天气越来越糟了。",
+      "ms": 95.2,
+      "placed": true,
+      "direct": "天气越来越糟了。",
+      "hold": false
+    },
+    {
+      "text": "His condition took a turn for the better.",
+      "read": "His condition took a turn for the better.",
+      "out": "他的状况有所好转。",
+      "ms": 82.2,
+      "placed": true,
+      "direct": "他的状况有所好转。",
+      "hold": false
+    },
+    {
+      "text": "Tell me if she gets worse.",
+      "read": "Tell me if she gets worse.",
+      "out": "如果她变得更糟，就告诉我。",
+      "ms": 88.0,
+      "placed": true,
+      "direct": "如果她变得更糟，就告诉我。",
+      "hold": false
+    },
+    {
+      "text": "Please turn around.",
+      "read": "Please turn around.",
+      "out": "请转身。",
+      "ms": 80.6,
+      "placed": true,
+      "direct": "请转身。",
+      "hold": false
+    },
+    {
+      "text": "It's your turn.",
+      "read": "It's your turn.",
+      "out": "轮到你了。",
+      "ms": 66.8,
+      "placed": true,
+      "direct": "轮到你了。",
+      "hold": false
+    },
+    {
+      "text": "Take a break.",
+      "read": "Take a break.",
+      "out": "休息一下。",
+      "ms": 76.4,
+      "placed": true,
+      "direct": "休息一下。",
+      "hold": false
+    },
+    {
+      "text": "We are going to rest for a bit.",
+      "read": "We are going to rest for a bit.",
+      "out": "我们将休息一段时间。",
+      "ms": 75.5,
+      "placed": true,
+      "direct": "我们将休息一段时间。",
+      "hold": false
+    },
+    {
+      "text": "She has a broken radio.",
+      "read": "She has a broken radio.",
+      "out": "她的收音机坏了。",
+      "ms": 94.0,
+      "placed": true,
+      "direct": "她的收音机坏了。",
+      "hold": false
+    },
+    {
+      "text": "The car broke down.",
+      "read": "The car broke down.",
+      "out": "车坏了。",
+      "ms": 89.9,
+      "placed": true,
+      "direct": "车坏了。",
+      "hold": false
+    },
+    {
+      "text": "He does not know her.",
+      "read": "He does not know her.",
+      "out": "他不认识她。",
+      "ms": 7.9,
+      "placed": true,
+      "direct": "他不认识她。",
+      "hold": false
+    },
+    {
+      "text": "Don't open the door.",
+      "read": "Don't open the door.",
+      "out": "不要开门。",
+      "ms": 71.3,
+      "placed": true,
+      "direct": "不要开门。",
+      "hold": false
+    },
+    {
+      "text": "We have 11 bottles.",
+      "read": "We have 11 bottles.",
+      "out": "我们有11个瓶子。",
+      "ms": 84.2,
+      "placed": true,
+      "direct": "我们有11个瓶子。",
+      "hold": false
+    },
+    {
+      "text": "I can't hear him.",
+      "read": "I can't hear him.",
+      "out": "我听不见他说话。",
+      "ms": 90.3,
+      "placed": true,
+      "direct": "我听不见他说话。",
+      "hold": false
+    },
+    {
+      "text": "Turn left.",
+      "read": "Turn left.",
+      "out": "左转。",
+      "ms": 69.4,
+      "placed": true,
+      "direct": "左转。",
+      "hold": false
+    },
+    {
+      "text": "We need a new tire.",
+      "read": "We need a new tire.",
+      "out": "我们需要一个新的轮胎。",
+      "ms": 94.2,
+      "placed": true,
+      "direct": "我们需要一个新的轮胎。",
+      "hold": false
+    },
+    {
+      "text": "I will come back.",
+      "read": "I will come back.",
+      "out": "我会回来的。",
+      "ms": 62.7,
+      "placed": true,
+      "direct": "我会回来的。",
+      "hold": false
+    },
+    {
+      "text": "Please come inside.",
+      "read": "Please come inside.",
+      "out": "请进。",
+      "ms": 59.4,
+      "placed": true,
+      "direct": "请进。",
+      "hold": false
+    },
+    {
+      "text": "They have no food.",
+      "read": "They have no food.",
+      "out": "他们没有食物。",
+      "ms": 83.6,
+      "placed": true,
+      "direct": "他们没有食物。",
+      "hold": false
+    },
+    {
+      "text": "The shop is closed.",
+      "read": "The shop is closed.",
+      "out": "店已经关门了。",
+      "ms": 117.0,
+      "placed": true,
+      "direct": "店已经关门了。",
+      "hold": false
+    },
+    {
+      "text": "Slot 6",
+      "read": "Slot 6",
+      "out": "存档位 6",
+      "ms": 20.9,
+      "placed": true,
+      "direct": "存档位 6",
+      "hold": true
+    },
+    {
+      "text": "Continue",
+      "read": "Continue",
+      "out": "继续",
+      "ms": 7.3,
+      "placed": true,
+      "direct": "继续",
+      "hold": true
+    },
+    {
+      "text": "Are you sure?",
+      "read": "Are you sure?",
+      "out": "你确定吗？",
+      "ms": 82.4,
+      "placed": true,
+      "direct": "你确定吗？",
+      "hold": true
+    },
+    {
+      "text": "Cancel",
+      "read": "Cancel",
+      "out": "取消",
+      "ms": 19.7,
+      "placed": true,
+      "direct": "取消",
+      "hold": true
+    },
+    {
+      "text": "Speak with Max and Rose",
+      "read": "Speak with Max and Rose",
+      "out": "与Max和Rose交谈",
+      "ms": 8.3,
+      "placed": true,
+      "direct": "与Max和Rose交谈",
+      "hold": true
+    },
+    {
+      "text": "Help Jack",
+      "read": "Help Jack",
+      "out": "帮助Jack",
+      "ms": 7.4,
+      "placed": true,
+      "direct": "帮助Jack",
+      "hold": true
+    },
+    {
+      "text": "A rose for you.",
+      "read": "A rose for you.",
+      "out": "给你一朵玫瑰。",
+      "ms": 81.0,
+      "placed": true,
+      "direct": "给你一朵玫瑰。",
+      "hold": true
+    },
+    {
+      "text": "The crane is broken.",
+      "read": "The crane is broken.",
+      "out": "那台起重机坏了。",
+      "ms": 93.1,
+      "placed": true,
+      "direct": "那台起重机坏了。",
+      "hold": true
+    },
+    {
+      "text": "Press the button twice.",
+      "read": "Press the button twice.",
+      "out": "按下按钮两次。",
+      "ms": 90.3,
+      "placed": true,
+      "direct": "按下按钮两次。",
+      "hold": true
+    },
+    {
+      "text": "He isn't my brother.",
+      "read": "He isn't my brother.",
+      "out": "他不是我的兄弟。",
+      "ms": 172.2,
+      "placed": true,
+      "direct": "他不是我的兄弟。",
+      "hold": true
+    },
+    {
+      "text": "Don't move!",
+      "read": "Don't move!",
+      "out": "别动！",
+      "ms": 56.1,
+      "placed": true,
+      "direct": "别动！",
+      "hold": true
+    },
+    {
+      "text": "We have two minutes left.",
+      "read": "We have two minutes left.",
+      "out": "只剩两分钟了。",
+      "ms": 81.9,
+      "placed": true,
+      "direct": "只剩两分钟了。",
+      "hold": true
+    },
+    {
+      "text": "She didn't take it.",
+      "read": "She didn't take it.",
+      "out": "她没有接受。",
+      "ms": 79.4,
+      "placed": true,
+      "direct": "她没有接受。",
+      "hold": true
+    },
+    {
+      "text": "I have your back.",
+      "read": "I have your back.",
+      "out": "我会支持你的。",
+      "ms": 111.8,
+      "placed": true,
+      "direct": "我会支持你的。",
+      "hold": true
+    },
+    {
+      "text": "You can count on me.",
+      "read": "You can count on me.",
+      "out": "你可以放心依赖我。",
+      "ms": 83.7,
+      "placed": true,
+      "direct": "你可以放心依赖我。",
+      "hold": true
+    },
+    {
+      "text": "This is getting out of hand.",
+      "read": "This is getting out of hand.",
+      "out": "这种情况已经失控了。",
+      "ms": 83.4,
+      "placed": true,
+      "direct": "这种情况已经失控了。",
+      "hold": true
+    },
+    {
+      "text": "It's getting dark.",
+      "read": "It's getting dark.",
+      "out": "天色已经变暗了。",
+      "ms": 104.3,
+      "placed": true,
+      "direct": "天色已经变暗了。",
+      "hold": true
+    },
+    {
+      "text": "The power is out.",
+      "read": "The power is out.",
+      "out": "停电了。",
+      "ms": 83.1,
+      "placed": true,
+      "direct": "停电了。",
+      "hold": true
+    },
+    {
+      "text": "He is running out of time.",
+      "read": "He is running out of time.",
+      "out": "他快没时间了。",
+      "ms": 75.8,
+      "placed": true,
+      "direct": "他快没时间了。",
+      "hold": true
+    },
+    {
+      "text": "The keys are on the table.",
+      "read": "The keys are on the table.",
+      "out": "钥匙在桌子上。",
+      "ms": 89.8,
+      "placed": true,
+      "direct": "钥匙在桌子上。",
+      "hold": true
+    }
+  ]
+}

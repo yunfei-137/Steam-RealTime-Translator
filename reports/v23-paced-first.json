@@ -1,0 +1,793 @@
+{
+  "mode": "BC",
+  "seconds": 20.941,
+  "cpu": 3.438,
+  "rows": {
+    "total": {
+      "n": 20,
+      "on_time": 18,
+      "read": 20,
+      "shown": 20,
+      "wrong": 2,
+      "median": 132.0,
+      "p95": 258.8,
+      "mean_spare_ms": 772.9
+    },
+    "groups": {
+      "0.8": {
+        "n": 10,
+        "on_time": 9,
+        "read": 10,
+        "shown": 10,
+        "wrong": 1,
+        "median": 122.5,
+        "p95": 177.5,
+        "mean_spare_ms": 609.9
+      },
+      "1.2": {
+        "n": 10,
+        "on_time": 9,
+        "read": 10,
+        "shown": 10,
+        "wrong": 1,
+        "median": 151.8,
+        "p95": 258.8,
+        "mean_spare_ms": 935.9
+      }
+    },
+    "ready_ms": 658.1,
+    "elapsed": 20.0,
+    "cpu_s": 2.5,
+    "peak_mib": 339.8,
+    "frames": 290,
+    "checks": 665,
+    "ocr": 23,
+    "ocr_s": 0.294,
+    "translate_s": 1.302,
+    "paints": 32,
+    "stale_ticks": 0,
+    "blank_ticks": 0,
+    "transient_overlaps": 0,
+    "rows": [
+      {
+        "source": "Slot 6",
+        "duration": 0.8,
+        "grab": 0.1,
+        "read": 52.3,
+        "at": 52.3,
+        "remaining": 747.7,
+        "zh": [
+          "存档位 6"
+        ],
+        "layers": [
+          "存档位 6"
+        ],
+        "raw": [
+          "Slot 6"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 1,
+          "frame": 1,
+          "tracks": [
+            [
+              1,
+              2
+            ]
+          ],
+          "ocr_ms": 50.2,
+          "last_model_batch_ms": 0,
+          "after_read_ms": 0.0,
+          "layer_ms": 0.9,
+          "direct": 1,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Continue",
+        "duration": 1.2,
+        "grab": 70.3,
+        "read": 105.4,
+        "at": 157.4,
+        "remaining": 1042.6,
+        "zh": [
+          "继续"
+        ],
+        "layers": [
+          "存档位 6",
+          "继续"
+        ],
+        "raw": [
+          "Slot 6",
+          "Continue"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 8,
+          "frame": 8,
+          "tracks": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ocr_ms": 34.0,
+          "last_model_batch_ms": 16.7,
+          "after_read_ms": 52.0,
+          "layer_ms": 0.4,
+          "direct": 1,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Are you sure?",
+        "duration": 0.8,
+        "grab": 12.0,
+        "read": 30.6,
+        "at": 114.3,
+        "remaining": 685.7,
+        "zh": [
+          "你确定吗？"
+        ],
+        "layers": [
+          "继续",
+          "你确定吗？"
+        ],
+        "raw": [
+          "Continue",
+          "Are you sure?"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 24,
+          "frame": 24,
+          "tracks": [
+            [
+              1,
+              4
+            ]
+          ],
+          "ocr_ms": 17.4,
+          "last_model_batch_ms": 84.2,
+          "after_read_ms": 83.7,
+          "layer_ms": 0.5,
+          "direct": 1,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Cancel",
+        "duration": 1.2,
+        "grab": 6.9,
+        "read": 41.4,
+        "at": 92.1,
+        "remaining": 1107.9,
+        "zh": [
+          "取消"
+        ],
+        "layers": [
+          "你确定吗？",
+          "取消"
+        ],
+        "raw": [
+          "Are you sure?",
+          "Cancel"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 36,
+          "frame": 36,
+          "tracks": [
+            [
+              1,
+              5
+            ]
+          ],
+          "ocr_ms": 34.0,
+          "last_model_batch_ms": 17.8,
+          "after_read_ms": 50.7,
+          "layer_ms": 0.5,
+          "direct": 1,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Speak with Max and Rose",
+        "duration": 0.8,
+        "grab": 12.2,
+        "read": 30.2,
+        "at": null,
+        "remaining": 0,
+        "zh": [
+          "与Max和Rose交谈"
+        ],
+        "layers": [
+          "取消",
+          "与Max和Rose交谈"
+        ],
+        "raw": [
+          "Cancel",
+          "Speak with Max and Rose"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 54,
+          "frame": 54,
+          "tracks": [
+            [
+              1,
+              6
+            ]
+          ],
+          "ocr_ms": 16.9
+        }
+      },
+      {
+        "source": "Help Jack",
+        "duration": 1.2,
+        "grab": 19.8,
+        "read": 37.9,
+        "at": null,
+        "remaining": 0,
+        "zh": [
+          "帮助Jack"
+        ],
+        "layers": [
+          "与Max和Rose交谈",
+          "帮助Jack"
+        ],
+        "raw": [
+          "Speak with Max and Rose",
+          "Help Jack"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 66,
+          "frame": 66,
+          "tracks": [
+            [
+              1,
+              7
+            ]
+          ],
+          "ocr_ms": 17.3
+        }
+      },
+      {
+        "source": "A rose for you.",
+        "duration": 0.8,
+        "grab": 23.5,
+        "read": 41.7,
+        "at": 109.5,
+        "remaining": 690.5,
+        "zh": [
+          "给你一朵玫瑰。"
+        ],
+        "layers": [
+          "帮助Jack",
+          "给你一朵玫瑰。"
+        ],
+        "raw": [
+          "Help Jack",
+          "A rose for you."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 84,
+          "frame": 84,
+          "tracks": [
+            [
+              1,
+              8
+            ]
+          ],
+          "ocr_ms": 17.6,
+          "last_model_batch_ms": 67.5,
+          "after_read_ms": 67.8,
+          "layer_ms": 0.7,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "The crane is broken.",
+        "duration": 1.2,
+        "grab": 33.4,
+        "read": 51.5,
+        "at": 151.8,
+        "remaining": 1048.2,
+        "zh": [
+          "起重机已经损坏了。"
+        ],
+        "layers": [
+          "给你一朵玫瑰。",
+          "起重机已经损坏了。"
+        ],
+        "raw": [
+          "A rose for you.",
+          "The crane is broken."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 96,
+          "frame": 96,
+          "tracks": [
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "ocr_ms": 17.2,
+          "last_model_batch_ms": 100.1,
+          "after_read_ms": 100.3,
+          "layer_ms": 0.9,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Press the button twice.",
+        "duration": 0.8,
+        "grab": 38.2,
+        "read": 55.3,
+        "at": 122.5,
+        "remaining": 677.5,
+        "zh": [
+          "按下按钮两次。"
+        ],
+        "layers": [
+          "起重机已经损坏了。",
+          "按下按钮两次。"
+        ],
+        "raw": [
+          "The crane is broken.",
+          "Press the button twice."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 114,
+          "frame": 114,
+          "tracks": [
+            [
+              1,
+              10
+            ]
+          ],
+          "ocr_ms": 16.5,
+          "last_model_batch_ms": 66.3,
+          "after_read_ms": 67.2,
+          "layer_ms": 0.6,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "He isn't my brother.",
+        "duration": 1.2,
+        "grab": 57.7,
+        "read": 74.9,
+        "at": 258.8,
+        "remaining": 941.2,
+        "zh": [
+          "他不是我的兄弟。"
+        ],
+        "layers": [
+          "按下按钮两次。",
+          "他不是我的兄弟。"
+        ],
+        "raw": [
+          "Press the button twice.",
+          "He isn't my brother."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 126,
+          "frame": 126,
+          "tracks": [
+            [
+              1,
+              11
+            ]
+          ],
+          "ocr_ms": 16.7,
+          "last_model_batch_ms": 183.4,
+          "after_read_ms": 183.9,
+          "layer_ms": 0.9,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Don't move!",
+        "duration": 0.8,
+        "grab": 39.5,
+        "read": 73.7,
+        "at": 140.5,
+        "remaining": 659.5,
+        "zh": [
+          "别动！"
+        ],
+        "layers": [
+          "他不是我的兄弟。",
+          "别动！"
+        ],
+        "raw": [
+          "He isn't my brother.",
+          "Don't move!"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 143,
+          "frame": 143,
+          "tracks": [
+            [
+              1,
+              12
+            ]
+          ],
+          "ocr_ms": 33.5,
+          "last_model_batch_ms": 66.8,
+          "after_read_ms": 66.8,
+          "layer_ms": 0.5,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "We have two minutes left.",
+        "duration": 1.2,
+        "grab": 27.8,
+        "read": 46.2,
+        "at": 113.7,
+        "remaining": 1086.3,
+        "zh": [
+          "只剩两分钟了。"
+        ],
+        "layers": [
+          "别动！",
+          "只剩两分钟了。"
+        ],
+        "raw": [
+          "Don't move!",
+          "We have two minutes left."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 155,
+          "frame": 155,
+          "tracks": [
+            [
+              1,
+              13
+            ]
+          ],
+          "ocr_ms": 17.6,
+          "last_model_batch_ms": 67.1,
+          "after_read_ms": 67.5,
+          "layer_ms": 0.9,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "She didn't take it.",
+        "duration": 0.8,
+        "grab": 27.1,
+        "read": 45.0,
+        "at": 96.0,
+        "remaining": 704.0,
+        "zh": [
+          "她没有接受。"
+        ],
+        "layers": [
+          "只剩两分钟了。",
+          "她没有接受。"
+        ],
+        "raw": [
+          "We have two minutes left.",
+          "She didn't take it."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 173,
+          "frame": 173,
+          "tracks": [
+            [
+              1,
+              14
+            ]
+          ],
+          "ocr_ms": 17.4,
+          "last_model_batch_ms": 50.5,
+          "after_read_ms": 51.0,
+          "layer_ms": 0.9,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "I have your back.",
+        "duration": 1.2,
+        "grab": 2.9,
+        "read": 20.4,
+        "at": 137.3,
+        "remaining": 1062.7,
+        "zh": [
+          "我会支持你的。"
+        ],
+        "layers": [
+          "她没有接受。",
+          "我会支持你的。"
+        ],
+        "raw": [
+          "She didn't take it.",
+          "I have your back."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 184,
+          "frame": 184,
+          "tracks": [
+            [
+              1,
+              15
+            ]
+          ],
+          "ocr_ms": 17.1,
+          "last_model_batch_ms": 116.6,
+          "after_read_ms": 116.9,
+          "layer_ms": 0.5,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "You can count on me.",
+        "duration": 0.8,
+        "grab": 23.9,
+        "read": 41.8,
+        "at": 126.7,
+        "remaining": 673.3,
+        "zh": [
+          "你可以信赖我。"
+        ],
+        "layers": [
+          "我会支持你的。",
+          "你可以信赖我。"
+        ],
+        "raw": [
+          "I have your back.",
+          "You can count on me."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 202,
+          "frame": 202,
+          "tracks": [
+            [
+              1,
+              16
+            ]
+          ],
+          "ocr_ms": 17.3,
+          "last_model_batch_ms": 84.7,
+          "after_read_ms": 84.9,
+          "layer_ms": 0.6,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "This is getting out of hand.",
+        "duration": 1.2,
+        "grab": 19.9,
+        "read": 37.6,
+        "at": 155.0,
+        "remaining": 1045.0,
+        "zh": [
+          "这种情况已经失控了。"
+        ],
+        "layers": [
+          "你可以信赖我。",
+          "这种情况已经失控了。"
+        ],
+        "raw": [
+          "You can count on me.",
+          "This is getting out of hand."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 214,
+          "frame": 214,
+          "tracks": [
+            [
+              1,
+              17
+            ]
+          ],
+          "ocr_ms": 17.3,
+          "last_model_batch_ms": 117.0,
+          "after_read_ms": 117.4,
+          "layer_ms": 0.7,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "It's getting dark.",
+        "duration": 0.8,
+        "grab": 42.4,
+        "read": 59.9,
+        "at": 177.5,
+        "remaining": 622.5,
+        "zh": [
+          "天色已经变暗了。"
+        ],
+        "layers": [
+          "这种情况已经失控了。",
+          "天色已经变暗了。"
+        ],
+        "raw": [
+          "This is getting out of hand.",
+          "It's getting dark."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 232,
+          "frame": 232,
+          "tracks": [
+            [
+              1,
+              18
+            ]
+          ],
+          "ocr_ms": 17.1,
+          "last_model_batch_ms": 117.0,
+          "after_read_ms": 117.6,
+          "layer_ms": 0.8,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "The power is out.",
+        "duration": 1.2,
+        "grab": 4.1,
+        "read": 38.5,
+        "at": 122.5,
+        "remaining": 1077.5,
+        "zh": [
+          "停电了。"
+        ],
+        "layers": [
+          "天色已经变暗了。",
+          "停电了。"
+        ],
+        "raw": [
+          "It's getting dark.",
+          "The power is out."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 243,
+          "frame": 243,
+          "tracks": [
+            [
+              1,
+              19
+            ]
+          ],
+          "ocr_ms": 33.8,
+          "last_model_batch_ms": 84.1,
+          "after_read_ms": 84.0,
+          "layer_ms": 0.4,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "He is running out of time.",
+        "duration": 0.8,
+        "grab": 9.4,
+        "read": 26.8,
+        "at": 161.6,
+        "remaining": 638.4,
+        "zh": [
+          "他快没时间了。"
+        ],
+        "layers": [
+          "停电了。",
+          "他快没时间了。"
+        ],
+        "raw": [
+          "The power is out.",
+          "He is running out of time."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 261,
+          "frame": 261,
+          "tracks": [
+            [
+              1,
+              20
+            ]
+          ],
+          "ocr_ms": 17.0,
+          "last_model_batch_ms": 134.5,
+          "after_read_ms": 134.8,
+          "layer_ms": 0.7,
+          "direct": 3,
+          "hits": 0
+        }
+      },
+      {
+        "source": "The keys are on the table.",
+        "duration": 1.2,
+        "grab": 18.0,
+        "read": 168.0,
+        "at": 252.6,
+        "remaining": 947.4,
+        "zh": [
+          "钥匙在桌子上。"
+        ],
+        "layers": [
+          "他快没时间了。",
+          "钥匙在桌子上。"
+        ],
+        "raw": [
+          "He is running out of time.",
+          "The keys are on",
+          "The keys are on the table."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 273,
+          "frame": 275,
+          "tracks": [
+            [
+              1,
+              22
+            ]
+          ],
+          "ocr_ms": 17.6,
+          "last_model_batch_ms": 84.0,
+          "after_read_ms": 84.6,
+          "layer_ms": 0.7,
+          "direct": 3,
+          "hits": 0
+        }
+      }
+    ],
+    "warm_replay": []
+  },
+  "optional": {
+    "used": 7,
+    "late": 7,
+    "errors": 0
+  }
+}

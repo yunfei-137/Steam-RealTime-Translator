@@ -282,8 +282,17 @@ def panel(text, px, opacity, width):
     for ch in text:
         n = face.getlength(ch)
         if line and length+n > width-28:
-            lines.append(line)
-            line, length = "", 0
+            split=len(line)
+            if ch in "，。！？；：、…）”’》" and split>1:
+                split-=1
+            elif ch.isascii() and ch.isalpha() and line[-1].isascii():
+                while split>0 and line[split-1].isascii() and line[split-1].isalpha():
+                    split-=1
+                if split<1 or face.getlength(line[split:]+ch)>width-28:
+                    split=len(line)
+            lines.append(line[:split])
+            line=line[split:]
+            length=face.getlength(line)
         line += ch
         length += n
     lines.append(line)

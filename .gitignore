@@ -4,6 +4,7 @@ __pycache__/
 models/
 *.tmp
 .local/
+/test_pic_vid/
 *开发提示词.md
 新手指令卡.html
 .bench/

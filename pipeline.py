@@ -7,8 +7,11 @@ from time import perf_counter
 from engines import Recognizer, Translator, Reading, TOKEN, term, negative_clause, dialogue_punctuation
 from vocabulary import item, incomplete_sign
 from text_rules import sentences,terminal
+from continuity import Continuity,enabled,unfinished
+from contextual import pair_interactions,contextual_label,SceneNames
 from copy import copy
 import re
+from local_mt import backend
 
 
 class Worker:
@@ -104,7 +107,8 @@ class Dialogue:
     def accept(self, serial, output):
         if serial != self.serial or self.requested is None:
             return False
-        self.output = self.cache[self.reading.text] = output
+        key=getattr(self,"cache_key",None) or self.reading.text
+        self.output = self.cache[key] = output
         if len(self.cache)>128:
             self.cache.popitem(last=False)
         self.requested = None
@@ -330,6 +334,7 @@ class Track(Dialogue):
     def reset(self):
         super().reset()
         self.ticket=object()
+        self.cache_key=None
         self.fragment=False
         self.last_visible=None
         self.parts=[]
@@ -355,6 +360,9 @@ class Track(Dialogue):
 
 class Pipeline:
     def __init__(self):
+        self.continuous=enabled("B")
+        self.local_ocr=enabled("C")
+        self.rgb=self.local_ocr
         self.recognize=Worker(Recognizer,"文字识别")
         self.translate=Worker(Translator,"本地翻译")
         self.cache=OrderedDict()
@@ -381,6 +389,11 @@ class Pipeline:
 
     def reset(self):
         self.epoch+=1
+        self.flow=Continuity()
+        self.names=SceneNames()
+        self.local_reads=self.repairs=0
+        self.previous_scene=self.thumbnail=None
+        self.full_at=None
         self.waiting_signs=self.quote_checks=0
         self.small_labels=[]
         self.new_labels=[]
@@ -396,6 +409,9 @@ class Pipeline:
         self.translate.discard()
 
     def frame(self,image,now):
+        rgb=image if image.mode=="RGB" and self.rgb and self.global_mode else None
+        if image.mode!="L":
+            image=image.convert("L")
         self.frames+=1
         if image.getextrema()[1]<12:
             if self.black_since is None:
@@ -430,6 +446,30 @@ class Pipeline:
                 hints=tuple(tr.reading.box for tr in self.tracks.values()
                             if tr.missing is None and finished(tr.reading.text))
                 sample=(image,True,hints[:2]) if hints and len(hints)<=3 else (image,True)
+                if rgb is not None:
+                    from vision import WindowFrame
+                    from PIL import ImageChops
+                    thumb=image.resize((160,90),0)
+                    cut=False
+                    if self.thumbnail is not None:
+                        hist=ImageChops.difference(thumb,self.thumbnail).histogram()
+                        cut=sum(hist[55:])>6000
+                    partial=(not cut and self.previous_scene is not None and not self.menu
+                             and self.full_at is not None and now-self.full_at<.24)
+                    if partial:
+                        from vision import band
+                        roi=band(self.previous_scene,image.size)
+                        if roi and self.thumbnail:
+                            y,z=roi[1]*90//image.height,roi[3]*90//image.height
+                            diff=ImageChops.difference(thumb,self.thumbnail)
+                            diff.paste(0,(0,y,160,z))
+                            partial=sum(diff.histogram()[40:])<10
+                        else:
+                            partial=False
+                    self.thumbnail=thumb
+                    sample=WindowFrame(image,rgb,hints[:2],self.previous_scene,partial,cut)
+                    if not partial:
+                        self.full_at=now
             self.recognize.send(self.epoch,sample)
 
     def sample_interval(self):
@@ -442,6 +482,8 @@ class Pipeline:
         text=track.reading.text
         if finished(text):
             return True
+        if self.continuous and unfinished(text) and (track.growing or track.observations<3) and now-track.since<.36:
+            return False
         age=now-track.since
         if BARE_AUX.fullmatch(text):
             # "We have" often repeats while the next word is being painted.
@@ -467,6 +509,21 @@ class Pipeline:
         return tuple(t.reading.box for t in self.live().values() if t.reading)+self.obstacles
 
     def observe(self,value,now):
+        if self.global_mode:
+            self.previous_scene=value
+            self.local_reads+=int(value.local)
+            self.repairs+=value.recovered
+            if value.local:
+                self.recheck=True
+        if self.continuous:
+            if self.global_mode:
+                from dataclasses import replace
+                blocks=self.flow.advance(value.blocks,now,value.voices,value.cut)
+                value=replace(value,blocks=tuple(pair_interactions(blocks)))
+                self.names.observe(value.blocks,now,value.cut)
+            else:
+                rows=self.flow.advance([value] if value else [],now)
+                value=rows[0] if rows else None
         self.returned+=1
         self.reused=False
         self.blocks=len(value.blocks) if self.global_mode else int(value is not None)
@@ -559,7 +616,7 @@ class Pipeline:
                     targets[0].requested=submitted
                     if old_id in self.tracks and self.tracks[old_id].missing is not None:
                         del self.tracks[old_id]
-        self.recheck=(self.global_mode and self.check_label) or any(t.candidate or t.missing==now and t.reading
+        self.recheck=(self.global_mode and (self.check_label or value.local)) or any(t.candidate or t.missing==now and t.reading
                          for t in self.live().values())
 
     def unclear_sign(self,block):
@@ -651,6 +708,8 @@ class Pipeline:
                             self.previews+=1
                     elif t:
                         if output:
+                            if isinstance(t.cache_key,tuple) and t.cache_key[1]=="entity":
+                                output=re.sub(r"\{([A-Za-z'-]+)\}",r"\1",output)
                             t.accept(t.serial,dialogue_punctuation(t.reading.text,output))
                         else:
                             t.failed=True
@@ -673,17 +732,25 @@ class Pipeline:
                         bool(live[i].parts and not finished(text) and len(text)<3 and not item(text)))
             if t.fragment:
                 continue
-            if text in self.cache:
+            feed=self.names.protect(text)
+            if feed!=text:
+                key=("en-zh/argos1.9/v23","entity",feed)
+            elif backend.status=="混元对白":
+                key=("en-zh/hy1.5/v23","menu" if self.menu else "dialogue",text)
+            else:
+                key=text
+            if key in self.cache:
                 self.hits+=1
-                t.output=self.cache[text]
-                self.cache.move_to_end(text)
-            elif (match:=term(text) if self.menu else item(text,immediate=True) or negative_clause(text)):
+                t.output=self.cache[key]
+                self.cache.move_to_end(key)
+            elif (match:=term(text) if self.menu else (contextual_label(text) if text.isupper() or " " in text else None) or item(text,immediate=True) or negative_clause(text)):
                 t.output=match
                 self.direct+=1
-            elif (self.batch is None and (len(pending)<8 or text in pending)
+            elif (self.batch is None and (len(pending)<8 or feed in pending)
                   and self.ocr_started is None and self.due(t,now)):
                 t.requested=now
-                pending.setdefault(text,[]).append((i,t.ticket))
+                t.cache_key=key
+                pending.setdefault(feed,[]).append((i,t.ticket))
         for t in live.values():
             t.compose()
         if not pending and self.batch is None and self.ocr_started is None:

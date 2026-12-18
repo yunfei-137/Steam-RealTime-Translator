@@ -1,0 +1,811 @@
+{
+  "mode": "BC",
+  "seconds": 20.892,
+  "cpu": 3.781,
+  "rows": {
+    "total": {
+      "n": 20,
+      "on_time": 20,
+      "read": 20,
+      "shown": 20,
+      "wrong": 0,
+      "median": 137.2,
+      "p95": 305.8,
+      "mean_spare_ms": 837.9
+    },
+    "groups": {
+      "0.8": {
+        "n": 10,
+        "on_time": 10,
+        "read": 10,
+        "shown": 10,
+        "wrong": 0,
+        "median": 132.7,
+        "p95": 207.0,
+        "mean_spare_ms": 655.4
+      },
+      "1.2": {
+        "n": 10,
+        "on_time": 10,
+        "read": 10,
+        "shown": 10,
+        "wrong": 0,
+        "median": 146.2,
+        "p95": 350.0,
+        "mean_spare_ms": 1020.4
+      }
+    },
+    "ready_ms": 585.2,
+    "elapsed": 20.0,
+    "cpu_s": 2.969,
+    "peak_mib": 341.6,
+    "frames": 296,
+    "checks": 678,
+    "ocr": 24,
+    "ocr_s": 0.263,
+    "translate_s": 1.8,
+    "paints": 27,
+    "stale_ticks": 11,
+    "blank_ticks": 0,
+    "transient_overlaps": 0,
+    "rows": [
+      {
+        "source": "Keep your voice down.",
+        "duration": 0.8,
+        "grab": 0.1,
+        "read": 53.0,
+        "at": 163.7,
+        "remaining": 636.3,
+        "zh": [
+          "请降低你的声音。"
+        ],
+        "layers": [
+          "请降低你的声音。"
+        ],
+        "raw": [
+          "Keep your voice down."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 1,
+          "frame": 1,
+          "tracks": [
+            [
+              1,
+              2
+            ]
+          ],
+          "ocr_ms": 50.9,
+          "last_model_batch_ms": 110.7,
+          "after_read_ms": 110.7,
+          "layer_ms": 1.9,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "You were right about him.",
+        "duration": 1.2,
+        "grab": 23.3,
+        "read": 41.4,
+        "at": 125.8,
+        "remaining": 1074.2,
+        "zh": [
+          "你关于他的判断是正确的。"
+        ],
+        "layers": [
+          "请降低你的声音。",
+          "你关于他的判断是正确的。"
+        ],
+        "raw": [
+          "Keep your voice down.",
+          "You were right about him."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 13,
+          "frame": 13,
+          "tracks": [
+            [
+              1,
+              3
+            ]
+          ],
+          "ocr_ms": 17.5,
+          "last_model_batch_ms": 83.7,
+          "after_read_ms": 84.4,
+          "layer_ms": 1.1,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Watch your step!",
+        "duration": 0.8,
+        "grab": 16.8,
+        "read": 35.4,
+        "at": 135.6,
+        "remaining": 664.4,
+        "zh": [
+          "小心点！"
+        ],
+        "layers": [
+          "你关于他的判断是正确的。",
+          "小心点！"
+        ],
+        "raw": [
+          "You were right about him.",
+          "Watch your step!"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 31,
+          "frame": 31,
+          "tracks": [
+            [
+              1,
+              4
+            ]
+          ],
+          "ocr_ms": 18.2,
+          "last_model_batch_ms": 99.9,
+          "after_read_ms": 100.2,
+          "layer_ms": 0.5,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "The bridge is gone.",
+        "duration": 1.2,
+        "grab": 29.3,
+        "read": 214.7,
+        "at": 350.0,
+        "remaining": 850.0,
+        "zh": [
+          "那座桥已经消失了。"
+        ],
+        "layers": [
+          "小心点！",
+          "桥",
+          "那座桥已经消失了。"
+        ],
+        "raw": [
+          "Watch your step!",
+          "The bridge",
+          "The bridge is gone."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 43,
+          "frame": 45,
+          "tracks": [
+            [
+              1,
+              6
+            ]
+          ],
+          "ocr_ms": 33.8,
+          "last_model_batch_ms": 134.8,
+          "after_read_ms": 135.3,
+          "layer_ms": 0.9,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "I won't let her down.",
+        "duration": 0.8,
+        "grab": 40.7,
+        "read": 58.6,
+        "at": 125.9,
+        "remaining": 674.1,
+        "zh": [
+          "我不会让她失望的。"
+        ],
+        "layers": [
+          "那座桥已经消失了。",
+          "我不会让她失望的。"
+        ],
+        "raw": [
+          "The bridge is gone.",
+          "I won't let her down."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 61,
+          "frame": 61,
+          "tracks": [
+            [
+              1,
+              7
+            ]
+          ],
+          "ocr_ms": 17.6,
+          "last_model_batch_ms": 66.6,
+          "after_read_ms": 67.3,
+          "layer_ms": 0.9,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "I left it by the sink.",
+        "duration": 1.2,
+        "grab": 52.4,
+        "read": 70.6,
+        "at": 154.6,
+        "remaining": 1045.4,
+        "zh": [
+          "我把它丢在水槽边了。"
+        ],
+        "layers": [
+          "我不会让她失望的。",
+          "我把它丢在水槽边了。"
+        ],
+        "raw": [
+          "I won't let her down.",
+          "I left it by the sink."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 73,
+          "frame": 73,
+          "tracks": [
+            [
+              1,
+              8
+            ]
+          ],
+          "ocr_ms": 17.5,
+          "last_model_batch_ms": 83.7,
+          "after_read_ms": 84.0,
+          "layer_ms": 0.9,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Are you hurt?",
+        "duration": 0.8,
+        "grab": 44.4,
+        "read": 79.0,
+        "at": 129.8,
+        "remaining": 670.2,
+        "zh": [
+          "你受伤了吗？"
+        ],
+        "layers": [
+          "我把它丢在水槽边了。",
+          "你受伤了吗？"
+        ],
+        "raw": [
+          "I left it by the sink.",
+          "Are you hurt?"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 91,
+          "frame": 91,
+          "tracks": [
+            [
+              1,
+              9
+            ]
+          ],
+          "ocr_ms": 34.0,
+          "last_model_batch_ms": 50.6,
+          "after_read_ms": 50.8,
+          "layer_ms": 0.6,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Nobody is coming.",
+        "duration": 1.2,
+        "grab": 54.7,
+        "read": 72.6,
+        "at": 123.1,
+        "remaining": 1076.9,
+        "zh": [
+          "来了。",
+          "没人来了。"
+        ],
+        "layers": [
+          "你受伤了吗？",
+          "来了。",
+          "来了。 | 没人"
+        ],
+        "raw": [
+          "Are you hurt?",
+          "Nobody is coming."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 103,
+          "frame": 103,
+          "tracks": [
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "ocr_ms": 17.4,
+          "last_model_batch_ms": 50.1,
+          "after_read_ms": 50.5,
+          "layer_ms": 0.6,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "The coast is clear.",
+        "duration": 0.8,
+        "grab": 63.1,
+        "read": 80.4,
+        "at": 198.2,
+        "remaining": 601.8,
+        "zh": [
+          "安全无虞。"
+        ],
+        "layers": [
+          "来了。 | 没人",
+          "没人",
+          "安全无虞。 | 没人",
+          "安全无虞。"
+        ],
+        "raw": [
+          "Nobody is coming.",
+          "The coast is clear."
+        ],
+        "old_after_read": 11,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 121,
+          "frame": 121,
+          "tracks": [
+            [
+              1,
+              11
+            ]
+          ],
+          "ocr_ms": 16.7,
+          "last_model_batch_ms": 116.7,
+          "after_read_ms": 117.8,
+          "layer_ms": 1.5,
+          "direct": 0,
+          "hits": 0
+        },
+        "old_last_ms": 281.4
+      },
+      {
+        "source": "My hands are tied.",
+        "duration": 1.2,
+        "grab": 4.4,
+        "read": 22.1,
+        "at": 161.7,
+        "remaining": 1038.3,
+        "zh": [
+          "我的双手被束缚住了。"
+        ],
+        "layers": [
+          "安全无虞。",
+          "我的双手被束缚住了。"
+        ],
+        "raw": [
+          "The coast is clear.",
+          "My hands are tied."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 131,
+          "frame": 131,
+          "tracks": [
+            [
+              1,
+              12
+            ]
+          ],
+          "ocr_ms": 16.8,
+          "last_model_batch_ms": 134.0,
+          "after_read_ms": 139.6,
+          "layer_ms": 6.3,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "It wasn't your fault.",
+        "duration": 0.8,
+        "grab": 11.0,
+        "read": 28.6,
+        "at": 128.8,
+        "remaining": 671.2,
+        "zh": [
+          "这不是你的错。"
+        ],
+        "layers": [
+          "我的双手被束缚住了。",
+          "这不是你的错。"
+        ],
+        "raw": [
+          "My hands are tied.",
+          "It wasn't your fault."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 149,
+          "frame": 149,
+          "tracks": [
+            [
+              1,
+              13
+            ]
+          ],
+          "ocr_ms": 16.9,
+          "last_model_batch_ms": 100.2,
+          "after_read_ms": 100.2,
+          "layer_ms": 0.5,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "There is no signal.",
+        "duration": 1.2,
+        "grab": 17.1,
+        "read": 34.7,
+        "at": 135.2,
+        "remaining": 1064.8,
+        "zh": [
+          "没有信号。"
+        ],
+        "layers": [
+          "这不是你的错。",
+          "没有信号。"
+        ],
+        "raw": [
+          "It wasn't your fault.",
+          "There is no signal."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 161,
+          "frame": 161,
+          "tracks": [
+            [
+              1,
+              14
+            ]
+          ],
+          "ocr_ms": 17.0,
+          "last_model_batch_ms": 100.2,
+          "after_read_ms": 100.5,
+          "layer_ms": 0.8,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "I owe you one.",
+        "duration": 0.8,
+        "grab": 17.1,
+        "read": 35.3,
+        "at": 103.3,
+        "remaining": 696.7,
+        "zh": [
+          "我欠你一个人情。"
+        ],
+        "layers": [
+          "没有信号。",
+          "我欠你一个人情。"
+        ],
+        "raw": [
+          "There is no signal.",
+          "I owe you one."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 179,
+          "frame": 179,
+          "tracks": [
+            [
+              1,
+              15
+            ]
+          ],
+          "ocr_ms": 17.6,
+          "last_model_batch_ms": 67.6,
+          "after_read_ms": 68.0,
+          "layer_ms": 0.7,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "They ran out of gas.",
+        "duration": 1.2,
+        "grab": 29.2,
+        "read": 47.2,
+        "at": 165.0,
+        "remaining": 1035.0,
+        "zh": [
+          "他们的汽油用完了。"
+        ],
+        "layers": [
+          "我欠你一个人情。",
+          "他们的汽油用完了。"
+        ],
+        "raw": [
+          "I owe you one.",
+          "They ran out of gas."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 191,
+          "frame": 191,
+          "tracks": [
+            [
+              1,
+              16
+            ]
+          ],
+          "ocr_ms": 17.6,
+          "last_model_batch_ms": 117.3,
+          "after_read_ms": 117.8,
+          "layer_ms": 0.7,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "We're on our own.",
+        "duration": 0.8,
+        "grab": 55.0,
+        "read": 72.8,
+        "at": 207.0,
+        "remaining": 593.0,
+        "zh": [
+          "我们只能靠自己了。"
+        ],
+        "layers": [
+          "他们的汽油用完了。",
+          "我们只能靠自己了。"
+        ],
+        "raw": [
+          "They ran out of gas.",
+          "We're on our own."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 209,
+          "frame": 209,
+          "tracks": [
+            [
+              1,
+              17
+            ]
+          ],
+          "ocr_ms": 17.4,
+          "last_model_batch_ms": 133.4,
+          "after_read_ms": 134.2,
+          "layer_ms": 1.0,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Your son is asleep.",
+        "duration": 1.2,
+        "grab": 1.0,
+        "read": 18.9,
+        "at": 136.6,
+        "remaining": 1063.4,
+        "zh": [
+          "你的儿子正在睡觉。"
+        ],
+        "layers": [
+          "我们只能靠自己了。",
+          "你的儿子正在睡觉。"
+        ],
+        "raw": [
+          "We're on our own.",
+          "Your son is asleep."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 220,
+          "frame": 220,
+          "tracks": [
+            [
+              1,
+              18
+            ]
+          ],
+          "ocr_ms": 17.5,
+          "last_model_batch_ms": 117.1,
+          "after_read_ms": 117.7,
+          "layer_ms": 0.8,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "We can't afford to wait.",
+        "duration": 0.8,
+        "grab": 25.7,
+        "read": 43.6,
+        "at": 93.4,
+        "remaining": 706.6,
+        "zh": [
+          "我们不能等待。"
+        ],
+        "layers": [
+          "你的儿子正在睡觉。",
+          "我们不能等待。"
+        ],
+        "raw": [
+          "Your son is asleep.",
+          "We can't afford to wait."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 238,
+          "frame": 238,
+          "tracks": [
+            [
+              1,
+              19
+            ]
+          ],
+          "ocr_ms": 17.5,
+          "last_model_batch_ms": 49.6,
+          "after_read_ms": 49.8,
+          "layer_ms": 0.5,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Stay behind me!",
+        "duration": 1.2,
+        "grab": 52.4,
+        "read": 70.1,
+        "at": 137.9,
+        "remaining": 1062.1,
+        "zh": [
+          "留在我身后！"
+        ],
+        "layers": [
+          "我们不能等待。",
+          "留在我身后！"
+        ],
+        "raw": [
+          "We can't afford to wait.",
+          "Stay behind me!"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 250,
+          "frame": 250,
+          "tracks": [
+            [
+              1,
+              20
+            ]
+          ],
+          "ocr_ms": 17.2,
+          "last_model_batch_ms": 67.5,
+          "after_read_ms": 67.8,
+          "layer_ms": 0.7,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "What are you after?",
+        "duration": 0.8,
+        "grab": 58.9,
+        "read": 76.6,
+        "at": 160.2,
+        "remaining": 639.8,
+        "zh": [
+          "你在找什麽？"
+        ],
+        "layers": [
+          "留在我身后！",
+          "你在找什麽？"
+        ],
+        "raw": [
+          "Stay behind me!",
+          "What are you after?"
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 268,
+          "frame": 268,
+          "tracks": [
+            [
+              1,
+              21
+            ]
+          ],
+          "ocr_ms": 17.3,
+          "last_model_batch_ms": 83.2,
+          "after_read_ms": 83.6,
+          "layer_ms": 0.7,
+          "direct": 0,
+          "hits": 0
+        }
+      },
+      {
+        "source": "Leave the lights on.",
+        "duration": 1.2,
+        "grab": 53.7,
+        "read": 237.9,
+        "at": 305.8,
+        "remaining": 894.2,
+        "zh": [
+          "把灯打开。"
+        ],
+        "layers": [
+          "你在找什麽？",
+          "离开",
+          "把灯打开。"
+        ],
+        "raw": [
+          "What are you after?",
+          "Leave the",
+          "Leave the lights on."
+        ],
+        "old_after_read": 0,
+        "blank_after_correct": 0,
+        "trace": {
+          "first_frame": 280,
+          "frame": 282,
+          "tracks": [
+            [
+              1,
+              23
+            ]
+          ],
+          "ocr_ms": 17.6,
+          "last_model_batch_ms": 67.8,
+          "after_read_ms": 67.9,
+          "layer_ms": 0.4,
+          "direct": 0,
+          "hits": 0
+        }
+      }
+    ],
+    "warm_replay": []
+  },
+  "optional": {
+    "used": 11,
+    "late": 4,
+    "errors": 0
+  }
+}
