@@ -59,7 +59,7 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v2.4  ·  Steam实时翻译工具")
+        root.title("映词 v3.0  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")

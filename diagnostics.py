@@ -60,7 +60,7 @@ class Timeline:
         summary=self.describe(p,n,now)
         events="\n".join(f"+{t-self.since:5.1f}s    {label}" for t,label in list(self.events)[-limit:])
         from local_mt import backend
-        return ("映词 v2.4    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
+        return ("映词 v3.0    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
                 f"\n{backend.status}   增强 {backend.used}   回退 {backend.fallbacks+backend.late}   无效译文 {p.invalid_outputs}"+
                 "\n\n最近一次前台采集\n"+(self.last_good or "尚无有效帧")+
                 "\n\n最近异常   "+(self.last_error or "无")+
