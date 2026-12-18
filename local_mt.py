@@ -1,5 +1,6 @@
 """Optional local-only translation backend. No downloader and no external HTTP routes."""
 import atexit
+from quality32 import RISK, counts
 import hashlib
 from http.client import HTTPException
 import json
@@ -55,11 +56,23 @@ class LocalMT:
         self.pending=None
         self.used=0
         self.late=0
+        self.retry_at=0
+        self.timeouts=0
+
+    def label(self):
+        if self.status=="混元对白" and clock()<self.retry_at:
+            return "增强繁忙，标准翻译中，稍后自动重试"
+        return self.status
 
     def call(self,path,data=None,timeout=.45):
         req=net.Request(self.endpoint+path,json.dumps(data).encode() if data else None,self.headers)
-        with self.opener.open(req,timeout=timeout) as res:
-            return json.load(res)
+        try:
+            with self.opener.open(req,timeout=timeout) as res:
+                return json.load(res)
+        except OSError as exc:
+            if isinstance(getattr(exc,"reason",None),TimeoutError):
+                raise TimeoutError() from exc
+            raise
 
     def generate(self,text,timeout=.45):
         prompt="将以下文本翻译为简体中文，注意只需要输出翻译后的结果，不要额外解释：\n\n"+text
@@ -127,9 +140,12 @@ class LocalMT:
         # opted-in local input can enter this worker.
         if self.status!="混元对白" or not eligible(text):
             return None
+        if clock()<self.retry_at:
+            return None
         if self.pending is not None and not self.pending.done():
             self.late+=1
             return None
+        counts["dispatched"]+=1
         start=clock()
         self.pending=self.executor.submit(self.translate,text)
         self.pending.started=start
@@ -141,7 +157,7 @@ class LocalMT:
         try:
             # Budget measured from dispatch. Never delay routine lines.
             remaining=max(0,future.started+.125-clock()) if standard and suspect(source,standard) else 0
-            result=future.result(timeout=min(.075,remaining) if standard else .15)
+            result=future.result(timeout=(remaining if RISK else min(.075,remaining)) if standard else .15)
         except Deadline:
             self.late+=1
             return standard
@@ -160,9 +176,20 @@ class LocalMT:
             if self.server.poll() is not None:
                 raise OSError()
             from quality24 import clean
-            zh=clean(text,self.generate(text))
+            start=clock()
+            raw=self.generate(text)
+            self.timeouts=0
+            self.retry_at=0
+            counts["inference_ms"]+=round((clock()-start)*1000)
+            counts["complete"]+=1
+            zh=clean(text,raw)
             if not zh:
-                raise ValueError('invalid glyphs')
+                if not re.search("[一-鿿]",raw) or re.match(r"^(?:翻译结果|原文|译文)[:：]",raw):
+                    raise ValueError("missing translation")
+                # One bad candidate should not count as a server failure.
+                counts["enhanced_invalid"]+=1
+                self.fallbacks+=1
+                return None
             if (not re.search("[一-鿿]",zh) or len(zh)>max(24,len(text)*1.6)
                     or (re.search(r"\b(?:a|an|one)\b",text,re.I) and re.search("一副|一双|一对",zh)
                         and not re.search(r"\b(pair|set|glasses|shoes|gloves)\b",text,re.I))
@@ -173,16 +200,35 @@ class LocalMT:
             self.hits+=1
             self.errors=0
             return zh
-        except (OSError,HTTPException,ValueError,KeyError,TypeError,IndexError,AttributeError):
+        except TimeoutError:
+            # GPU contention is transient. Back off without blocking the CPU lane.
+            self.timeouts+=1
+            self.fallbacks+=1
+            counts["backend_timeout"]+=1
+            self.retry_at=clock()+min(16,2**min(4,self.timeouts))
+            return None
+        except (OSError,HTTPException,ValueError,KeyError,TypeError,IndexError,AttributeError) as exc:
+            counts["backend_"+type(exc).__name__]+=1
             self.errors+=1
             self.fallbacks+=1
             if self.errors>=3:
-                self.status="增强超时，已回退"
+                self.status="增强异常，已回退"
                 self.stop()
             return None
 
 
+def dialogue_risk(text):
+    """Full, short conversational clauses. Do not route numeric UI labels."""
+    return (RISK and 3<=len(text.split())<=13 and text.endswith((".","?","!"))
+            and re.fullmatch(r"[A-Za-z ,’'\-]+[.?!]",text) is not None
+            and re.match(r"^(?:i|he|she|they|we|you|a|the|it|this|that|keep|give|did|do|is|are|can|what|why)\b",text,re.I) is not None)
+
+
 def eligible(text):
+    if dialogue_risk(text):
+        return True
+    if RISK and re.fullmatch(r"[A-Za-z][a-z’']*(?: [a-zA-Z’']+){0,2}[.?!]",text):
+        return True
     return (3<=len(text.split())<=36 and len(text)<=210 and
             not re.search(r"[\[\]{}<>\d%$#:]",text) and not text.isupper() and
             text.endswith((".","!","?")) and
@@ -194,9 +240,11 @@ def suspect(source,standard):
     # Very terse renderings, added clauses and ambiguous possessives merit
     # an independent reading. No per-sentence answers.
     words=source.split()
+    if RISK and len(words)<=2:
+        return True
     han=len(re.findall("[一-鿿]",standard))
     personal_progressive=re.match(r"^(?:I|We|You|They|He|She) (?:am|is|are|was|were) \w+ing\b",source,re.I)
-    return (not personal_progressive and (han<=len(words) or ("，" in standard and "," not in source)
+    return (not personal_progressive and (dialogue_risk(source) or han<=len(words) or ("，" in standard and "," not in source)
             or bool(re.search(r"\b(?:my|your|our|his|their|its)\s+\w+",source,re.I))
             or bool(re.search(r"\b(?:is|was|are|were|be|been|'s)\s+(?:\w+ing\s+|out\b|off\b|up\b|down\b)",source,re.I))))
 

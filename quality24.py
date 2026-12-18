@@ -1,6 +1,7 @@
 """Source-aware output gate shared by models, cache and display."""
 import re
 import unicodedata
+from quality32 import RISK, anomaly, counts
 from functools import lru_cache
 
 
@@ -36,6 +37,10 @@ def clean(source,value):
         if symbol not in source:
             return None
     if re.search(r"([一-鿿]{4,12})\1\1",value):
+        return None
+    if RISK and (reason:=anomaly(source,value)):
+        counts[reason]+=1
+        counts["rejected"]+=1
         return None
     return value
 

@@ -19,6 +19,8 @@ class App:
     def __init__(self,root):
         self.root = root
         self.feed=None
+        from ev_status import CaptureStatus
+        self.ev_status=CaptureStatus()
         self.record_mode=tk.StringVar(value="只录游戏")
         self.overlay = d.Overlay()
         self.layers=Layers()
@@ -59,7 +61,7 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v3.0  ·  Steam实时翻译工具")
+        root.title("映词 v3.2  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
@@ -175,7 +177,7 @@ class App:
         if self.stats.get():
             if not self.sidebar.winfo_manager():
                 self.sidebar.pack(side="left",fill="both")
-            self.info.configure(text=self.language.message+"\n"+
+            self.info.configure(text=self.ev_status.describe(self.record_mode.get())+"\n"+self.language.message+"\n"+
                 self.timeline.report(self.pipe,self.layer_count(),time.perf_counter(),5))
         else:
             self.sidebar.pack_forget()
@@ -185,7 +187,7 @@ class App:
 
     def copy_report(self):
         self.root.clipboard_clear()
-        self.root.clipboard_append(self.timeline.report(self.pipe,self.layer_count(),time.perf_counter(),480))
+        self.root.clipboard_append(self.ev_status.describe(self.record_mode.get())+"\n"+self.timeline.report(self.pipe,self.layer_count(),time.perf_counter(),480))
         self.status("已复制状态和计数，不含截图、窗口标题或游戏文字。")
 
     def preview(self,*args):
@@ -473,6 +475,7 @@ class App:
         self.rendered=None
 
     def switch_capture(self):
+        self.ev_status.last=None
         self.pause("模式已切换，请重新开始。录入双语需 EV 录制游戏所在屏幕区域。")
         self.clear_snapshot()
         self.layers.close()
@@ -759,6 +762,8 @@ class App:
         duration=time.perf_counter()-before
         self.paint_seconds+=duration
         if last_count!=self.paint_count:
+            if hasattr(self,"ev_status"):
+                self.ev_status.inspect(self.record_mode.get(),self.layers,self.overlay)
             self.timeline.paint_ms=duration*1000
         self.live_status(now,area)
         self.inspect_live(now,area)
@@ -775,7 +780,7 @@ class App:
             if self.snapshot and time.perf_counter()>=self.snapshot_until:
                 self.clear_snapshot()
             if self.pipe.ready:
-                status="●  "+("离线引擎就绪" if backend.status=="标准离线" else backend.status)
+                status="●  "+("离线引擎就绪" if backend.status=="标准离线" else backend.label())
                 if self.ready_label["text"]!=status:
                     self.ready_label.configure(text=status)
             if not self.running or not self.pipe.ready:

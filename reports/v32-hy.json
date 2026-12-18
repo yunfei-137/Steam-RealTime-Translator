@@ -1,0 +1,1124 @@
+{
+  "rows": [
+    {
+      "source": "Can I get a refund?",
+      "duration": 0.8,
+      "grab": 0.1,
+      "read": 54.2,
+      "at": 158.3,
+      "remaining": 641.7,
+      "zh": [
+        "我可以获得退款吗？"
+      ],
+      "layers": [
+        "我可以获得退款吗？"
+      ],
+      "raw": [
+        "Can I get a refund?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 1,
+        "frame": 1,
+        "tracks": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ocr_ms": 50.2,
+        "last_model_batch_ms": 106.2,
+        "after_read_ms": 104.1,
+        "layer_ms": 1.7,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The cashier gave me the wrong change.",
+      "duration": 1.2,
+      "grab": 18.7,
+      "read": 39.9,
+      "at": 207.9,
+      "remaining": 992.1,
+      "zh": [
+        "收银员给了我错误的找零金额。"
+      ],
+      "layers": [
+        "我可以获得退款吗？",
+        "收银员给了我错误的找零金额。"
+      ],
+      "raw": [
+        "Can I get a refund?",
+        "The cashier gave me the wrong change."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 13,
+        "frame": 13,
+        "tracks": [
+          [
+            1,
+            3
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 170.3,
+        "after_read_ms": 168.0,
+        "layer_ms": 1.2,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Do you have a receipt?",
+      "duration": 0.8,
+      "grab": 32.6,
+      "read": 50.8,
+      "at": 168.8,
+      "remaining": 631.2,
+      "zh": [
+        "你还有收据吗？"
+      ],
+      "layers": [
+        "收银员给了我错误的找零金额。",
+        "你还有收据吗？"
+      ],
+      "raw": [
+        "The cashier gave me the wrong change.",
+        "Do you have a receipt?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 31,
+        "frame": 31,
+        "tracks": [
+          [
+            1,
+            4
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 117.6,
+        "after_read_ms": 118.0,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The price went up.",
+      "duration": 1.2,
+      "grab": 61.0,
+      "read": 197.1,
+      "at": 281.6,
+      "remaining": 918.4,
+      "zh": [
+        "价格上升了。"
+      ],
+      "layers": [
+        "你还有收据吗？",
+        "价格上升了。"
+      ],
+      "raw": [
+        "Do you have a receipt?",
+        "The price",
+        "The price went up."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 43,
+        "frame": 45,
+        "tracks": [
+          [
+            1,
+            6
+          ]
+        ],
+        "ocr_ms": 17.3,
+        "last_model_batch_ms": 84.7,
+        "after_read_ms": 84.5,
+        "layer_ms": 0.6,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The store closes at six.",
+      "duration": 0.8,
+      "grab": 40.4,
+      "read": 59.3,
+      "at": 196.4,
+      "remaining": 603.6,
+      "zh": [
+        "这家商店在六点关门。"
+      ],
+      "layers": [
+        "价格上升了。",
+        "这家商店在六点关门。"
+      ],
+      "raw": [
+        "The price went up.",
+        "The store closes at six."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 61,
+        "frame": 61,
+        "tracks": [
+          [
+            1,
+            7
+          ]
+        ],
+        "ocr_ms": 18.0,
+        "last_model_batch_ms": 136.8,
+        "after_read_ms": 137.1,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "This shirt is too tight.",
+      "duration": 1.2,
+      "grab": 57.5,
+      "read": 75.9,
+      "at": 193.6,
+      "remaining": 1006.4,
+      "zh": [
+        "这件衬衫太紧了。"
+      ],
+      "layers": [
+        "这家商店在六点关门。",
+        "这件衬衫太紧了。"
+      ],
+      "raw": [
+        "The store closes at six.",
+        "This shirt is too tight."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 73,
+        "frame": 73,
+        "tracks": [
+          [
+            1,
+            8
+          ]
+        ],
+        "ocr_ms": 17.9,
+        "last_model_batch_ms": 117.0,
+        "after_read_ms": 117.7,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "She paid in cash.",
+      "duration": 0.8,
+      "grab": 18.7,
+      "read": 69.8,
+      "at": 171.9,
+      "remaining": 628.1,
+      "zh": [
+        "她用现金支付了款项。"
+      ],
+      "layers": [
+        "这件衬衫太紧了。",
+        "她用现金支付了款项。"
+      ],
+      "raw": [
+        "This shirt is too tight.",
+        "She paid in cash."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 90,
+        "frame": 90,
+        "tracks": [
+          [
+            1,
+            9
+          ]
+        ],
+        "ocr_ms": 50.5,
+        "last_model_batch_ms": 101.6,
+        "after_read_ms": 102.1,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "They are sold out.",
+      "duration": 1.2,
+      "grab": 31.3,
+      "read": 65.7,
+      "at": 201.0,
+      "remaining": 999.0,
+      "zh": [
+        "所有的商品都已经售罄了。"
+      ],
+      "layers": [
+        "她用现金支付了款项。",
+        "所有的商品都已经售罄了。"
+      ],
+      "raw": [
+        "She paid in cash.",
+        "They are sold out."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 102,
+        "frame": 102,
+        "tracks": [
+          [
+            1,
+            10
+          ]
+        ],
+        "ocr_ms": 33.9,
+        "last_model_batch_ms": 134.4,
+        "after_read_ms": 135.3,
+        "layer_ms": 1.1,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Where is the fitting room?",
+      "duration": 0.8,
+      "grab": 25.1,
+      "read": 43.2,
+      "at": 246.9,
+      "remaining": 553.1,
+      "zh": [
+        "试衣间在哪儿呢？"
+      ],
+      "layers": [
+        "所有的商品都已经售罄了。",
+        "试衣间在哪儿呢？"
+      ],
+      "raw": [
+        "They are sold out.",
+        "Where is the fitting room?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 120,
+        "frame": 120,
+        "tracks": [
+          [
+            1,
+            11
+          ]
+        ],
+        "ocr_ms": 16.9,
+        "last_model_batch_ms": 203.6,
+        "after_read_ms": 203.7,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "I left my wallet at home.",
+      "duration": 1.2,
+      "grab": 21.3,
+      "read": 39.3,
+      "at": 157.4,
+      "remaining": 1042.6,
+      "zh": [
+        "我把钱包忘在家里了。"
+      ],
+      "layers": [
+        "试衣间在哪儿呢？",
+        "我把钱包忘在家里了。"
+      ],
+      "raw": [
+        "Where is the fitting room?",
+        "I left my wallet at home."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 132,
+        "frame": 132,
+        "tracks": [
+          [
+            1,
+            12
+          ]
+        ],
+        "ocr_ms": 16.9,
+        "last_model_batch_ms": 117.9,
+        "after_read_ms": 118.1,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We lost sight of the shore.",
+      "duration": 0.8,
+      "grab": 38.8,
+      "read": 56.7,
+      "at": 192.5,
+      "remaining": 607.5,
+      "zh": [
+        "我们再也看不到岸了。"
+      ],
+      "layers": [
+        "我把钱包忘在家里了。",
+        "我们再也看不到岸了。"
+      ],
+      "raw": [
+        "I left my wallet at home.",
+        "We lost sight of the shore."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 150,
+        "frame": 150,
+        "tracks": [
+          [
+            1,
+            13
+          ]
+        ],
+        "ocr_ms": 17.1,
+        "last_model_batch_ms": 135.1,
+        "after_read_ms": 135.8,
+        "layer_ms": 1.2,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The tide is coming in.",
+      "duration": 1.2,
+      "grab": 48.4,
+      "read": 67.0,
+      "at": 184.2,
+      "remaining": 1015.8,
+      "zh": [
+        "潮水正在涌来。"
+      ],
+      "layers": [
+        "我们再也看不到岸了。",
+        "潮水正在涌来。"
+      ],
+      "raw": [
+        "We lost sight of the shore.",
+        "The tide is coming in."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 162,
+        "frame": 162,
+        "tracks": [
+          [
+            1,
+            14
+          ]
+        ],
+        "ocr_ms": 17.4,
+        "last_model_batch_ms": 117.2,
+        "after_read_ms": 117.2,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "He fell overboard.",
+      "duration": 0.8,
+      "grab": 3.0,
+      "read": 21.5,
+      "at": 144.8,
+      "remaining": 655.2,
+      "zh": [
+        "他跌进了水里。"
+      ],
+      "layers": [
+        "潮水正在涌来。",
+        "他跌进了水里。"
+      ],
+      "raw": [
+        "The tide is coming in.",
+        "He fell overboard."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 179,
+        "frame": 179,
+        "tracks": [
+          [
+            1,
+            15
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 117.9,
+        "after_read_ms": 123.3,
+        "layer_ms": 6.1,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Our boat is leaking.",
+      "duration": 1.2,
+      "grab": 38.5,
+      "read": 57.4,
+      "at": 193.5,
+      "remaining": 1006.5,
+      "zh": [
+        "我们的船正在漏水。"
+      ],
+      "layers": [
+        "他跌进了水里。",
+        "我们的船正在漏水。"
+      ],
+      "raw": [
+        "He fell overboard.",
+        "Our boat is leaking."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 191,
+        "frame": 191,
+        "tracks": [
+          [
+            1,
+            16
+          ]
+        ],
+        "ocr_ms": 18.1,
+        "last_model_batch_ms": 135.6,
+        "after_read_ms": 136.1,
+        "layer_ms": 1.1,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Drop the anchor!",
+      "duration": 0.8,
+      "grab": 52.2,
+      "read": 70.2,
+      "at": 188.2,
+      "remaining": 611.8,
+      "zh": [
+        "放下锚了！"
+      ],
+      "layers": [
+        "我们的船正在漏水。",
+        "放下锚了！"
+      ],
+      "raw": [
+        "Our boat is leaking.",
+        "Drop the anchor!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 209,
+        "frame": 209,
+        "tracks": [
+          [
+            1,
+            17
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 117.8,
+        "after_read_ms": 118.0,
+        "layer_ms": 0.6,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The wind has changed.",
+      "duration": 1.2,
+      "grab": 16.2,
+      "read": 34.4,
+      "at": 136.2,
+      "remaining": 1063.8,
+      "zh": [
+        "风向已经发生了变化。"
+      ],
+      "layers": [
+        "放下锚了！",
+        "风向已经发生了变化。"
+      ],
+      "raw": [
+        "Drop the anchor!",
+        "The wind has changed."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 220,
+        "frame": 220,
+        "tracks": [
+          [
+            1,
+            18
+          ]
+        ],
+        "ocr_ms": 17.4,
+        "last_model_batch_ms": 101.6,
+        "after_read_ms": 101.8,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Can you swim?",
+      "duration": 0.8,
+      "grab": 29.5,
+      "read": 47.6,
+      "at": 166.2,
+      "remaining": 633.8,
+      "zh": [
+        "你会游泳吗？"
+      ],
+      "layers": [
+        "风向已经发生了变化。",
+        "你会游泳吗？"
+      ],
+      "raw": [
+        "The wind has changed.",
+        "Can you swim?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 238,
+        "frame": 238,
+        "tracks": [
+          [
+            1,
+            19
+          ]
+        ],
+        "ocr_ms": 17.8,
+        "last_model_batch_ms": 117.5,
+        "after_read_ms": 118.6,
+        "layer_ms": 1.2,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The captain is asleep.",
+      "duration": 1.2,
+      "grab": 61.2,
+      "read": 79.5,
+      "at": 197.6,
+      "remaining": 1002.4,
+      "zh": [
+        "船长已经睡着了。"
+      ],
+      "layers": [
+        "你会游泳吗？",
+        "船长已经睡着了。"
+      ],
+      "raw": [
+        "Can you swim?",
+        "The captain is asleep."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 250,
+        "frame": 250,
+        "tracks": [
+          [
+            1,
+            20
+          ]
+        ],
+        "ocr_ms": 17.7,
+        "last_model_batch_ms": 117.6,
+        "after_read_ms": 118.1,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "She doesn't like sailing.",
+      "duration": 0.8,
+      "grab": 23.0,
+      "read": 40.7,
+      "at": 159.6,
+      "remaining": 640.4,
+      "zh": [
+        "她不喜欢航海活动。"
+      ],
+      "layers": [
+        "船长已经睡着了。",
+        "她不喜欢航海活动。"
+      ],
+      "raw": [
+        "The captain is asleep.",
+        "She doesn't like sailing."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 267,
+        "frame": 267,
+        "tracks": [
+          [
+            1,
+            21
+          ]
+        ],
+        "ocr_ms": 17.2,
+        "last_model_batch_ms": 118.2,
+        "after_read_ms": 118.9,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "They made it back to port.",
+      "duration": 1.2,
+      "grab": 50.3,
+      "read": 202.6,
+      "at": 338.0,
+      "remaining": 862.0,
+      "zh": [
+        "他们成功返回了港口。"
+      ],
+      "layers": [
+        "她不喜欢航海活动。",
+        "他们回来了",
+        "他们成功返回了港口。"
+      ],
+      "raw": [
+        "She doesn't like sailing.",
+        "They made it back",
+        "They made it back to port."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 279,
+        "frame": 281,
+        "tracks": [
+          [
+            1,
+            23
+          ]
+        ],
+        "ocr_ms": 17.8,
+        "last_model_batch_ms": 134.9,
+        "after_read_ms": 135.4,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "There's a storm coming.",
+      "duration": 0.8,
+      "grab": 62.6,
+      "read": 80.4,
+      "at": 181.7,
+      "remaining": 618.3,
+      "zh": [
+        "暴风雨来袭。"
+      ],
+      "layers": [
+        "他们成功返回了港口。",
+        "暴风雨来袭。"
+      ],
+      "raw": [
+        "They made it back to port.",
+        "There's a storm coming."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 297,
+        "frame": 297,
+        "tracks": [
+          [
+            1,
+            24
+          ]
+        ],
+        "ocr_ms": 17.0,
+        "last_model_batch_ms": 100.9,
+        "after_read_ms": 101.3,
+        "layer_ms": 1.1,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "It stopped raining.",
+      "duration": 1.2,
+      "grab": 2.5,
+      "read": 20.4,
+      "at": 137.2,
+      "remaining": 1062.8,
+      "zh": [
+        "雨已经停了。"
+      ],
+      "layers": [
+        "暴风雨来袭。",
+        "雨已经停了。"
+      ],
+      "raw": [
+        "There's a storm coming.",
+        "It stopped raining."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 308,
+        "frame": 308,
+        "tracks": [
+          [
+            1,
+            25
+          ]
+        ],
+        "ocr_ms": 17.2,
+        "last_model_batch_ms": 116.6,
+        "after_read_ms": 116.8,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "The snow is melting.",
+      "duration": 0.8,
+      "grab": 17.1,
+      "read": 35.1,
+      "at": 152.5,
+      "remaining": 647.5,
+      "zh": [
+        "雪正在融化。"
+      ],
+      "layers": [
+        "雨已经停了。",
+        "雪正在融化。"
+      ],
+      "raw": [
+        "It stopped raining.",
+        "The snow is melting."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 326,
+        "frame": 326,
+        "tracks": [
+          [
+            1,
+            26
+          ]
+        ],
+        "ocr_ms": 17.2,
+        "last_model_batch_ms": 117.4,
+        "after_read_ms": 117.4,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "The lake froze last night.",
+      "duration": 1.2,
+      "grab": 41.9,
+      "read": 59.7,
+      "at": 161.6,
+      "remaining": 1038.4,
+      "zh": [
+        "昨晚湖冻僵了。"
+      ],
+      "layers": [
+        "雪正在融化。",
+        "昨晚湖冻僵了。"
+      ],
+      "raw": [
+        "The snow is melting.",
+        "The lake froze last night."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 338,
+        "frame": 338,
+        "tracks": [
+          [
+            1,
+            27
+          ],
+          [
+            10,
+            2
+          ]
+        ],
+        "ocr_ms": 17.0,
+        "last_model_batch_ms": 101.7,
+        "after_read_ms": 101.9,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Take your umbrella.",
+      "duration": 0.8,
+      "grab": 43.0,
+      "read": 61.7,
+      "at": 196.9,
+      "remaining": 603.1,
+      "zh": [
+        "拿起你的伞。"
+      ],
+      "layers": [
+        "昨晚湖冻僵了。",
+        "拿起你的伞。"
+      ],
+      "raw": [
+        "The lake froze last night.",
+        "Take your umbrella."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 356,
+        "frame": 356,
+        "tracks": [
+          [
+            1,
+            28
+          ]
+        ],
+        "ocr_ms": 18.0,
+        "last_model_batch_ms": 134.8,
+        "after_read_ms": 135.2,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "It might clear up soon.",
+      "duration": 1.2,
+      "grab": 56.0,
+      "read": 74.3,
+      "at": 175.0,
+      "remaining": 1025.0,
+      "zh": [
+        "天气可能很快就会好转了。"
+      ],
+      "layers": [
+        "拿起你的伞。",
+        "天气可能很快就会好转了。"
+      ],
+      "raw": [
+        "Take your umbrella.",
+        "It might clear up soon."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 368,
+        "frame": 368,
+        "tracks": [
+          [
+            1,
+            29
+          ]
+        ],
+        "ocr_ms": 17.7,
+        "last_model_batch_ms": 100.2,
+        "after_read_ms": 100.7,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "We got caught in the rain.",
+      "duration": 0.8,
+      "grab": 65.4,
+      "read": 84.3,
+      "at": 221.0,
+      "remaining": 579.0,
+      "zh": [
+        "我们被困在了雨中。"
+      ],
+      "layers": [
+        "天气可能很快就会好转了。",
+        "我们被困在了雨中。"
+      ],
+      "raw": [
+        "It might clear up soon.",
+        "We got caught in the rain."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 386,
+        "frame": 386,
+        "tracks": [
+          [
+            1,
+            30
+          ]
+        ],
+        "ocr_ms": 18.3,
+        "last_model_batch_ms": 136.5,
+        "after_read_ms": 136.7,
+        "layer_ms": 0.6,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "The weather is getting worse.",
+      "duration": 1.2,
+      "grab": 15.9,
+      "read": 218.9,
+      "at": 321.6,
+      "remaining": 878.4,
+      "zh": [
+        "天气越来越糟糕了。"
+      ],
+      "layers": [
+        "我们被困在了雨中。",
+        "天气是这样的",
+        "天气越来越糟糕了。"
+      ],
+      "raw": [
+        "We got caught in the rain.",
+        "The weather is",
+        "The weather is getting worse."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 397,
+        "frame": 400,
+        "tracks": [
+          [
+            1,
+            32
+          ]
+        ],
+        "ocr_ms": 17.2,
+        "last_model_batch_ms": 102.1,
+        "after_read_ms": 102.7,
+        "layer_ms": 1.1,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "I can't see through the fog.",
+      "duration": 0.8,
+      "grab": 12.5,
+      "read": 30.7,
+      "at": 167.0,
+      "remaining": 633.0,
+      "zh": [
+        "我无法看清眼前的迷雾。"
+      ],
+      "layers": [
+        "天气越来越糟糕了。",
+        "我无法看清眼前的迷雾。"
+      ],
+      "raw": [
+        "The weather is getting worse.",
+        "I can't see through the fog."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 415,
+        "frame": 415,
+        "tracks": [
+          [
+            1,
+            33
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 135.7,
+        "after_read_ms": 136.3,
+        "layer_ms": 1.1,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "The wind blew the roof off.",
+      "duration": 1.2,
+      "grab": 27.1,
+      "read": 45.8,
+      "at": 197.4,
+      "remaining": 1002.6,
+      "zh": [
+        "被风吹倒了屋顶。"
+      ],
+      "layers": [
+        "我无法看清眼前的迷雾。",
+        "被风吹倒了屋顶。"
+      ],
+      "raw": [
+        "I can't see through the fog.",
+        "The wind blew the roof off."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 427,
+        "frame": 427,
+        "tracks": [
+          [
+            1,
+            34
+          ]
+        ],
+        "ocr_ms": 17.9,
+        "last_model_batch_ms": 151.3,
+        "after_read_ms": 151.6,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 4
+      }
+    }
+  ],
+  "enhanced": 25,
+  "late": 4,
+  "fallback": 0
+}

@@ -1,0 +1,425 @@
+{
+  "rows": [
+    {
+      "first": "Look up.",
+      "second": "A wire is dangling from the ceiling.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          2,
+          []
+        ],
+        [
+          65,
+          [
+            [
+              "Look up.",
+              "抬头看。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1205,
+          []
+        ],
+        [
+          1453,
+          [
+            [
+              "A wire is dangling from the ceiling.",
+              "铁丝网从天花板上拉起。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "It's raining.",
+      "second": "We can take shelter under the stairs.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          345,
+          [
+            [
+              "It's raining.",
+              "相去相去来来来来去来去来来去去去去来去去来来。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1208,
+          []
+        ],
+        [
+          1428,
+          [
+            [
+              "We can take shelter under the stairs.",
+              "我们可以躲在楼梯下。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Be careful.",
+      "second": "Did she go back to the clinic?",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          58,
+          [
+            [
+              "Be careful.",
+              "小心点。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          457,
+          [
+            [
+              "Be careful.",
+              "小心点。",
+              85,
+              556
+            ],
+            [
+              "Did",
+              "已经",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          485,
+          [
+            [
+              "Be careful.",
+              "小心点。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1209,
+          []
+        ],
+        [
+          1419,
+          [
+            [
+              "Did she go back to the clinic?",
+              "她回诊所了吗？",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Hold on.",
+      "second": "He hid the money inside a blue bag.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          67,
+          [
+            [
+              "Hold on.",
+              "坚持住。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1206,
+          []
+        ],
+        [
+          1475,
+          [
+            [
+              "He hid the money inside a blue bag.",
+              "他把钱藏在一个蓝色袋子里。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "I'm sorry.",
+      "second": "The weather took a turn for the worse.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          57,
+          [
+            [
+              "I'm sorry.",
+              "对不起。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1321,
+          []
+        ],
+        [
+          1560,
+          [
+            [
+              "The weather took a turn for the worse.",
+              "天气越来越糟了。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Hurry up!",
+      "second": "We should stop before the sun sets.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          78,
+          [
+            [
+              "Hurry up!",
+              "快点！",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1090,
+          []
+        ],
+        [
+          1338,
+          [
+            [
+              "We should stop before the sun sets.",
+              "我们应该在太阳落下前停下来。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Get ready.",
+      "second": "They are hiding behind a wall.",
+      "full_ms": 1200,
+      "exit_ms": 2040,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          68,
+          [
+            [
+              "Get ready.",
+              "准备好。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1087,
+          []
+        ],
+        [
+          1317,
+          [
+            [
+              "They are hiding behind a wall.",
+              "他们躲在一堵墙后。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "It's fine.",
+      "second": "We have been waiting for a doctor.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "It's fine.",
+              "没关系。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1205,
+          []
+        ],
+        [
+          1415,
+          [
+            [
+              "We have been waiting for a doctor.",
+              "我们一直在等医生。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Tell me.",
+      "second": "Can you see anyone near the gate?",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          58,
+          [
+            [
+              "Tell me.",
+              "告诉我。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1206,
+          []
+        ],
+        [
+          1464,
+          [
+            [
+              "Can you see anyone near the gate?",
+              "你能看见有人靠近大门吗？",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Keep moving.",
+      "second": "There is a shortcut through the woods.",
+      "full_ms": 1320,
+      "exit_ms": 2160,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          78,
+          [
+            [
+              "Keep moving.",
+              "继续走。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1205,
+          []
+        ],
+        [
+          1444,
+          [
+            [
+              "There is a shortcut through the woods.",
+              "树林里有一条捷径。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "enhanced": 0,
+  "late": 0,
+  "fallback": 0
+}

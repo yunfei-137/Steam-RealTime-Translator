@@ -198,7 +198,8 @@ def replay():
         hot=[]
         for n,row in enumerate(rows):
             s=row["source"]
-            if s not in p.cache or row["at"] is None or n in (7,23):
+            cached=s in p.cache or any(isinstance(key,tuple) and len(key)>2 and key[2]==s for key in p.cache)
+            if not cached or row["at"] is None or n in (7,23):
                 continue
             p.reset()
             t0=clock()

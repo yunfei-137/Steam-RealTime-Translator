@@ -1,0 +1,1129 @@
+{
+  "rows": [
+    {
+      "source": "The path is covered in mud.",
+      "duration": 0.8,
+      "grab": 0.1,
+      "read": 57.3,
+      "at": 195.6,
+      "remaining": 604.4,
+      "zh": [
+        "道以泥为所覆。"
+      ],
+      "layers": [
+        "道以泥为所覆。"
+      ],
+      "raw": [
+        "The path is covered in mud."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 1,
+        "frame": 1,
+        "tracks": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ocr_ms": 50.8,
+        "last_model_batch_ms": 142.9,
+        "after_read_ms": 138.3,
+        "layer_ms": 1.6,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Someone has been here before.",
+      "duration": 1.2,
+      "grab": 23.8,
+      "read": 42.8,
+      "at": 128.1,
+      "remaining": 1071.9,
+      "zh": [
+        "有人来过这里。"
+      ],
+      "layers": [
+        "道以泥为所覆。",
+        "有人来过这里。"
+      ],
+      "raw": [
+        "The path is covered in mud.",
+        "Someone has been here before."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 13,
+        "frame": 13,
+        "tracks": [
+          [
+            1,
+            3
+          ]
+        ],
+        "ocr_ms": 17.7,
+        "last_model_batch_ms": 85.6,
+        "after_read_ms": 85.3,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "You should stay close to me.",
+      "duration": 0.8,
+      "grab": 16.8,
+      "read": 34.9,
+      "at": 120.1,
+      "remaining": 679.9,
+      "zh": [
+        "你应该跟我保持距离。"
+      ],
+      "layers": [
+        "有人来过这里。",
+        "你应该跟我保持距离。"
+      ],
+      "raw": [
+        "Someone has been here before.",
+        "You should stay close to me."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 31,
+        "frame": 31,
+        "tracks": [
+          [
+            1,
+            4
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 84.5,
+        "after_read_ms": 85.2,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We can't cross the bridge.",
+      "duration": 1.2,
+      "grab": 13.5,
+      "read": 199.8,
+      "at": 335.7,
+      "remaining": 864.3,
+      "zh": [
+        "我们不能过桥。"
+      ],
+      "layers": [
+        "你应该跟我保持距离。",
+        "我们无法跨越",
+        "我们不能过桥。"
+      ],
+      "raw": [
+        "You should stay close to me.",
+        "We can't cross",
+        "We can't cross the bridge."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 43,
+        "frame": 45,
+        "tracks": [
+          [
+            1,
+            6
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 135.9,
+        "after_read_ms": 135.9,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Is that your backpack?",
+      "duration": 0.8,
+      "grab": 59.3,
+      "read": 77.7,
+      "at": 178.8,
+      "remaining": 621.2,
+      "zh": [
+        "那是你的背包吗？"
+      ],
+      "layers": [
+        "我们不能过桥。",
+        "那是你的背包吗？"
+      ],
+      "raw": [
+        "We can't cross the bridge.",
+        "Is that your backpack?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 61,
+        "frame": 61,
+        "tracks": [
+          [
+            1,
+            7
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 101.1,
+        "after_read_ms": 101.1,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "She was trying to help.",
+      "duration": 1.2,
+      "grab": 6.9,
+      "read": 24.9,
+      "at": 93.3,
+      "remaining": 1106.7,
+      "zh": [
+        "她试图帮助。"
+      ],
+      "layers": [
+        "那是你的背包吗？",
+        "她试图帮助。"
+      ],
+      "raw": [
+        "Is that your backpack?",
+        "She was trying to help."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 72,
+        "frame": 72,
+        "tracks": [
+          [
+            1,
+            8
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 67.9,
+        "after_read_ms": 68.4,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Don't leave the gate open.",
+      "duration": 0.8,
+      "grab": 14.7,
+      "read": 32.7,
+      "at": 118.1,
+      "remaining": 681.9,
+      "zh": [
+        "不要让大门打开。"
+      ],
+      "layers": [
+        "她试图帮助。",
+        "不要让大门打开。"
+      ],
+      "raw": [
+        "She was trying to help.",
+        "Don't leave the gate open."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 90,
+        "frame": 90,
+        "tracks": [
+          [
+            1,
+            9
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 85.0,
+        "after_read_ms": 85.4,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "They were right behind us.",
+      "duration": 1.2,
+      "grab": 11.3,
+      "read": 29.1,
+      "at": 113.8,
+      "remaining": 1086.2,
+      "zh": [
+        "他们就在我们后面。"
+      ],
+      "layers": [
+        "不要让大门打开。",
+        "他们就在我们后面。"
+      ],
+      "raw": [
+        "Don't leave the gate open.",
+        "They were right behind us."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 102,
+        "frame": 102,
+        "tracks": [
+          [
+            1,
+            10
+          ]
+        ],
+        "ocr_ms": 17.4,
+        "last_model_batch_ms": 84.1,
+        "after_read_ms": 84.7,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "I heard a noise upstairs.",
+      "duration": 0.8,
+      "grab": 2.0,
+      "read": 19.5,
+      "at": 170.4,
+      "remaining": 629.6,
+      "zh": [
+        "我听到楼上有声音。"
+      ],
+      "layers": [
+        "他们就在我们后面。",
+        "我听到楼上有声音。"
+      ],
+      "raw": [
+        "They were right behind us.",
+        "I heard a noise upstairs."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 120,
+        "frame": 120,
+        "tracks": [
+          [
+            1,
+            11
+          ]
+        ],
+        "ocr_ms": 16.7,
+        "last_model_batch_ms": 150.3,
+        "after_read_ms": 150.9,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Can you keep a secret?",
+      "duration": 1.2,
+      "grab": 10.4,
+      "read": 28.3,
+      "at": 112.3,
+      "remaining": 1087.7,
+      "zh": [
+        "你能保守秘密吗？"
+      ],
+      "layers": [
+        "我听到楼上有声音。",
+        "你能保守秘密吗？"
+      ],
+      "raw": [
+        "I heard a noise upstairs.",
+        "Can you keep a secret?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 132,
+        "frame": 132,
+        "tracks": [
+          [
+            1,
+            12
+          ]
+        ],
+        "ocr_ms": 17.1,
+        "last_model_batch_ms": 83.6,
+        "after_read_ms": 84.0,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "It wasn't his fault.",
+      "duration": 0.8,
+      "grab": 60.8,
+      "read": 78.4,
+      "at": 145.8,
+      "remaining": 654.2,
+      "zh": [
+        "这不是他的错。"
+      ],
+      "layers": [
+        "你能保守秘密吗？",
+        "这不是他的错。"
+      ],
+      "raw": [
+        "Can you keep a secret?",
+        "It wasn't his fault."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 151,
+        "frame": 151,
+        "tracks": [
+          [
+            1,
+            13
+          ]
+        ],
+        "ocr_ms": 16.9,
+        "last_model_batch_ms": 67.1,
+        "after_read_ms": 67.4,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Nobody told me about this.",
+      "duration": 1.2,
+      "grab": 2.4,
+      "read": 20.0,
+      "at": 88.3,
+      "remaining": 1111.7,
+      "zh": [
+        "没有人告诉我这件事。"
+      ],
+      "layers": [
+        "这不是他的错。",
+        "没有人告诉我这件事。"
+      ],
+      "raw": [
+        "It wasn't his fault.",
+        "Nobody told me about this."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 162,
+        "frame": 162,
+        "tracks": [
+          [
+            1,
+            14
+          ]
+        ],
+        "ocr_ms": 17.0,
+        "last_model_batch_ms": 67.8,
+        "after_read_ms": 68.3,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "He doesn't know where she went.",
+      "duration": 0.8,
+      "grab": 3.2,
+      "read": 21.3,
+      "at": 190.4,
+      "remaining": 609.6,
+      "zh": [
+        "他不知道她去了哪里。"
+      ],
+      "layers": [
+        "没有人告诉我这件事。",
+        "他不知道她去了哪里。"
+      ],
+      "raw": [
+        "Nobody told me about this.",
+        "He doesn't know where she went."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 180,
+        "frame": 180,
+        "tracks": [
+          [
+            1,
+            15
+          ]
+        ],
+        "ocr_ms": 17.4,
+        "last_model_batch_ms": 168.8,
+        "after_read_ms": 169.1,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "I've got a bad feeling about this.",
+      "duration": 1.2,
+      "grab": 18.5,
+      "read": 35.9,
+      "at": 137.4,
+      "remaining": 1062.6,
+      "zh": [
+        "我有一个不好的预感。"
+      ],
+      "layers": [
+        "他不知道她去了哪里。",
+        "我有一个不好的预感。"
+      ],
+      "raw": [
+        "He doesn't know where she went.",
+        "I've got a bad feeling about this."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 192,
+        "frame": 192,
+        "tracks": [
+          [
+            1,
+            16
+          ]
+        ],
+        "ocr_ms": 16.9,
+        "last_model_batch_ms": 100.9,
+        "after_read_ms": 101.5,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "I thought you were dead.",
+      "duration": 0.8,
+      "grab": 27.2,
+      "read": 45.5,
+      "at": 95.8,
+      "remaining": 704.2,
+      "zh": [
+        "我以为你死了。"
+      ],
+      "layers": [
+        "我有一个不好的预感。",
+        "我以为你死了。"
+      ],
+      "raw": [
+        "I've got a bad feeling about this.",
+        "I thought you were dead."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 210,
+        "frame": 210,
+        "tracks": [
+          [
+            1,
+            17
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 50.3,
+        "after_read_ms": 50.3,
+        "layer_ms": 0.6,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We need to stick together.",
+      "duration": 1.2,
+      "grab": 55.5,
+      "read": 73.7,
+      "at": 142.1,
+      "remaining": 1057.9,
+      "zh": [
+        "我们需要团结在一起。"
+      ],
+      "layers": [
+        "我以为你死了。",
+        "我们需要团结在一起。"
+      ],
+      "raw": [
+        "I thought you were dead.",
+        "We need to stick together."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 222,
+        "frame": 222,
+        "tracks": [
+          [
+            1,
+            18
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 67.7,
+        "after_read_ms": 68.4,
+        "layer_ms": 1.1,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "How much food is left?",
+      "duration": 0.8,
+      "grab": 64.3,
+      "read": 98.8,
+      "at": 184.2,
+      "remaining": 615.8,
+      "zh": [
+        "还剩多少食物？"
+      ],
+      "layers": [
+        "我们需要团结在一起。",
+        "还剩多少食物？"
+      ],
+      "raw": [
+        "We need to stick together.",
+        "How much food is left?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 240,
+        "frame": 240,
+        "tracks": [
+          [
+            1,
+            19
+          ]
+        ],
+        "ocr_ms": 34.0,
+        "last_model_batch_ms": 84.7,
+        "after_read_ms": 85.4,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "I don't trust that man.",
+      "duration": 1.2,
+      "grab": 12.2,
+      "read": 30.3,
+      "at": 165.6,
+      "remaining": 1034.4,
+      "zh": [
+        "我不相信那个男人。"
+      ],
+      "layers": [
+        "还剩多少食物？",
+        "我不相信那个男人。"
+      ],
+      "raw": [
+        "How much food is left?",
+        "I don't trust that man."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 251,
+        "frame": 251,
+        "tracks": [
+          [
+            1,
+            20
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 135.1,
+        "after_read_ms": 135.3,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The little girl is scared.",
+      "duration": 0.8,
+      "grab": 21.4,
+      "read": 39.2,
+      "at": 106.8,
+      "remaining": 693.2,
+      "zh": [
+        "这小女孩很害怕。"
+      ],
+      "layers": [
+        "我不相信那个男人。",
+        "这小女孩很害怕。"
+      ],
+      "raw": [
+        "I don't trust that man.",
+        "The little girl is scared."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 269,
+        "frame": 269,
+        "tracks": [
+          [
+            1,
+            21
+          ]
+        ],
+        "ocr_ms": 17.4,
+        "last_model_batch_ms": 67.1,
+        "after_read_ms": 67.6,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "She never came back.",
+      "duration": 1.2,
+      "grab": 30.7,
+      "read": 215.8,
+      "at": 300.8,
+      "remaining": 899.2,
+      "zh": [
+        "她再也没有回来过。"
+      ],
+      "layers": [
+        "这小女孩很害怕。",
+        "她从不",
+        "她再也没有回来过。"
+      ],
+      "raw": [
+        "The little girl is scared.",
+        "She never",
+        "She never came back."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 281,
+        "frame": 283,
+        "tracks": [
+          [
+            1,
+            23
+          ]
+        ],
+        "ocr_ms": 34.5,
+        "last_model_batch_ms": 84.4,
+        "after_read_ms": 85.0,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Where did you put the batteries?",
+      "duration": 0.8,
+      "grab": 55.9,
+      "read": 74.0,
+      "at": 175.5,
+      "remaining": 624.5,
+      "zh": [
+        "你把电池放哪儿了？"
+      ],
+      "layers": [
+        "她再也没有回来过。",
+        "你把电池放哪儿了？"
+      ],
+      "raw": [
+        "She never came back.",
+        "Where did you put the batteries?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 299,
+        "frame": 299,
+        "tracks": [
+          [
+            1,
+            24
+          ]
+        ],
+        "ocr_ms": 17.2,
+        "last_model_batch_ms": 101.2,
+        "after_read_ms": 101.5,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "The truck won't start.",
+      "duration": 1.2,
+      "grab": 61.5,
+      "read": 79.1,
+      "at": 179.4,
+      "remaining": 1020.6,
+      "zh": [
+        "卡车不会开动的。"
+      ],
+      "layers": [
+        "你把电池放哪儿了？",
+        "卡车不会开动的。"
+      ],
+      "raw": [
+        "Where did you put the batteries?",
+        "The truck won't start."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 311,
+        "frame": 311,
+        "tracks": [
+          [
+            1,
+            25
+          ]
+        ],
+        "ocr_ms": 17.0,
+        "last_model_batch_ms": 99.9,
+        "after_read_ms": 100.3,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "We ran out of water.",
+      "duration": 0.8,
+      "grab": 59.8,
+      "read": 77.6,
+      "at": 161.8,
+      "remaining": 638.2,
+      "zh": [
+        "我们没水了。"
+      ],
+      "layers": [
+        "卡车不会开动的。",
+        "我们没水了。"
+      ],
+      "raw": [
+        "The truck won't start.",
+        "We ran out of water."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 329,
+        "frame": 329,
+        "tracks": [
+          [
+            1,
+            26
+          ]
+        ],
+        "ocr_ms": 17.1,
+        "last_model_batch_ms": 84.1,
+        "after_read_ms": 84.2,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "There's a hole in the fence.",
+      "duration": 1.2,
+      "grab": 50.1,
+      "read": 84.4,
+      "at": 202.4,
+      "remaining": 997.6,
+      "zh": [
+        "栅栏上的一个洞。",
+        "这儿栅栏上的一个洞。"
+      ],
+      "layers": [
+        "我们没水了。",
+        "栅栏上的一个洞。",
+        "栅栏上的一个洞。 | 这儿"
+      ],
+      "raw": [
+        "We ran out of water.",
+        "There's a hole in the fence."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 341,
+        "frame": 341,
+        "tracks": [
+          [
+            1,
+            27
+          ],
+          [
+            10,
+            2
+          ]
+        ],
+        "ocr_ms": 33.5,
+        "last_model_batch_ms": 117.8,
+        "after_read_ms": 118.0,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Keep your hands where I can see them.",
+      "duration": 0.8,
+      "grab": 38.5,
+      "read": 56.5,
+      "at": 159.0,
+      "remaining": 641.0,
+      "zh": [
+        "把手放在我能看到的地方。"
+      ],
+      "layers": [
+        "栅栏上的一个洞。 | 这儿",
+        "这儿",
+        "把手放在我能看到的地方。 | 这儿",
+        "把手放在我能看到的地方。"
+      ],
+      "raw": [
+        "There's a hole in the fence.",
+        "Keep your hands where I can see them."
+      ],
+      "old_after_read": 10,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 359,
+        "frame": 359,
+        "tracks": [
+          [
+            1,
+            28
+          ]
+        ],
+        "ocr_ms": 17.4,
+        "last_model_batch_ms": 101.7,
+        "after_read_ms": 102.5,
+        "layer_ms": 1.3,
+        "direct": 0,
+        "hits": 4
+      },
+      "old_last_ms": 257.7
+    },
+    {
+      "source": "They're getting closer.",
+      "duration": 1.2,
+      "grab": 51.2,
+      "read": 69.2,
+      "at": 154.1,
+      "remaining": 1045.9,
+      "zh": [
+        "他们越来越近了。"
+      ],
+      "layers": [
+        "把手放在我能看到的地方。",
+        "他们越来越近了。"
+      ],
+      "raw": [
+        "Keep your hands where I can see them.",
+        "They're getting closer."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 371,
+        "frame": 371,
+        "tracks": [
+          [
+            1,
+            29
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 84.4,
+        "after_read_ms": 84.9,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Did anyone get hurt?",
+      "duration": 0.8,
+      "grab": 40.4,
+      "read": 58.3,
+      "at": 126.4,
+      "remaining": 673.6,
+      "zh": [
+        "有人受伤吗？"
+      ],
+      "layers": [
+        "他们越来越近了。",
+        "有人受伤吗？"
+      ],
+      "raw": [
+        "They're getting closer.",
+        "Did anyone get hurt?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 389,
+        "frame": 389,
+        "tracks": [
+          [
+            1,
+            30
+          ]
+        ],
+        "ocr_ms": 17.4,
+        "last_model_batch_ms": 67.8,
+        "after_read_ms": 68.1,
+        "layer_ms": 0.6,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Get away from the door!",
+      "duration": 1.2,
+      "grab": 51.8,
+      "read": 188.2,
+      "at": 272.6,
+      "remaining": 927.4,
+      "zh": [
+        "离门远点！"
+      ],
+      "layers": [
+        "有人受伤吗？",
+        "离门远点！"
+      ],
+      "raw": [
+        "Did anyone get hurt?",
+        "Get away from",
+        "Get away from the door!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 401,
+        "frame": 403,
+        "tracks": [
+          [
+            1,
+            32
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 84.1,
+        "after_read_ms": 84.4,
+        "layer_ms": 0.6,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "We're not safe here.",
+      "duration": 0.8,
+      "grab": 28.5,
+      "read": 46.2,
+      "at": 114.4,
+      "remaining": 685.6,
+      "zh": [
+        "我们在这里不安全。"
+      ],
+      "layers": [
+        "离门远点！",
+        "我们在这里不安全。"
+      ],
+      "raw": [
+        "Get away from the door!",
+        "We're not safe here."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 419,
+        "frame": 419,
+        "tracks": [
+          [
+            1,
+            33
+          ]
+        ],
+        "ocr_ms": 17.2,
+        "last_model_batch_ms": 67.3,
+        "after_read_ms": 68.2,
+        "layer_ms": 1.2,
+        "direct": 0,
+        "hits": 4
+      }
+    },
+    {
+      "source": "I'll meet you outside.",
+      "duration": 1.2,
+      "grab": 38.9,
+      "read": 57.1,
+      "at": 141.2,
+      "remaining": 1058.8,
+      "zh": [
+        "外面见。"
+      ],
+      "layers": [
+        "我们在这里不安全。",
+        "外面见。"
+      ],
+      "raw": [
+        "We're not safe here.",
+        "I'll meet you outside."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 431,
+        "frame": 431,
+        "tracks": [
+          [
+            1,
+            34
+          ]
+        ],
+        "ocr_ms": 17.8,
+        "last_model_batch_ms": 83.9,
+        "after_read_ms": 84.1,
+        "layer_ms": 0.4,
+        "direct": 0,
+        "hits": 4
+      }
+    }
+  ],
+  "enhanced": 0,
+  "late": 4,
+  "fallback": 4
+}

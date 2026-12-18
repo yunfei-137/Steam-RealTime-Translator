@@ -6,6 +6,7 @@ import tkinter as tk
 from functools import lru_cache
 import desktop as d
 from continuity import enabled
+from quality32 import FLOW
 
 
 def intersects(a,b):
@@ -127,7 +128,10 @@ def arrange(items,reserved,size,px,alpha,previous=None):
             below=b+8
             above=t-8-img.height
             reserve=max(28,round(1.25*(b-t)))+round(1.45*px)
-            if below+img.height+reserve<h:
+            # Keep the anchor above a low paragraph if three rows would flip it.
+            if FLOW and below+img.height+max(reserve,round(2.6*(b-t)+2.9*px))>=h:
+                places=[above,below]
+            elif below+img.height+reserve<h:
                 places=[below+reserve-round(1.45*px),below,above]
             else:
                 places=[above,below]

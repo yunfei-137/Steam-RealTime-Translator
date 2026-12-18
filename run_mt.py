@@ -6,7 +6,7 @@ import runpy,sys
 
 if __name__=="__main__":
     try:
-        if len(sys.argv)>1 and sys.argv[1] in ("bench_v23.py","bench_v21.py","bench_v22.py"):
+        if len(sys.argv)>1 and sys.argv[1] in ("bench_v23.py","bench_v21.py","bench_v22.py","bench32.py","probe32.py"):
             backend.start()
             if backend.status!="混元对白":
                 raise SystemExit(backend.status)

@@ -1,0 +1,187 @@
+{
+  "rows": [
+    [
+      "Poor little dog.",
+      "可怜的小狗可怜的狗可怜的小犬可怜的狗小狗小狗。",
+      199.97
+    ],
+    [
+      "My goodness!",
+      "天呐！",
+      39.98
+    ],
+    [
+      "Oh!",
+      "瓳！",
+      85.98
+    ],
+    [
+      "You got it!",
+      "没问题！",
+      40.34
+    ],
+    [
+      "Fine.",
+      "精细。",
+      45.78
+    ],
+    [
+      "Lucky boy!",
+      "幸运的孩子！",
+      55.75
+    ],
+    [
+      "It didn't work!",
+      "没用的！",
+      45.84
+    ],
+    [
+      "That won't work.",
+      "这行不通。",
+      56.19
+    ],
+    [
+      "Is everyone 0k?",
+      "大家都是0克吗？",
+      83.58
+    ],
+    [
+      "Locked gates",
+      "已锁定的门",
+      56.78
+    ],
+    [
+      "Boarded-up doors",
+      "登机门",
+      47.15
+    ],
+    [
+      "She runs the show.",
+      "她管理着节目。",
+      57.58
+    ],
+    [
+      "The crane is broken.",
+      "起鹤已断。",
+      65.57
+    ],
+    [
+      "The cable is broken.",
+      "缆已断。",
+      54.81
+    ],
+    [
+      "A wire is dangling from the ceiling.",
+      "铁丝网从天花板上拉起。",
+      120.38
+    ],
+    [
+      "I didn't take the key.",
+      "钥匙不是我拿的。",
+      59.75
+    ],
+    [
+      "She didn't take it.",
+      "她没有接受。",
+      46.69
+    ],
+    [
+      "Are they all right?",
+      "他们没事吧？",
+      37.04
+    ],
+    [
+      "He left us behind.",
+      "他抛弃了我们。",
+      55.49
+    ],
+    [
+      "I never saw him again.",
+      "我从来没有见过他了。",
+      65.1
+    ],
+    [
+      "She is on watch.",
+      "她被监视着。",
+      60.28
+    ],
+    [
+      "Get down!",
+      "下来！",
+      82.27
+    ],
+    [
+      "You saved my life.",
+      "你救了我一命你救了我的命。",
+      176.01
+    ],
+    [
+      "Did he make it?",
+      "他成功了吗？",
+      47.23
+    ],
+    [
+      "Keep an eye on them.",
+      "看着他们。",
+      49.8
+    ],
+    [
+      "They've been running the show.",
+      "他们一直在主持这个节目。",
+      56.33
+    ],
+    [
+      "I am in charge.",
+      "我负责。",
+      49.85
+    ],
+    [
+      "We should stop before the sun sets.",
+      "我们应该在太阳落下前停下来。",
+      96.8
+    ],
+    [
+      "He's helping us.",
+      "他在帮我们。",
+      57.03
+    ],
+    [
+      "What a mess!",
+      "乱七八糟！",
+      79.21
+    ]
+  ],
+  "rejected": 0,
+  "preserved": 9,
+  "duplicate": 2,
+  "independent": 2,
+  "premature": true,
+  "anchor": [
+    [
+      0,
+      90,
+      565,
+      54,
+      "below"
+    ],
+    [
+      1,
+      90,
+      565,
+      54,
+      "below"
+    ],
+    [
+      2,
+      90,
+      423,
+      54,
+      "above"
+    ]
+  ],
+  "joined": 8,
+  "false_join": 2,
+  "enhanced": 0,
+  "late": 0,
+  "fallbacks": 0
+}

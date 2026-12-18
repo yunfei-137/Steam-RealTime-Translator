@@ -1,0 +1,187 @@
+{
+  "rows": [
+    [
+      "Poor little dog.",
+      "可怜的小狗。",
+      2.06
+    ],
+    [
+      "My goodness!",
+      "天哪！",
+      0.11
+    ],
+    [
+      "Oh!",
+      "哦！",
+      0.02
+    ],
+    [
+      "You got it!",
+      "没问题！",
+      49.91
+    ],
+    [
+      "Fine.",
+      "好吧。",
+      0.03
+    ],
+    [
+      "Lucky boy!",
+      "幸运的男孩！",
+      0.03
+    ],
+    [
+      "It didn't work!",
+      "没奏效！",
+      0.03
+    ],
+    [
+      "That won't work.",
+      "行不通。",
+      0.03
+    ],
+    [
+      "Is everyone 0k?",
+      "大家都还好吗？",
+      39.5
+    ],
+    [
+      "Locked gates",
+      "锁住的大门",
+      0.06
+    ],
+    [
+      "Boarded-up doors",
+      "用木板封住的门",
+      0.06
+    ],
+    [
+      "She runs the show.",
+      "她管理着一切。",
+      60.08
+    ],
+    [
+      "The crane is broken.",
+      "起重机坏了。",
+      0.04
+    ],
+    [
+      "The cable is broken.",
+      "缆已断。",
+      59.8
+    ],
+    [
+      "A wire is dangling from the ceiling.",
+      "天花板上垂着一根电线。",
+      0.05
+    ],
+    [
+      "I didn't take the key.",
+      "钥匙不是我拿的。",
+      55.45
+    ],
+    [
+      "She didn't take it.",
+      "她没有接受。",
+      48.29
+    ],
+    [
+      "Are they all right?",
+      "他们没事吧？",
+      38.23
+    ],
+    [
+      "He left us behind.",
+      "他抛弃了我们。",
+      57.74
+    ],
+    [
+      "I never saw him again.",
+      "我从来没有见过他了。",
+      67.48
+    ],
+    [
+      "She is on watch.",
+      "她在值班。",
+      0.04
+    ],
+    [
+      "Get down!",
+      "下来！",
+      86.21
+    ],
+    [
+      "You saved my life.",
+      "你救了我的命。",
+      0.04
+    ],
+    [
+      "Did he make it?",
+      "他成功了吗？",
+      49.07
+    ],
+    [
+      "Keep an eye on them.",
+      "看着他们。",
+      50.85
+    ],
+    [
+      "They've been running the show.",
+      "他们一直在管理一切。",
+      57.16
+    ],
+    [
+      "I am in charge.",
+      "我负责。",
+      48.16
+    ],
+    [
+      "We should stop before the sun sets.",
+      "我们应该在太阳落下前停下来。",
+      86.94
+    ],
+    [
+      "He's helping us.",
+      "他在帮我们。",
+      49.56
+    ],
+    [
+      "What a mess!",
+      "乱七八糟！",
+      70.1
+    ]
+  ],
+  "rejected": 9,
+  "preserved": 9,
+  "duplicate": 1,
+  "independent": 2,
+  "premature": false,
+  "anchor": [
+    [
+      0,
+      90,
+      423,
+      54,
+      "above"
+    ],
+    [
+      1,
+      90,
+      423,
+      54,
+      "above"
+    ],
+    [
+      2,
+      90,
+      423,
+      54,
+      "above"
+    ]
+  ],
+  "joined": 10,
+  "false_join": 0,
+  "enhanced": 0,
+  "late": 0,
+  "fallbacks": 0
+}

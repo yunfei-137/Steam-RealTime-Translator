@@ -3,6 +3,8 @@ from dataclasses import dataclass,replace
 import re
 from PIL import ImageChops
 from regions import Scene
+from quality32 import RISK, clarify
+from text_rules import reconcile_quotes
 
 
 @dataclass
@@ -115,6 +117,19 @@ async def recognize(engine,job):
             if SequenceMatcher(None,old.casefold(),item.text.casefold()).ratio()<.55:
                 continue
             voices[i]=hue
+            # For ambiguous glyphs, require spatial agreement, a second reading
+            # and (for digits) independent evidence from the previous frame.
+            if RISK and not job.cut:
+                fixed=reconcile_quotes(old,item.text)
+                candidate=re.sub(r"^(?:1|l)(?= (?:am|was|have|will|could|would|think|know)\b)","I",old)
+                if candidate!=old and candidate==item.text and job.previous and any(
+                        p.text==candidate and abs(p.box[1]-box[1])<max(10,b-t)
+                        and min(p.box[2],r)>max(p.box[0],l) for p in job.previous.blocks):
+                    fixed=candidate
+                if fixed!=old or (old!=clarify(old) and clarify(old).lower()==item.text.lower()):
+                    rows[i]=Reading(item.text,box)
+                    fixes+=1
+                    continue
             if (quality(item.text)>=quality(old) and len(item.text)>=.78*len(old)
                     and not re.search(r"\d",old) or
                     quality(item.text)>quality(old) and not re.search(r"[1-9]",old)

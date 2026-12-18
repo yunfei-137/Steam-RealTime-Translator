@@ -13,7 +13,8 @@ from model_file import ARCHIVE, verified
 from vocabulary import fix_key, item, with_terms, RETAIL
 from text_rules import PAIR, reconcile_quotes
 from contextual import contextual_label, naturalize, condition
-from local_mt import backend
+from local_mt import backend, eligible
+from quality32 import RISK, clarify, counts, phrase as expression, idioms
 from quality24 import clean as checked,spoken
 
 
@@ -321,6 +322,8 @@ def term(text,words=None,*,menu_only=False):
     words=glossary() if words is None else words
     clean=" ".join(text.split())
     key=clean.casefold()
+    if RISK and not menu_only and (chosen:=expression(clean)):
+        return chosen
     if key in words:
         return words[key]
     if not menu_only and clean.endswith(('.','!')) and (phrase:=spoken(clean)):
@@ -384,10 +387,20 @@ class Translator:
         # with the original budget rather than silently truncating a sentence.
         limit=min(300,max(40,max(map(len,pieces))*3+12))
         result=self.model.translate_batch(pieces,beam_size=4,max_decoding_length=limit,
-                                          no_repeat_ngram_size=4)
+                                          no_repeat_ngram_size=4,num_hypotheses=4 if RISK else 1)
         outputs=[]
-        for tokens,r in zip(pieces,result):
+        for source,tokens,r in zip(texts,pieces,result):
             decoded=r.hypotheses[0]
+            if RISK and len(r.hypotheses)>1:
+                # Already scored by the same beam. Reject whole candidates, never
+                # trim a hallucinated suffix to manufacture an acceptable string.
+                for rank,hyp in enumerate(r.hypotheses):
+                    candidate="".join(hyp).replace("▁"," ").strip()
+                    if ("<unk>" not in candidate and checked(source,candidate)
+                            and (rank==0 or re.search("[一-鿿]",candidate))):
+                        decoded=hyp
+                        counts["alternate"]+=int(rank>0)
+                        break
             if len(decoded)>=limit and len(set(decoded))>len(decoded)*.35 and limit<300:
                 decoded=self.model.translate_batch([tokens],beam_size=4,max_decoding_length=300,
                                                    no_repeat_ngram_size=4)[0].hypotheses[0]
@@ -414,6 +427,8 @@ class Translator:
                         ("doesn't","does not"),("didn't","did not"),("isn't","is not"),
                         ("aren't","are not"),("wouldn't","would not")):
             body=re.sub(r"\b"+old+r"\b",lambda m:new.capitalize() if m[0][0].isupper() else new,body,flags=re.I)
+        if RISK:
+            body=clarify(body)
         source,mapping=protected(body)
         order=False
         feed=re.sub(r"\b(battery is|batteries are) dead\b",r"\1 out of power",source,flags=re.I)
@@ -446,11 +461,11 @@ class Translator:
         clause=condition(source)
         if clause:
             feed=clause[0]+"."
-        return naturalize(feed),(body,source,mapping,prefix,order)
+        return naturalize(idioms(feed) if RISK else feed),(body,source,mapping,prefix,order)
 
     def finish(self,result,meta):
         body,source,mapping,prefix,order=meta
-        result=checked(body,result)
+        result=checked(source if mapping else body,result)
         if not result:
             raise RuntimeError('译文包含异常字符，正在复核。')
         if peek:=PEEK.fullmatch(body):
@@ -509,6 +524,7 @@ class Translator:
             return self.finish(value or self.translate(feed),meta)
         except RuntimeError:
             # One bounded second attempt. Do not cache an English echo as a success.
+            counts["retry"]+=1
             retry=feed.rstrip(" .!?")
             if not retry:
                 raise
@@ -539,7 +555,14 @@ class Translator:
                     work.append((i,*self.prepare(s)))
                 except RuntimeError:
                     pass
-        future=backend.begin(text[work[0][0]]) if len(work)==1 else None
+        future=None
+        if hasattr(text,"candidate"):
+            if text.candidate and text.candidate[0] in text:
+                n=text.index(text.candidate[0])
+                future=text.candidate[1]
+        elif len(work)==1 or (RISK and work and backend.status=="混元对白"):
+            n=min((i for i,_,_ in work if eligible(text[i])),key=lambda i:len(text[i]),default=work[0][0])
+            future=backend.begin(text[n])
         if work:
             try:
                 values=self.infer([w[1] for w in work],isolate=True)
@@ -551,11 +574,13 @@ class Translator:
                 except RuntimeError:
                     pass
         if future is not None:
-            n=work[0][0]
             chosen=backend.choose(future,out[n],text[n])
             if chosen:
                 out[n]=dialogue_punctuation(text[n],chosen)
-        return [checked(s,z) for s,z in zip(text,out)]
+        safe=[checked(s,z) for s,z in zip(text,out)]
+        counts["returned"]+=sum(map(bool,safe))
+        counts["empty"]+=safe.count(None)
+        return safe
 
 
 # HUD icons sometimes look like a capital A. Only strip one in a

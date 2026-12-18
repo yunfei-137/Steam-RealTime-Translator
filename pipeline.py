@@ -11,8 +11,18 @@ from continuity import Continuity,enabled,unfinished
 from contextual import pair_interactions,contextual_label,SceneNames
 from copy import copy
 import re
-from local_mt import backend
+from local_mt import backend, eligible
 from quality24 import clean
+from quality32 import FLOW, RISK, MODE, clarify, counts
+from continuity import open_phrase
+
+
+class AssistedBatch(tuple):
+    """Carry one already-dispatched local candidate with the exact source batch."""
+    def __new__(cls, texts, candidate):
+        obj=super().__new__(cls,texts)
+        obj.candidate=candidate
+        return obj
 
 
 class Worker:
@@ -176,6 +186,33 @@ def preview_clause(text,confirmed=None):
     return head
 
 
+def reflow(a,b):
+    # A vanished block reappears as one sentence in a different row.
+    x,y,r,u=a.box
+    l,t,z,v=b.box
+    h=max(14,min(u-y,v-t))
+    if min(abs(x-l),abs(x+r-l-z)/2)>3*h or abs(t-y)>4*h:
+        return False
+    return any(len(s.split())>=3 and same_words(s,q)
+               for s in sentences(a.text) for q in sentences(b.text))
+
+
+def unique_sources(rows):
+    # Two OCR passes on the same ink. Distinct rectangles stay independent.
+    result=[]
+    for row in sorted(rows,key=lambda b:-len(b.text)):
+        x,y,r,u=row.box
+        for other in result:
+            l,t,z,v=other.box
+            if (min(v,u)-max(y,t)>.65*min(v-t,u-y)
+                    and min(z,r)-max(x,l)>.7*min(z-l,r-x)
+                    and (same_words(row.text,other.text) or reflow(row,other))):
+                break
+        else:
+            result.append(row)
+    return sorted(result,key=rows.index)
+
+
 def adjacent_row(a,b):
     """A possible reflow, considered only after matching all visible neighbours."""
     l,t,r,u=a
@@ -197,6 +234,14 @@ class Track(Dialogue):
     def update(self,value,now):
         # Keep one layout anchor, but give each sentence its own lifetime.
         # A shallow copy transfers the first outstanding ticket on A -> A+B.
+        if FLOW and not self.parts and self.reading and self.observations>=2:
+            head=self.reading.text
+            stem=head.rstrip(".!?")
+            if (stem!=head and len(stem.split())>=2 and value.text.startswith(stem+" ")
+                    and adjacent_row(self.reading.box,value.box)
+                    and re.match(r"(?:We|I|You|They|He|She|It|That|This|Please|Why|What|How|Where)\b",
+                                 value.text[len(stem)+1:])):
+                value=Reading(head+value.text[len(stem):],value.box)
         strings=sentences(self.restore_stops(value.text) if self.parts else value.text)
         if len(strings)<2 and not self.parts:
             return self.update_one(value,now)
@@ -319,6 +364,27 @@ class Track(Dialogue):
         self.growing=extending
         self.observations=1
 
+    def recover(self):
+        # The future lives only on this generation. A valid visible result wins.
+        future=self.assist
+        if self.output:
+            self.assist=None
+        elif self.failed and future is not None and future.done():
+            self.assist=None
+            try:
+                value=future.result()
+            except Exception:
+                return
+            if clean(self.reading.text,value):
+                self.failed=False
+                self.output=dialogue_punctuation(self.reading.text,value)
+                if self.cache_key:
+                    self.cache[self.cache_key]=self.output
+                    if len(self.cache)>128:
+                        self.cache.popitem(last=False)
+                backend.used+=1
+                counts["rescued"]+=1
+
     def lost(self,now):
         if self.missing is None:
             self.last_visible=self.shown()
@@ -335,6 +401,7 @@ class Track(Dialogue):
     def reset(self):
         super().reset()
         self.ticket=object()
+        self.assist=None
         self.cache_key=None
         self.fragment=False
         self.last_visible=None
@@ -479,6 +546,9 @@ class Pipeline:
         # Accelerate cheap frames without saturating a large display.
         if self.menu or (self.reused and self.last_frame and self.last_frame-self.last_ocr>1.2):
             return .12
+        if FLOW and not self.reused and any(t.reading and t.missing is None
+                and not finished(t.reading.text) and not t.output for t in self.live().values()):
+            return max(.043,min(.12,self.ocr_ms*.0012))
         return max(.060,min(.12,self.ocr_ms*.0012))
 
     def due(self,track,now):
@@ -522,7 +592,14 @@ class Pipeline:
         if self.continuous:
             if self.global_mode:
                 from dataclasses import replace
-                blocks=self.flow.advance(value.blocks,now,value.voices,value.cut)
+                if value.cut and (FLOW or RISK):
+                    self.cache.clear()
+                    if FLOW:
+                        self.tracks.clear()
+                raw=value.blocks
+                if RISK:
+                    raw=[Reading(clarify(b.text),b.box) for b in raw]
+                blocks=self.flow.advance(raw,now,value.voices,value.cut)
                 value=replace(value,blocks=tuple(pair_interactions(blocks)))
                 self.names.observe(value.blocks,now,value.cut)
             else:
@@ -550,6 +627,8 @@ class Pipeline:
                     self.obstacles+=(block.box,)
                 else:
                     blocks.append(block)
+            if FLOW and len(blocks)>1:
+                blocks=unique_sources(blocks)
             self.blocks=len(blocks)
             self.small_labels=self.new_labels
             self.menu=any(" " in block.text and term(block.text,menu_only=True) for block in blocks)
@@ -597,7 +676,7 @@ class Pipeline:
                     used.add(n)
             for i in self.tracks.keys()-matched:
                 old=self.tracks[i]
-                if any(adjacent_row(old.reading.box,blocks[n].box) and
+                if (FLOW and any(reflow(old.reading,b) for b in blocks)) or any(adjacent_row(old.reading.box,blocks[n].box) and
                        any(same_words(old.reading.text,s) for s in sentences(blocks[n].text))
                        for n in used):
                     del self.tracks[i]
@@ -730,8 +809,12 @@ class Pipeline:
         pending={}
         # Oldest first so continuous changes cannot starve another region.
         units=[(i,u) for i,tr in live.items() if tr.missing is None for u in tr.parts or [tr]]
+        enhanced=RISK and backend.status=="混元对白"
+        candidate=None
         for i,t in sorted(units,key=lambda p:(p[1].since or 0,
                           not finished(p[1].reading.text) if p[1].reading else True)):
+            if t.assist is not None:
+                t.recover()
             if t.requested is not None and now-t.requested>8:
                 raise RuntimeError("翻译超时，请暂停后继续，仍无响应请重开工具。")
             if not t.reading or t.output or t.failed or t.missing is not None:
@@ -739,7 +822,7 @@ class Pipeline:
             text=t.reading.text
             t.fragment=(text.casefold() in {"i","a","the","an"} or
                         bool(live[i].parts and not finished(text) and len(text)<3 and not item(text)))
-            if t.fragment:
+            if t.fragment or (self.continuous and open_phrase(text)):
                 continue
             # In a multi-clause track, do not publish a bare subject as a
             # complete second sentence. A finished reply always bypasses this.
@@ -754,6 +837,13 @@ class Pipeline:
                 key=("en-zh/hy1.5/v23","menu" if self.menu else "dialogue",text)
             else:
                 key=text
+            if RISK:
+                # Accept preloaded legacy entries only in the default standard scope.
+                scope="entity" if feed!=text else "menu" if self.menu else "dialogue"
+                version=("v32/"+MODE+"/"+backend.status,scope,feed,finished(text))
+                if isinstance(key,str) and key in self.cache and scope=="dialogue":
+                    self.cache[version]=self.cache.pop(key)
+                key=version
             if key in self.cache and not clean(text,self.cache[key]):
                 del self.cache[key]
                 self.invalid_outputs+=1
@@ -764,8 +854,20 @@ class Pipeline:
             elif (match:=term(text) if self.menu else (contextual_label(text) if text.isupper() or " " in text else None) or item(text,immediate=True) or negative_clause(text)):
                 t.output=clean(text,match)
                 self.direct+=1
-            elif (self.batch is None and (len(pending)<8 or feed in pending)
-                  and self.ocr_started is None and self.due(t,now)):
+            else:
+                # A finished sentence can start on the GPU even while a prior
+                # CPU batch is draining. Do not speculate on incomplete words.
+                if (enhanced and candidate is None and t.requested is None
+                        and feed==text and eligible(feed) and not term(text)):
+                    if t.assist is None and (backend.pending is None or backend.pending.done()):
+                        t.assist=backend.begin(feed)
+                        if t.assist and self.batch is not None:
+                            counts["early"]+=1
+                    if t.assist is not None:
+                        candidate=(feed,t.assist)
+                if (self.batch is not None or (len(pending)>=8 and feed not in pending)
+                        or self.ocr_started is not None or not self.due(t,now)):
+                    continue
                 t.requested=now
                 t.cache_key=key
                 pending.setdefault(feed,[]).append((i,t.ticket))
@@ -778,14 +880,15 @@ class Pipeline:
                         or not t.reading or finished(t.reading.text) or t.requested is not None):
                     continue
                 head=preview_clause(t.reading.text)
-                if head:
+                if head and not open_phrase(head):
                     t.preview=(t.serial,head)
                     pending[head]=[(i,t.preview)]
                     break
         if pending:
             self.batch=now
             self.translation_count+=len(pending)
-            self.translate.send((self.epoch,tuple(pending.values())),tuple(pending))
+            payload=AssistedBatch(pending,candidate) if enhanced else tuple(pending)
+            self.translate.send((self.epoch,tuple(pending.values())),payload)
 
     def close(self):
         for worker in (self.recognize,self.translate):
