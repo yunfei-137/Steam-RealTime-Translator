@@ -35,6 +35,7 @@ def split_lines(lines,scale,repairs=None):
         if not run:
             return
         s=normalize_punctuation(" ".join(run).strip())
+        s=re.sub(r"(?i:\b(running|runs|run|ran)) Iow(?= on\b)",r"\1 low",s)
         # Do not submit a ticking clock with each new frame of a choice.
         s=re.sub(r"\s+\d{1,2}:\d{2}$","",s)
         if (len(re.findall('[A-Za-z]',s))<2 or

@@ -168,10 +168,14 @@ def run(app):
         return
     app.combo.set(games[0])
     app.select()
-    app.hud_enabled.set(True)
+    import sys
+    if "--bilingual" in sys.argv:
+        app.record_mode.set("录入双语")
+        app.switch_capture()
+    app.hud_enabled.set(False)
     app.running=True  # passive mode: do not request focus or restore the game
-    print("请切回游戏并停在有英文的画面。收到首帧后观察 60 秒，等待上限 120 秒。",flush=True)
-    deadline=clock()+120
+    print("请切回游戏并停在有英文的画面。收到首帧后观察 60 秒，等待上限 300 秒。",flush=True)
+    deadline=clock()+300
     last_wait=None
     while app.running and not app.pipe.frames and clock()<deadline:
         app.root.update()
@@ -245,7 +249,7 @@ def run(app):
             print(round(last,1),app.timeline.state,app.pipe.frames,app.pipe.returned,
                   app.pipe.success,n,app.paint_count,flush=True)
         sleep(.005)
-    print(json.dumps(dict(longest_active_s=round(maximum,2),first_layer_s=first,stream=stream.report(app.pipe),
+    print(json.dumps(dict(mode=app.record_mode.get(),state=app.timeline.state,longest_active_s=round(maximum,2),first_layer_s=first,stream=stream.report(app.pipe),
                           frames=app.pipe.frames,peak=peak,peak_lower=lower,
                           layer_overlap_samples=overlap_samples,reserved_overlap_samples=blocked_samples,
                           capture_count_median_p95_ms=stats(capture_ms),ocr_count_median_p95_ms=stats(ocr_ms),

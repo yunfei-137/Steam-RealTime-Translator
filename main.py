@@ -18,6 +18,8 @@ BG, INK, GREEN, MUTED = "#f1f5f5", "#172f39", "#08786b", "#506672"
 class App:
     def __init__(self,root):
         self.root = root
+        self.feed=None
+        self.record_mode=tk.StringVar(value="只录游戏")
         self.overlay = d.Overlay()
         self.layers=Layers()
         self.mode=tk.StringVar(value="global")
@@ -48,6 +50,8 @@ class App:
         self.next_frame = 0
         self.closed = False
         self.ui()
+        root.update_idletasks()
+        self.panel_excluded=bool(d.user.SetWindowDisplayAffinity(d.handle(root),0x11))
         self.refresh()
         self.status("请选择游戏窗口，或点「打开练习场」试用。")
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -55,7 +59,7 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v2.3  ·  Steam实时翻译工具")
+        root.title("映词 v2.4  ·  Steam实时翻译工具")
         root.configure(bg=BG)
         root.resizable(False,False)
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
@@ -125,6 +129,11 @@ class App:
         choice.bind("<MouseWheel>",lambda event:"break")
         choice.pack(side="left")
         button(modebar,"默认",lambda:self.preset.set("Ctrl+F8")).pack(side="right")
+        capturebar=row(card,"white",padx=17,pady=(0,8))
+        label(capturebar,"EV 录屏",14,INK,side="left")
+        for mode in ("只录游戏","录入双语","桌面安全模式"):
+            tk.Radiobutton(capturebar,text=mode,value=mode,variable=self.record_mode,
+                           command=self.switch_capture,bg="white",fg=INK).pack(side="left",padx=5)
         look = row(root,"white",padx=18,pady=(12,0))
         line = row(look,"white",padx=17,pady=(9,5))
         self.px,self.alpha = tk.IntVar(value=26),tk.IntVar(value=78)
@@ -463,7 +472,28 @@ class App:
         self.layers.clear()
         self.rendered=None
 
+    def switch_capture(self):
+        self.pause("模式已切换，请重新开始。录入双语需 EV 录制游戏所在屏幕区域。")
+        self.clear_snapshot()
+        self.layers.close()
+        self.layers=Layers()
+        record=self.record_mode.get()=="录入双语"
+        try:
+            self.overlay.recordable(record)
+            self.layers.record=record
+        except OSError:
+            self.overlay.close()
+            self.overlay=d.Overlay()
+            self.record_mode.set("只录游戏")
+            self.status("切换失败，已恢复排除录屏。")
+
+    def stop_feed(self):
+        if getattr(self,"feed",None):
+            self.feed.close()
+            self.feed=None
+
     def suspend(self):
+        self.stop_feed()
         self.freeze=None
         self.badge_until=0
         self.hide()
@@ -554,7 +584,7 @@ class App:
         if p.black_since is not None:
             code,msg="black","游戏画面为黑屏，请切换窗口化模式。"
         elif any(t.failed for t in p.live().values()):
-            code,msg="failed","部分文字翻译失败，请点单帧诊断或缩小选区。"
+            code,msg="failed","部分译文未通过检查，已保留英文。请点单帧诊断。"
         elif n<total:
             code,msg="layout",f"已译 {total} 条，仅放下 {n} 条。请减小字号。"
         elif n:
@@ -628,8 +658,19 @@ class App:
             exceptions.add(self.hud.hwnd)
         if self.badge:
             exceptions.add(self.badge.hwnd)
+        isolated=hasattr(self,"record_mode") and self.record_mode.get()!="桌面安全模式"
+        if isolated:
+            self.timeline.area+=" · 窗口隔离 · "+self.record_mode.get()+"（待回看）"
+        else:
+            self.timeline.area+=" · 桌面安全"
+        if not getattr(self,"panel_excluded",True):
+            self.timeline.area+=" · 面板未排除，请最小化"
         def available():
-            return self.valid() and d.clear_view(self.target,area,exceptions)
+            if not isolated:
+                return self.valid() and d.clear_view(self.target,area,exceptions)
+            return (self.valid() and d.user.GetForegroundWindow()==self.target
+                    and d.visible(self.target) and d.visible_area(area,d.screens())==area
+                    and not d.covered_by(self.target,area,d.handle(self.root)))
         if not available():
             if d.user.GetForegroundWindow()!=self.target:
                 self.blocked("wait","已暂停采集。请用 Alt + Tab 切回游戏，前台时自动继续。")
@@ -658,12 +699,23 @@ class App:
                 and p.ocr_started is None and not ready_text):
             self.next_frame=now+p.sample_interval()
             before=time.perf_counter()
-            pixels=d.capture(area)
+            if isolated:
+                from window_feed import WindowFeed
+                key=self.target,self.process,area,geometry
+                if self.feed is None or self.feed.key!=key:
+                    self.stop_feed()
+                    self.feed=WindowFeed(*key)
+                pixels=self.feed.take()
+                if pixels is None:
+                    self.status("正在连接游戏窗口…")
+                    return
+            else:
+                pixels=d.capture(area)
             if not p.global_mode or not p.rgb:
                 pixels=pixels.convert("L")
             duration=time.perf_counter()-before
             self.capture_seconds+=duration
-            self.timeline.capture_ms=duration*1000
+            self.timeline.capture_ms=self.feed.copy_ms if isolated else duration*1000
             if not available() or d.client(self.target)!=geometry:
                 self.blocked("moved","窗口变化，已丢弃本帧。保持游戏在前台即可继续。")
                 return
@@ -691,7 +743,12 @@ class App:
             self.hide()
         else:
             state=p.dialogue
-            _,caption=state.shown()
+            from quality24 import clean
+            row,caption=state.shown()
+            caption=clean(row.text,caption)
+            if not caption:
+                self.hide()
+                return
             box=d.offset(state.reading.box,*self.region[:2])
             key=(caption,box,x,y,self.px.get(),self.alpha.get())
             if self.rendered!=key:
@@ -729,9 +786,14 @@ class App:
             else:
                 self.track(time.perf_counter())
         except RuntimeError as error:
+            if self.passive:
+                print("runtime",str(error)[:90],type(error.__cause__).__name__,flush=True)
             self.pause(str(error))
             self.timeline.change("error",time.perf_counter())
-        except (OSError,ValueError,tk.TclError):
+        except (OSError,ValueError,tk.TclError) as exc:
+            if self.passive:
+                import traceback
+                print(type(exc).__name__,getattr(exc,"winerror",None),[(f.name,f.lineno) for f in traceback.extract_tb(exc.__traceback__)],flush=True)
             self.pause("无法采集或绘制。请切回窗口化模式并重新框选。")
             self.timeline.change("error",time.perf_counter())
         finally:
@@ -750,6 +812,7 @@ class App:
         if self.closed:
             return
         self.closed=True
+        self.stop_feed()
         if getattr(self,"tick_id",None):
             self.root.after_cancel(self.tick_id)
             self.tick_id=None

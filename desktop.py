@@ -290,6 +290,11 @@ def panel(text, px, opacity, width):
                     split-=1
                 if split<1 or face.getlength(line[split:]+ch)>width-28:
                     split=len(line)
+            # Keep a short clause intact when the last pause is near the edge.
+            if ch not in "，。！？；：、…）”’》" and not ch.isascii():
+                pause=max((line.rfind(mark) for mark in "，。！？；：、"),default=-1)+1
+                if 0<pause<split and pause>=.68*len(line) and face.getlength(line[pause:]+ch)<=width-28:
+                    split=pause
             lines.append(line[:split])
             line=line[split:]
             length=face.getlength(line)
@@ -318,6 +323,9 @@ class Overlay:
         except OSError:
             self.close()
             raise
+
+    def recordable(self,enabled):
+        check(user.SetWindowDisplayAffinity(self.hwnd,0 if enabled else 0x11))
 
     def show(self, image, x, y):
         width,height = image.size

@@ -1,0 +1,2420 @@
+{
+  "mode": "BC",
+  "seconds": 33.152,
+  "cpu": 22.328,
+  "rows": {
+    "terms": {
+      "counts": {
+        "n": 40,
+        "ocr": 40,
+        "translated": 40,
+        "visible_plan": 40
+      },
+      "rows": [
+        {
+          "source": "Spark Plug",
+          "raw": "Spark Plug",
+          "zh": "火花塞",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] SPARK PLUG",
+          "raw": "[E] SPARK PLUG",
+          "zh": "[E] 火花塞",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Fire Hydrant",
+          "raw": "Fire Hydrant",
+          "zh": "消防栓",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] FIRE HYDRANT",
+          "raw": "[E] FIRE HYDRANT",
+          "zh": "[E] 消防栓",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Wrench",
+          "raw": "Wrench",
+          "zh": "扳手",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] WRENCH",
+          "raw": "[E] WRENCH",
+          "zh": "[E] 扳手",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Screwdriver",
+          "raw": "Screwdriver",
+          "zh": "螺丝刀",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] SCREWDRIVER",
+          "raw": "[E] SCREWDRIVER",
+          "zh": "[E] 螺丝刀",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Jumper Cables",
+          "raw": "Jumper Cables",
+          "zh": "搭电线",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] JUMPER CABLES",
+          "raw": "[E] JUMPER CABLES",
+          "zh": "[E] 搭电线",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Car Battery",
+          "raw": "Car Battery",
+          "zh": "汽车电瓶",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] CAR BATTERY",
+          "raw": "[E] CAR BATTERY",
+          "zh": "[E] 汽车电瓶",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Engine",
+          "raw": "Engine",
+          "zh": "发动机",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] ENGINE",
+          "raw": "[E] ENGINE",
+          "zh": "[E] 发动机",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Flashlight",
+          "raw": "Flashlight",
+          "zh": "手电筒",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] FLASHLIGHT",
+          "raw": "[E] FLASHLIGHT",
+          "zh": "[E] 手电筒",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Car Keys",
+          "raw": "Car Keys",
+          "zh": "车钥匙",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] CAR KEYS",
+          "raw": "[E] CAR KEYS",
+          "zh": "[E] 车钥匙",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Fuel Tank",
+          "raw": "Fuel Tank",
+          "zh": "油箱",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] FUEL TANK",
+          "raw": "[E] FUEL TANK",
+          "zh": "[E] 油箱",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Generator",
+          "raw": "Generator",
+          "zh": "发电机",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] GENERATOR",
+          "raw": "[E] GENERATOR",
+          "zh": "[E] 发电机",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "First Aid Kit",
+          "raw": "First Aid Kit",
+          "zh": "急救包",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] FIRST AID KIT",
+          "raw": "[E] FIRST AID KIT",
+          "zh": "[E] 急救包",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Walkie-Talkie",
+          "raw": "Walkie-Talkie",
+          "zh": "对讲机",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] WALKIE-TALKIE",
+          "raw": "[E] WALKIE-TALKIE",
+          "zh": "[E] 对讲机",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Backpack",
+          "raw": "Backpack",
+          "zh": "背包",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] BACKPACK",
+          "raw": "[E] BACKPACK",
+          "zh": "[E] 背包",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Padlock",
+          "raw": "Padlock",
+          "zh": "挂锁",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] PADLOCK",
+          "raw": "[E] PADLOCK",
+          "zh": "[E] 挂锁",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Fuse Box",
+          "raw": "Fuse Box",
+          "zh": "保险丝盒",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] FUSE BOX",
+          "raw": "[E] FUSE BOX",
+          "zh": "[E] 保险丝盒",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Spare Tire",
+          "raw": "Spare Tire",
+          "zh": "备胎",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] SPARE TIRE",
+          "raw": "[E] SPARE TIRE",
+          "zh": "[E] 备胎",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Toolbox",
+          "raw": "Toolbox",
+          "zh": "工具箱",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] TOOLBOX",
+          "raw": "[E] TOOLBOX",
+          "zh": "[E] 工具箱",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Bandage",
+          "raw": "Bandage",
+          "zh": "绷带",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] BANDAGE",
+          "raw": "[E] BANDAGE",
+          "zh": "[E] 绷带",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "Water Bottle",
+          "raw": "Water Bottle",
+          "zh": "水瓶",
+          "read": true,
+          "correct": true,
+          "planned": true
+        },
+        {
+          "source": "[E] WATER BOTTLE",
+          "raw": "[E] WATER BOTTLE",
+          "zh": "[E] 水瓶",
+          "read": true,
+          "correct": true,
+          "planned": true
+        }
+      ],
+      "review": [
+        [
+          "She left the spare tire by the well.",
+          "她把备胎丢在井边了。"
+        ],
+        [
+          "I found the bandage in the car.",
+          "我在车里找到绷带了。"
+        ],
+        [
+          "Did he bring the toolbox?",
+          "他带工具箱了吗？"
+        ],
+        [
+          "They forgot the flashlight.",
+          "他们忘了手电筒。"
+        ],
+        [
+          "The generator is broken.",
+          "发电机坏了。"
+        ],
+        [
+          "We cannot leave the backpack here.",
+          "我们不能把背包留在这。"
+        ],
+        [
+          "Your car battery is dead.",
+          "你的汽车电瓶没电了。"
+        ],
+        [
+          "There is a water bottle on the table.",
+          "桌上有个水瓶。"
+        ],
+        [
+          "Kenny: Where did you put the car keys?",
+          "Kenny：你把车钥匙放哪儿了？"
+        ],
+        [
+          "Please give her the screwdriver.",
+          "请给她螺丝刀。"
+        ]
+      ],
+      "holdout": [
+        [
+          "Do you still have my flashlight?",
+          "你还有我的手电筒吗？"
+        ],
+        [
+          "The gate is open.",
+          "门已开。"
+        ],
+        [
+          "I can't find the car keys.",
+          "我找不到车钥匙了。"
+        ],
+        [
+          "We left our water bottles at the motel.",
+          "我们把水瓶留在了汽车旅馆。"
+        ],
+        [
+          "She needs a new spark plug.",
+          "她需要一个新的火花塞。"
+        ],
+        [
+          "Check the generator before we go.",
+          "检查发电机在我们走之前。"
+        ],
+        [
+          "Have you seen a first aid kit?",
+          "你见过急救箱吗？"
+        ],
+        [
+          "Lee: Is the train station far from here?",
+          "Lee：火车站离这里很远吗？"
+        ],
+        [
+          "There are two ladders by the barn.",
+          "谷仓旁边有两个梯子。"
+        ],
+        [
+          "Don't touch the fuse box.",
+          "不要碰保险丝盒。"
+        ]
+      ]
+    },
+    "wrap": {
+      "summary": {
+        "n": 20,
+        "read": 20,
+        "exact": 20,
+        "one": 18,
+        "together": 18
+      },
+      "rows": [
+        {
+          "pitch": 40,
+          "source": "What are we going to do if they don't come back tonight?",
+          "chunks": [
+            "What are we going to do if they don't come back tonight?"
+          ],
+          "zh": [
+            "如果他们今晚不回来怎么办？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 16.0
+        },
+        {
+          "pitch": 40,
+          "source": "I don't know where he went, but we have to find him before it gets dark.",
+          "chunks": [
+            "I don't know where he went, but we have to find him before it gets dark."
+          ],
+          "zh": [
+            "我不知道他去哪了，但我们得在天黑前找到他。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 12.9
+        },
+        {
+          "pitch": 40,
+          "source": "If we keep moving, do you think we can reach the station before the sun goes down?",
+          "chunks": [
+            "If we keep moving, do you think we can reach the station before the sun goes down?"
+          ],
+          "zh": [
+            "如果我们继续前进，你觉得在太阳下山之前我们能到达车站吗？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 14.3
+        },
+        {
+          "pitch": 40,
+          "source": "Can you tell me where I can find the spare tire?",
+          "chunks": [
+            "Can you tell me where I can find the spare tire?"
+          ],
+          "zh": [
+            "你能告诉我在哪里能找到备胎吗？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 12.1
+        },
+        {
+          "pitch": 40,
+          "source": "We'll stay here until Lee gets back with the others.",
+          "chunks": [
+            "We'll stay here until Lee gets back with the others."
+          ],
+          "zh": [
+            "我们待在这里，直到李和别人一起回来。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 13.0
+        },
+        {
+          "pitch": 40,
+          "source": "I'm going back to the house before it gets dark.",
+          "chunks": [
+            "I'm going back to the house before it gets dark."
+          ],
+          "zh": [
+            "我要在天黑之前回屋去。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 12.6
+        },
+        {
+          "pitch": 40,
+          "source": "We need to get everyone out of this building as fast as we can!",
+          "chunks": [
+            "We need to get everyone out of this building as fast as we can!"
+          ],
+          "zh": [
+            "我们得尽快把大家弄出这栋大楼！"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 13.5
+        },
+        {
+          "pitch": 40,
+          "source": "Don't open that door, or we'll all be in trouble!",
+          "chunks": [
+            "Don't open that door, or we'll all be in trouble!"
+          ],
+          "zh": [
+            "不要打开那扇门，否则我们都会有麻烦的！"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 13.0
+        },
+        {
+          "pitch": 40,
+          "source": "What if we can't find a car? How are we going to get home?",
+          "chunks": [
+            "What if we can't find a car?",
+            "How are we going to get home?"
+          ],
+          "zh": [
+            "如果我们找不到车呢？",
+            "我们怎么回家？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": false,
+          "together": false,
+          "ocr_ms": 12.3
+        },
+        {
+          "pitch": 40,
+          "source": "We need to know if you can help us fix the engine before we leave.",
+          "chunks": [
+            "We need to know if you can help us fix the engine before we leave."
+          ],
+          "zh": [
+            "我们需要知道，你是否可以帮助我们修复引擎在我们离开之前。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 12.6
+        },
+        {
+          "pitch": 46,
+          "source": "What are we going to do if they don't come back tonight?",
+          "chunks": [
+            "What are we going to do if they don't come back tonight?"
+          ],
+          "zh": [
+            "如果他们今晚不回来怎么办？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 13.8
+        },
+        {
+          "pitch": 46,
+          "source": "I don't know where he went, but we have to find him before it gets dark.",
+          "chunks": [
+            "I don't know where he went, but we have to find him before it gets dark."
+          ],
+          "zh": [
+            "我不知道他去哪了，但我们得在天黑前找到他。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 12.6
+        },
+        {
+          "pitch": 46,
+          "source": "If we keep moving, do you think we can reach the station before the sun goes down?",
+          "chunks": [
+            "If we keep moving, do you think we can reach the station before the sun goes down?"
+          ],
+          "zh": [
+            "如果我们继续前进，你觉得在太阳下山之前我们能到达车站吗？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 13.6
+        },
+        {
+          "pitch": 46,
+          "source": "Can you tell me where I can find the spare tire?",
+          "chunks": [
+            "Can you tell me where I can find the spare tire?"
+          ],
+          "zh": [
+            "你能告诉我在哪里能找到备胎吗？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 12.8
+        },
+        {
+          "pitch": 46,
+          "source": "We'll stay here until Lee gets back with the others.",
+          "chunks": [
+            "We'll stay here until Lee gets back with the others."
+          ],
+          "zh": [
+            "我们待在这里，直到李和别人一起回来。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 12.8
+        },
+        {
+          "pitch": 46,
+          "source": "I'm going back to the house before it gets dark.",
+          "chunks": [
+            "I'm going back to the house before it gets dark."
+          ],
+          "zh": [
+            "我要在天黑之前回屋去。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 13.6
+        },
+        {
+          "pitch": 46,
+          "source": "We need to get everyone out of this building as fast as we can!",
+          "chunks": [
+            "We need to get everyone out of this building as fast as we can!"
+          ],
+          "zh": [
+            "我们得尽快把大家弄出这栋大楼！"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 14.6
+        },
+        {
+          "pitch": 46,
+          "source": "Don't open that door, or we'll all be in trouble!",
+          "chunks": [
+            "Don't open that door, or we'll all be in trouble!"
+          ],
+          "zh": [
+            "不要打开那扇门，否则我们都会有麻烦的！"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 14.2
+        },
+        {
+          "pitch": 46,
+          "source": "What if we can't find a car? How are we going to get home?",
+          "chunks": [
+            "What if we can't find a car?",
+            "How are we going to get home?"
+          ],
+          "zh": [
+            "如果我们找不到车呢？",
+            "我们怎么回家？"
+          ],
+          "read": true,
+          "exact": true,
+          "one": false,
+          "together": false,
+          "ocr_ms": 14.2
+        },
+        {
+          "pitch": 46,
+          "source": "We need to know if you can help us fix the engine before we leave.",
+          "chunks": [
+            "We need to know if you can help us fix the engine before we leave."
+          ],
+          "zh": [
+            "我们需要知道，你是否可以帮助我们修复引擎在我们离开之前。"
+          ],
+          "read": true,
+          "exact": true,
+          "one": true,
+          "together": true,
+          "ocr_ms": 13.2
+        }
+      ]
+    },
+    "dialogue": {
+      "read": 10,
+      "full": 10,
+      "meaning": 9,
+      "gaps": 9,
+      "extra_layers": 0,
+      "fragments": 15,
+      "requests": 15,
+      "discarded": 0,
+      "frames": 140,
+      "previews": 4,
+      "seconds": 22.4,
+      "cpu": 4.89,
+      "rows": [
+        {
+          "source": "We should head back to the station before the rain starts.",
+          "read_ms": 1479,
+          "full_ms": 1579,
+          "meaning": true,
+          "early_phrases": [
+            "我们应该回车站去…"
+          ],
+          "complete": [
+            "我们应该在下雨前回车站去。"
+          ],
+          "extra_layers": 0,
+          "gaps": 0,
+          "observations": [
+            [
+              1,
+              []
+            ],
+            [
+              14,
+              [
+                "We should"
+              ]
+            ],
+            [
+              193,
+              [
+                "We should head"
+              ]
+            ],
+            [
+              347,
+              [
+                "We should head back"
+              ]
+            ],
+            [
+              500,
+              [
+                "We should head back to"
+              ]
+            ],
+            [
+              665,
+              [
+                "We should head back to the"
+              ]
+            ],
+            [
+              816,
+              [
+                "We should head back to the station"
+              ]
+            ],
+            [
+              981,
+              [
+                "We should head back to the station before"
+              ]
+            ],
+            [
+              1134,
+              [
+                "We should head back to the station before the"
+              ]
+            ],
+            [
+              1313,
+              [
+                "We should head back to the station before the rain"
+              ]
+            ],
+            [
+              1479,
+              [
+                "We should head back to the station before the rain starts."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "I thought we could wait until everyone else gets here.",
+          "read_ms": 1469,
+          "full_ms": 1556,
+          "meaning": true,
+          "early_phrases": [
+            "我们应该在下雨前回车站去。",
+            "我想我们可以等…"
+          ],
+          "complete": [
+            "我想我们可以等到其他人都来了。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              4,
+              [
+                "We should head back to the station before the rain starts."
+              ]
+            ],
+            [
+              42,
+              [
+                "I tho"
+              ]
+            ],
+            [
+              182,
+              [
+                "I thought"
+              ]
+            ],
+            [
+              373,
+              [
+                "I thought we co"
+              ]
+            ],
+            [
+              537,
+              [
+                "I thought we could wa"
+              ]
+            ],
+            [
+              678,
+              [
+                "I thought we could wait"
+              ]
+            ],
+            [
+              830,
+              [
+                "I thought we could wait until ev"
+              ]
+            ],
+            [
+              996,
+              [
+                "I thought we could wait until everyon"
+              ]
+            ],
+            [
+              1137,
+              [
+                "I thought we could wait until everyone else"
+              ]
+            ],
+            [
+              1303,
+              [
+                "I thought we could wait until everyone else gets"
+              ]
+            ],
+            [
+              1469,
+              [
+                "I thought we could wait until everyone else gets here."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "If we find some food we can share it with the others.",
+          "read_ms": 1468,
+          "full_ms": 1593,
+          "meaning": true,
+          "early_phrases": [
+            "我想我们可以等到其他人都来了。"
+          ],
+          "complete": [
+            "如果我们找到一些食物我们可以与其他人分享它。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              7,
+              [
+                "I thought we could wait until everyone else gets here."
+              ]
+            ],
+            [
+              20,
+              [
+                "If we"
+              ]
+            ],
+            [
+              209,
+              [
+                "If we find"
+              ]
+            ],
+            [
+              337,
+              [
+                "If we find some"
+              ]
+            ],
+            [
+              505,
+              [
+                "If we find some food"
+              ]
+            ],
+            [
+              671,
+              [
+                "If we find some food we"
+              ]
+            ],
+            [
+              826,
+              [
+                "If we find some food we can"
+              ]
+            ],
+            [
+              995,
+              [
+                "If we find some food we can share"
+              ]
+            ],
+            [
+              1148,
+              [
+                "If we find some food we can share it"
+              ]
+            ],
+            [
+              1314,
+              [
+                "If we find some food we can share it with"
+              ]
+            ],
+            [
+              1468,
+              [
+                "If we find some food we can share it with the others."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "I need you to stay here and look after my little brother.",
+          "read_ms": 1479,
+          "full_ms": 1568,
+          "meaning": true,
+          "early_phrases": [
+            "如果我们找到一些食物我们可以与其他人分享它。",
+            "我要你留在这儿…"
+          ],
+          "complete": [
+            "我要你留在这里照顾我弟弟。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              7,
+              [
+                "If we find some food we can share it with the others."
+              ]
+            ],
+            [
+              32,
+              [
+                "I nee"
+              ]
+            ],
+            [
+              197,
+              [
+                "I need you"
+              ]
+            ],
+            [
+              336,
+              [
+                "I need you to st"
+              ]
+            ],
+            [
+              502,
+              [
+                "I need you to stay her"
+              ]
+            ],
+            [
+              656,
+              [
+                "I need you to stay here and"
+              ]
+            ],
+            [
+              838,
+              [
+                "I need you to stay here and look"
+              ]
+            ],
+            [
+              980,
+              [
+                "I need you to stay here and look after"
+              ]
+            ],
+            [
+              1160,
+              [
+                "I need you to stay here and look after my lit"
+              ]
+            ],
+            [
+              1313,
+              [
+                "I need you to stay here and look after my little br"
+              ]
+            ],
+            [
+              1479,
+              [
+                "I need you to stay here and look after my little brother."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "We have to make sure that nobody gets left behind.",
+          "read_ms": 1473,
+          "full_ms": 1574,
+          "meaning": false,
+          "early_phrases": [
+            "我要你留在这里照顾我弟弟。"
+          ],
+          "complete": [
+            "我们必须确保没有人被抛在后头。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              7,
+              [
+                "I need you to stay here and look after my little brother."
+              ]
+            ],
+            [
+              45,
+              [
+                "We have"
+              ]
+            ],
+            [
+              363,
+              [
+                "We have to"
+              ]
+            ],
+            [
+              516,
+              [
+                "We have to make"
+              ]
+            ],
+            [
+              657,
+              [
+                "We have to make sure"
+              ]
+            ],
+            [
+              822,
+              [
+                "We have to make sure that"
+              ]
+            ],
+            [
+              988,
+              [
+                "We have to make sure that nobody"
+              ]
+            ],
+            [
+              1153,
+              [
+                "We have to make sure that nobody gets"
+              ]
+            ],
+            [
+              1307,
+              [
+                "We have to make sure that nobody gets left"
+              ]
+            ],
+            [
+              1473,
+              [
+                "We have to make sure that nobody gets left behind."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "Do you know where we can find another working radio?",
+          "read_ms": 1476,
+          "full_ms": 1603,
+          "meaning": true,
+          "early_phrases": [
+            "我们必须确保没有人被抛在后头。"
+          ],
+          "complete": [
+            "你知道我们在哪里可以找到另一台能用的收音机吗？"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              12,
+              [
+                "We have to make sure that nobody gets left behind."
+              ]
+            ],
+            [
+              25,
+              [
+                "Do yo"
+              ]
+            ],
+            [
+              190,
+              [
+                "Do you kno"
+              ]
+            ],
+            [
+              341,
+              [
+                "Do you know whe"
+              ]
+            ],
+            [
+              506,
+              [
+                "Do you know where we"
+              ]
+            ],
+            [
+              672,
+              [
+                "Do you know where we can"
+              ]
+            ],
+            [
+              837,
+              [
+                "Do you know where we can find a"
+              ]
+            ],
+            [
+              990,
+              [
+                "Do you know where we can find anothe"
+              ]
+            ],
+            [
+              1157,
+              [
+                "Do you know where we can find another wor"
+              ]
+            ],
+            [
+              1310,
+              [
+                "Do you know where we can find another working"
+              ]
+            ],
+            [
+              1476,
+              [
+                "Do you know where we can find another working radio?"
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "I didn't have enough time to tell you what happened.",
+          "read_ms": 1480,
+          "full_ms": 1555,
+          "meaning": true,
+          "early_phrases": [
+            "你知道我们在哪里可以找到另一台能用的收音机吗？",
+            "我没有足够时间",
+            "我没有足够时间…"
+          ],
+          "complete": [
+            "我没有足够的时间告诉你发生了什么。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              13,
+              [
+                "Do you know where we can find another working radio?"
+              ]
+            ],
+            [
+              26,
+              [
+                "I didn't"
+              ]
+            ],
+            [
+              370,
+              [
+                "I didn't have"
+              ]
+            ],
+            [
+              522,
+              [
+                "I didn't have enough"
+              ]
+            ],
+            [
+              662,
+              [
+                "I didn't have enough time"
+              ]
+            ],
+            [
+              979,
+              [
+                "I didn't have enough time to tell"
+              ]
+            ],
+            [
+              1159,
+              [
+                "I didn't have enough time to tell you"
+              ]
+            ],
+            [
+              1313,
+              [
+                "I didn't have enough time to tell you what"
+              ]
+            ],
+            [
+              1480,
+              [
+                "I didn't have enough time to tell you what happened."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "The lights are on but there is nobody inside the house.",
+          "read_ms": 1476,
+          "full_ms": 1576,
+          "meaning": true,
+          "early_phrases": [
+            "我没有足够的时间告诉你发生了什么。"
+          ],
+          "complete": [
+            "灯亮了但屋里没人。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              6,
+              [
+                "I didn't have enough time to tell you what happened."
+              ]
+            ],
+            [
+              19,
+              [
+                "The I"
+              ]
+            ],
+            [
+              197,
+              [
+                "The lights"
+              ]
+            ],
+            [
+              352,
+              [
+                "The lights are o"
+              ]
+            ],
+            [
+              531,
+              [
+                "The lights are on but"
+              ]
+            ],
+            [
+              685,
+              [
+                "The lights are on but there"
+              ]
+            ],
+            [
+              827,
+              [
+                "The lights are on but there is n"
+              ]
+            ],
+            [
+              979,
+              [
+                "The lights are on but there is nobody"
+              ]
+            ],
+            [
+              1158,
+              [
+                "The lights are on but there is nobody insid"
+              ]
+            ],
+            [
+              1298,
+              [
+                "The lights are on but there is nobody inside the"
+              ]
+            ],
+            [
+              1476,
+              [
+                "The lights are on but there is nobody inside the house."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "You need to get back to the car as fast as you can.",
+          "read_ms": 1484,
+          "full_ms": 1546,
+          "meaning": true,
+          "early_phrases": [
+            "灯亮了但屋里没人。"
+          ],
+          "complete": [
+            "你得尽快回车上去。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              13,
+              [
+                "The lights are on but there is nobody inside the house."
+              ]
+            ],
+            [
+              27,
+              [
+                "You need"
+              ]
+            ],
+            [
+              178,
+              [
+                "You need to"
+              ]
+            ],
+            [
+              369,
+              [
+                "You need to get"
+              ]
+            ],
+            [
+              497,
+              [
+                "You need to get back"
+              ]
+            ],
+            [
+              676,
+              [
+                "You need to get back to"
+              ]
+            ],
+            [
+              831,
+              [
+                "You need to get back to the car"
+              ]
+            ],
+            [
+              986,
+              [
+                "You need to get back to the car as"
+              ]
+            ],
+            [
+              1139,
+              [
+                "You need to get back to the car as fast"
+              ]
+            ],
+            [
+              1317,
+              [
+                "You need to get back to the car as fast as"
+              ]
+            ],
+            [
+              1484,
+              [
+                "You need to get back to the car as fast as you can."
+              ]
+            ]
+          ]
+        },
+        {
+          "source": "We can cross the river when the water goes down.",
+          "read_ms": 1465,
+          "full_ms": 1591,
+          "meaning": true,
+          "early_phrases": [
+            "你得尽快回车上去。",
+            "我们可以渡河…"
+          ],
+          "complete": [
+            "水位下降时可以过河。"
+          ],
+          "extra_layers": 0,
+          "gaps": 1,
+          "observations": [
+            [
+              8,
+              [
+                "You need to get back to the car as fast as you can."
+              ]
+            ],
+            [
+              46,
+              [
+                "We ca"
+              ]
+            ],
+            [
+              212,
+              [
+                "We can cr"
+              ]
+            ],
+            [
+              365,
+              [
+                "We can cross t"
+              ]
+            ],
+            [
+              506,
+              [
+                "We can cross the ri"
+              ]
+            ],
+            [
+              657,
+              [
+                "We can cross the river"
+              ]
+            ],
+            [
+              824,
+              [
+                "We can cross the river when"
+              ]
+            ],
+            [
+              991,
+              [
+                "We can cross the river when the w"
+              ]
+            ],
+            [
+              1158,
+              [
+                "We can cross the river when the water"
+              ]
+            ],
+            [
+              1311,
+              [
+                "We can cross the river when the water goes"
+              ]
+            ],
+            [
+              1465,
+              [
+                "We can cross the river when the water goes down."
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "menu": {
+      "ready": 541.3,
+      "cold": 686.6,
+      "first": {
+        "median": 17.8,
+        "p95": 18.1
+      },
+      "all": {
+        "median": 139.9,
+        "p95": 199.0
+      },
+      "cpu": 6.031,
+      "peak_working_set_mib": 443.5,
+      "failures": 0,
+      "pages": [
+        {
+          "expected": 15,
+          "missing": [],
+          "collisions": 0,
+          "kept": 3,
+          "keep_expected": 3,
+          "translations": [
+            [
+              "Full Screen",
+              "全屏"
+            ],
+            [
+              "On",
+              "开"
+            ],
+            [
+              "Resolution",
+              "分辨率"
+            ],
+            [
+              "Display Mode",
+              "显示模式"
+            ],
+            [
+              "Windowed",
+              "窗口化"
+            ],
+            [
+              "Voice Volume",
+              "语音音量"
+            ],
+            [
+              "Music Volume",
+              "音乐音量"
+            ],
+            [
+              "Show Subtitles",
+              "显示字幕"
+            ],
+            [
+              "Off",
+              "关"
+            ],
+            [
+              "Graphics Quality",
+              "画质"
+            ],
+            [
+              "High",
+              "高"
+            ],
+            [
+              "Invert Y Axis",
+              "反转 Y 轴"
+            ],
+            [
+              "No",
+              "否"
+            ],
+            [
+              "Apply Changes",
+              "应用更改"
+            ],
+            [
+              "Back",
+              "返回"
+            ]
+          ]
+        },
+        {
+          "expected": 14,
+          "missing": [],
+          "collisions": 0,
+          "kept": 4,
+          "keep_expected": 4,
+          "translations": [
+            [
+              "Master Volume",
+              "主音量"
+            ],
+            [
+              "Sound Effects",
+              "音效"
+            ],
+            [
+              "On",
+              "开"
+            ],
+            [
+              "SFX Volume",
+              "音效音量"
+            ],
+            [
+              "Audio Language",
+              "语音语言"
+            ],
+            [
+              "English",
+              "英语"
+            ],
+            [
+              "Dialogue Volume",
+              "对白音量"
+            ],
+            [
+              "Subtitles",
+              "字幕"
+            ],
+            [
+              "Off",
+              "关"
+            ],
+            [
+              "Music Volume",
+              "音乐音量"
+            ],
+            [
+              "Speaker Setup",
+              "扬声器设置"
+            ],
+            [
+              "Stereo",
+              "立体声"
+            ],
+            [
+              "Reset to Defaults",
+              "恢复默认设置"
+            ],
+            [
+              "Back",
+              "返回"
+            ]
+          ]
+        },
+        {
+          "expected": 14,
+          "missing": [],
+          "collisions": 0,
+          "kept": 4,
+          "keep_expected": 4,
+          "translations": [
+            [
+              "Mouse Sensitivity",
+              "鼠标灵敏度"
+            ],
+            [
+              "Controller",
+              "手柄"
+            ],
+            [
+              "On",
+              "开"
+            ],
+            [
+              "Invert Y Axis",
+              "反转 Y 轴"
+            ],
+            [
+              "No",
+              "否"
+            ],
+            [
+              "Vibration",
+              "振动"
+            ],
+            [
+              "Off",
+              "关"
+            ],
+            [
+              "Controls",
+              "操作设置"
+            ],
+            [
+              "Keyboard",
+              "键盘"
+            ],
+            [
+              "Move Forward",
+              "前进"
+            ],
+            [
+              "Move Backward",
+              "后退"
+            ],
+            [
+              "Interact",
+              "交互"
+            ],
+            [
+              "Save Changes",
+              "保存更改"
+            ],
+            [
+              "Back",
+              "返回"
+            ]
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "first": 17.6,
+          "all": 147.5,
+          "ok": true,
+          "source": "The bridge is closed.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "The bridge is closed.",
+              "大桥已关闭。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.5,
+          "all": 131.5,
+          "ok": true,
+          "source": "We must find the captain.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We must find the captain.",
+              "我们必须找到船长。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 18.2,
+          "all": 139.9,
+          "ok": true,
+          "source": "Meet me at the station.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Meet me at the station.",
+              "车站见。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.7,
+          "all": 140.4,
+          "ok": true,
+          "source": "The train leaves at noon.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "The train leaves at noon.",
+              "列车中午出发。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.7,
+          "all": 139.7,
+          "ok": true,
+          "source": "Can you hear me?",
+          "results": [
+            [
+              "Can you hear me?",
+              "你能听到我说话吗？"
+            ],
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.4,
+          "all": 147.1,
+          "ok": true,
+          "source": "This door is locked.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "This door is locked.",
+              "这扇门是锁着的。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.5,
+          "all": 137.9,
+          "ok": true,
+          "source": "Wait here until I return.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "Wait here until I return.",
+              "在这里等我回来。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.8,
+          "all": 147.5,
+          "ok": true,
+          "source": "Look behind the waterfall.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Look behind the waterfall.",
+              "看看瀑布后面。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 18.0,
+          "all": 139.0,
+          "ok": true,
+          "source": "The roads are safe now.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "The roads are safe now.",
+              "道路现在安全了。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 18.1,
+          "all": 130.8,
+          "ok": true,
+          "source": "I lost my map.",
+          "results": [
+            [
+              "I lost my map.",
+              "地图丢了。"
+            ],
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.8,
+          "all": 155.7,
+          "ok": true,
+          "source": "Bring me 5 apples.",
+          "results": [
+            [
+              "Bring me 5 apples.",
+              "给我5个苹果。"
+            ],
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.6,
+          "all": 322.1,
+          "ok": true,
+          "source": "The river is too deep.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "The river is too deep.",
+              "河道过深。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 18.1,
+          "all": 139.9,
+          "ok": true,
+          "source": "Dinner is ready.",
+          "results": [
+            [
+              "Dinner is ready.",
+              "晚餐准备好了。"
+            ],
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.8,
+          "all": 138.6,
+          "ok": true,
+          "source": "Press [F] to talk.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "Press [F] to talk.",
+              "按[F]说话。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.4,
+          "all": 199.0,
+          "ok": true,
+          "source": "There are 2 boats left.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "There are 2 boats left.",
+              "还剩2艘船只。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.8,
+          "all": 139.0,
+          "ok": true,
+          "source": "The shop opens tomorrow.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "The shop opens tomorrow.",
+              "店明天开业。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.8,
+          "all": 138.5,
+          "ok": true,
+          "source": "I can see the lighthouse.",
+          "results": [
+            [
+              "I can see the lighthouse.",
+              "我可以看到灯塔。"
+            ],
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.7,
+          "all": 158.2,
+          "ok": true,
+          "source": "Keep the lantern lit.",
+          "results": [
+            [
+              "Keep the lantern lit.",
+              "确保灯笼仍然被点着。"
+            ],
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 17.8,
+          "all": 139.6,
+          "ok": true,
+          "source": "Follow the blue lights.",
+          "results": [
+            [
+              "Follow the blue lights.",
+              "跟着蓝色的灯。"
+            ],
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        },
+        {
+          "first": 18.0,
+          "all": 140.8,
+          "ok": true,
+          "source": "We need to cross the valley.",
+          "results": [
+            [
+              "Let's take the train.",
+              "我们坐火车吧。"
+            ],
+            [
+              "Press [E] to continue.",
+              "按[E]继续。"
+            ],
+            [
+              "We can wait here.",
+              "我们可以在这里等。"
+            ],
+            [
+              "We need a new plan.",
+              "我们需要一个新的计划。"
+            ],
+            [
+              "We need to cross the valley.",
+              "我们需要穿越山谷。"
+            ],
+            [
+              "Where is the station?",
+              "车站在哪儿？"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optional": {
+    "used": 0,
+    "late": 0,
+    "errors": 0
+  }
+}

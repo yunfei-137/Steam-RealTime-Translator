@@ -1,0 +1,736 @@
+{
+  "rows": [
+    {
+      "source": "I can't afford to fail.",
+      "duration": 0.8,
+      "grab": 0.1,
+      "read": 87.4,
+      "at": 111.3,
+      "remaining": 688.7,
+      "zh": [
+        "我不能失败。"
+      ],
+      "layers": [
+        "我不能失败。"
+      ],
+      "raw": [
+        "I can't afford to fail."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 1,
+        "frame": 1,
+        "tracks": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ocr_ms": 85.3,
+        "last_model_batch_ms": 18.4,
+        "after_read_ms": 23.9,
+        "layer_ms": 3.3,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Please keep the heater on.",
+      "duration": 1.2,
+      "grab": 3.6,
+      "read": 21.6,
+      "at": 38.8,
+      "remaining": 1161.2,
+      "zh": [
+        "让暖气开着。"
+      ],
+      "layers": [
+        "我不能失败。",
+        "让暖气开着。"
+      ],
+      "raw": [
+        "I can't afford to fail.",
+        "Please keep the heater on."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 7,
+        "frame": 7,
+        "tracks": [
+          [
+            1,
+            3
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 16.6,
+        "after_read_ms": 17.2,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "She isn't their mother.",
+      "duration": 0.8,
+      "grab": 61.0,
+      "read": 78.8,
+      "at": 95.9,
+      "remaining": 704.1,
+      "zh": [
+        "她不是他们的母亲。"
+      ],
+      "layers": [
+        "让暖气开着。",
+        "她不是他们的母亲。"
+      ],
+      "raw": [
+        "Please keep the heater on.",
+        "She isn't their mother."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 25,
+        "frame": 25,
+        "tracks": [
+          [
+            1,
+            4
+          ]
+        ],
+        "ocr_ms": 17.3,
+        "last_model_batch_ms": 16.6,
+        "after_read_ms": 17.1,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "You have our back.",
+      "duration": 1.2,
+      "grab": 64.1,
+      "read": 166.6,
+      "at": 184.3,
+      "remaining": 1015.7,
+      "zh": [
+        "你会支持我们的。"
+      ],
+      "layers": [
+        "她不是他们的母亲。",
+        "你会支持我们的。"
+      ],
+      "raw": [
+        "She isn't their mother.",
+        "You have",
+        "You have our back."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 37,
+        "frame": 38,
+        "tracks": [
+          [
+            1,
+            6
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 17.4,
+        "after_read_ms": 17.7,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "It is getting cold outside.",
+      "duration": 0.8,
+      "grab": 16.3,
+      "read": 51.2,
+      "at": 68.6,
+      "remaining": 731.4,
+      "zh": [
+        "外面越来越冷了。"
+      ],
+      "layers": [
+        "你会支持我们的。",
+        "外面越来越冷了。"
+      ],
+      "raw": [
+        "You have our back.",
+        "It is getting cold outside."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 54,
+        "frame": 54,
+        "tracks": [
+          [
+            1,
+            7
+          ]
+        ],
+        "ocr_ms": 34.1,
+        "last_model_batch_ms": 17.0,
+        "after_read_ms": 17.4,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The lights went out.",
+      "duration": 1.2,
+      "grab": 32.7,
+      "read": 51.3,
+      "at": 69.1,
+      "remaining": 1130.9,
+      "zh": [
+        "灯灭了。"
+      ],
+      "layers": [
+        "外面越来越冷了。",
+        "灯灭了。"
+      ],
+      "raw": [
+        "It is getting cold outside.",
+        "The lights went out."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 66,
+        "frame": 66,
+        "tracks": [
+          [
+            1,
+            8
+          ]
+        ],
+        "ocr_ms": 17.8,
+        "last_model_batch_ms": 17.1,
+        "after_read_ms": 17.8,
+        "layer_ms": 1.2,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "He needs a hand.",
+      "duration": 0.8,
+      "grab": 27.6,
+      "read": 45.8,
+      "at": 148.8,
+      "remaining": 651.2,
+      "zh": [
+        "他需要帮忙。"
+      ],
+      "layers": [
+        "灯灭了。",
+        "他需要帮忙。"
+      ],
+      "raw": [
+        "The lights went out.",
+        "He needs a hand."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 84,
+        "frame": 84,
+        "tracks": [
+          [
+            1,
+            9
+          ]
+        ],
+        "ocr_ms": 17.7,
+        "last_model_batch_ms": 102.6,
+        "after_read_ms": 103.0,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "It's all over now.",
+      "duration": 1.2,
+      "grab": 41.2,
+      "read": 59.4,
+      "at": 127.7,
+      "remaining": 1072.3,
+      "zh": [
+        "都结束了。",
+        "这是都结束了。"
+      ],
+      "layers": [
+        "他需要帮忙。",
+        "都结束了。",
+        "都结束了。 | 这是"
+      ],
+      "raw": [
+        "He needs a hand.",
+        "It's all over now."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 96,
+        "frame": 96,
+        "tracks": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 67.8,
+        "after_read_ms": 68.3,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Don't count on it.",
+      "duration": 0.8,
+      "grab": 64.8,
+      "read": 82.6,
+      "at": 132.9,
+      "remaining": 667.1,
+      "zh": [
+        "别指望它。"
+      ],
+      "layers": [
+        "都结束了。 | 这是",
+        "这是",
+        "别指望它。 | 这是",
+        "别指望它。"
+      ],
+      "raw": [
+        "It's all over now.",
+        "Don't count on it."
+      ],
+      "old_after_read": 10,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 114,
+        "frame": 114,
+        "tracks": [
+          [
+            1,
+            11
+          ]
+        ],
+        "ocr_ms": 17.2,
+        "last_model_batch_ms": 49.8,
+        "after_read_ms": 50.3,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      },
+      "old_last_ms": 298.8
+    },
+    {
+      "source": "I'm running low on fuel.",
+      "duration": 1.2,
+      "grab": 53.1,
+      "read": null,
+      "at": null,
+      "remaining": 0,
+      "zh": [],
+      "layers": [
+        "别指望它。",
+        "我正在运行Iow的燃料。"
+      ],
+      "raw": [
+        "Don't count on it.",
+        "I'm running Iow on fuel."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0
+    },
+    {
+      "source": "We are not alone.",
+      "duration": 0.8,
+      "grab": 1.9,
+      "read": 19.4,
+      "at": 102.8,
+      "remaining": 697.2,
+      "zh": [
+        "我们并非孤立无援。"
+      ],
+      "layers": [
+        "我正在运行Iow的燃料。",
+        "我们并非孤立无援。"
+      ],
+      "raw": [
+        "I'm running Iow on fuel.",
+        "We are not alone."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 142,
+        "frame": 142,
+        "tracks": [
+          [
+            1,
+            13
+          ]
+        ],
+        "ocr_ms": 16.9,
+        "last_model_batch_ms": 82.6,
+        "after_read_ms": 83.4,
+        "layer_ms": 1.2,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "He left the keys upstairs.",
+      "duration": 1.2,
+      "grab": 56.8,
+      "read": 74.5,
+      "at": 160.1,
+      "remaining": 1039.9,
+      "zh": [
+        "他把钥匙留在楼上了。"
+      ],
+      "layers": [
+        "我们并非孤立无援。",
+        "他把钥匙留在楼上了。"
+      ],
+      "raw": [
+        "We are not alone.",
+        "He left the keys upstairs."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 155,
+        "frame": 155,
+        "tracks": [
+          [
+            1,
+            14
+          ]
+        ],
+        "ocr_ms": 17.1,
+        "last_model_batch_ms": 83.9,
+        "after_read_ms": 85.6,
+        "layer_ms": 2.2,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Wait until the sun comes up.",
+      "duration": 0.8,
+      "grab": 45.8,
+      "read": 64.5,
+      "at": 182.8,
+      "remaining": 617.2,
+      "zh": [
+        "等太阳出。"
+      ],
+      "layers": [
+        "他把钥匙留在楼上了。",
+        "等太阳出。"
+      ],
+      "raw": [
+        "He left the keys upstairs.",
+        "Wait until the sun comes up."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 173,
+        "frame": 173,
+        "tracks": [
+          [
+            1,
+            15
+          ]
+        ],
+        "ocr_ms": 18.1,
+        "last_model_batch_ms": 118.0,
+        "after_read_ms": 118.3,
+        "layer_ms": 0.7,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "I'm not taking any chances.",
+      "duration": 1.2,
+      "grab": 12.8,
+      "read": 31.3,
+      "at": 100.3,
+      "remaining": 1099.7,
+      "zh": [
+        "我不会冒险的。"
+      ],
+      "layers": [
+        "等太阳出。",
+        "我不会冒险的。"
+      ],
+      "raw": [
+        "Wait until the sun comes up.",
+        "I'm not taking any chances."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 184,
+        "frame": 184,
+        "tracks": [
+          [
+            1,
+            16
+          ]
+        ],
+        "ocr_ms": 17.9,
+        "last_model_batch_ms": 68.3,
+        "after_read_ms": 69.0,
+        "layer_ms": 1.0,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Turn the fan off!",
+      "duration": 0.8,
+      "grab": 27.3,
+      "read": 46.0,
+      "at": 63.3,
+      "remaining": 736.7,
+      "zh": [
+        "关掉风扇！"
+      ],
+      "layers": [
+        "我不会冒险的。",
+        "关掉风扇！"
+      ],
+      "raw": [
+        "I'm not taking any chances.",
+        "Turn the fan off!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 202,
+        "frame": 202,
+        "tracks": [
+          [
+            1,
+            17
+          ]
+        ],
+        "ocr_ms": 18.0,
+        "last_model_batch_ms": 17.2,
+        "after_read_ms": 17.3,
+        "layer_ms": 0.5,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The first floor is empty.",
+      "duration": 1.2,
+      "grab": 25.5,
+      "read": 43.7,
+      "at": 144.5,
+      "remaining": 1055.5,
+      "zh": [
+        "一楼为空。"
+      ],
+      "layers": [
+        "关掉风扇！",
+        "一楼为空。"
+      ],
+      "raw": [
+        "Turn the fan off!",
+        "The first floor is empty."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 214,
+        "frame": 214,
+        "tracks": [
+          [
+            1,
+            18
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 100.8,
+        "after_read_ms": 100.8,
+        "layer_ms": 0.4,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "There is no way out.",
+      "duration": 0.8,
+      "grab": 33.3,
+      "read": 51.1,
+      "at": 135.9,
+      "remaining": 664.1,
+      "zh": [
+        "没有出路。"
+      ],
+      "layers": [
+        "一楼为空。",
+        "没有出路。"
+      ],
+      "raw": [
+        "The first floor is empty.",
+        "There is no way out."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 232,
+        "frame": 232,
+        "tracks": [
+          [
+            1,
+            19
+          ]
+        ],
+        "ocr_ms": 17.5,
+        "last_model_batch_ms": 84.3,
+        "after_read_ms": 84.8,
+        "layer_ms": 0.6,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "How long will it take?",
+      "duration": 1.2,
+      "grab": 30.9,
+      "read": 66.2,
+      "at": 151.4,
+      "remaining": 1048.6,
+      "zh": [
+        "还要多久？"
+      ],
+      "layers": [
+        "没有出路。",
+        "还要多久？"
+      ],
+      "raw": [
+        "There is no way out.",
+        "How long will it take?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 244,
+        "frame": 244,
+        "tracks": [
+          [
+            1,
+            20
+          ]
+        ],
+        "ocr_ms": 34.7,
+        "last_model_batch_ms": 84.7,
+        "after_read_ms": 85.2,
+        "layer_ms": 0.8,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "She won't let us go.",
+      "duration": 0.8,
+      "grab": 40.1,
+      "read": 57.8,
+      "at": 158.6,
+      "remaining": 641.4,
+      "zh": [
+        "她不会让我们走的。"
+      ],
+      "layers": [
+        "还要多久？",
+        "她不会让我们走的。"
+      ],
+      "raw": [
+        "How long will it take?",
+        "She won't let us go."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 262,
+        "frame": 262,
+        "tracks": [
+          [
+            1,
+            21
+          ]
+        ],
+        "ocr_ms": 17.3,
+        "last_model_batch_ms": 100.1,
+        "after_read_ms": 100.8,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Tell me when he arrives.",
+      "duration": 1.2,
+      "grab": 51.1,
+      "read": 221.5,
+      "at": 305.6,
+      "remaining": 894.4,
+      "zh": [
+        "等他来了，就告诉我。"
+      ],
+      "layers": [
+        "她不会让我们走的。",
+        "告诉我什么时候",
+        "等他来了，就告诉我。"
+      ],
+      "raw": [
+        "She won't let us go.",
+        "Tell me when",
+        "Tell me when he arrives."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 274,
+        "frame": 276,
+        "tracks": [
+          [
+            1,
+            23
+          ]
+        ],
+        "ocr_ms": 17.6,
+        "last_model_batch_ms": 83.5,
+        "after_read_ms": 84.1,
+        "layer_ms": 0.9,
+        "direct": 0,
+        "hits": 0
+      }
+    }
+  ]
+}

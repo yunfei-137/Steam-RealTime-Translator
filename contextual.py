@@ -124,6 +124,17 @@ def naturalize(source):
                 "taken":"improved" if positive else "got worse",
                 "taking":"improving" if positive else "getting worse"}[m[1].lower()]
     s=CHANGE.sub(change,source)
+    # Paraphrase productive structures before inference; preserve unknown nouns.
+    s=re.sub(r"\bget out of (here|there) if\b","escape if",s,flags=re.I)
+    s=re.sub(r"\brunning low on\b","almost out of",s,flags=re.I)
+    s=re.sub(r"\bdo not want to leave without (?=(?:my|his|her|our|your|their) (?:brother|sister|family|friends?|parents?|children)\b)",
+             "do not want to abandon ",s,flags=re.I)
+    s=re.sub(r"^The (road|path|entrance|exit|street|bridge|door) is blocked by ((?:a|an|the) [a-z ]+)([.!]?)$",
+             lambda m:m[2].capitalize()+" is blocking the "+m[1]+m[3],s,flags=re.I)
+    s=re.sub(r"\b(?:can only carry|can only bring) enough (food|water|fuel|medicine) for (two|three|four|five|six|seven|eight|nine|ten) (more )?(days|weeks|hours)\b",
+             lambda m:"can only carry "+m[2]+" "+m[4]+"' worth of "+m[1],s,flags=re.I)
+    s=re.sub(r"^It(?:'s| is) (late|early|dark|cold|hot)([.!]?)$",r"It is already \1\2",s,flags=re.I)
+    s=re.sub(r"\buntil the sun (comes up|goes down)\b",lambda m:"until "+("sunrise" if m[1].lower()=="comes up" else "sunset"),s,flags=re.I)
     s=re.sub(r"\bcannot (leave|go) without (me|him|her|them|us|you)\b",
              r"must not \1 without \2",s,flags=re.I)
     # In polite requests, 'I think ... gonna' softens intent.

@@ -12,6 +12,7 @@ from contextual import pair_interactions,contextual_label,SceneNames
 from copy import copy
 import re
 from local_mt import backend
+from quality24 import clean
 
 
 class Worker:
@@ -375,6 +376,8 @@ class Pipeline:
         self.new_session()
 
     def new_session(self):
+        clean.cache_clear()
+        self.invalid_outputs=0
         self.frames=self.ocr_count=self.translation_count=0
         self.returned=self.success=self.hits=self.discarded=self.direct=0
         self.previews=0
@@ -476,7 +479,7 @@ class Pipeline:
         # Accelerate cheap frames without saturating a large display.
         if self.menu or (self.reused and self.last_frame and self.last_frame-self.last_ocr>1.2):
             return .12
-        return max(.065,min(.12,self.ocr_ms*.0012))
+        return max(.060,min(.12,self.ocr_ms*.0012))
 
     def due(self,track,now):
         text=track.reading.text
@@ -503,7 +506,8 @@ class Pipeline:
         return self.tracks if self.global_mode else {0:self.dialogue}
 
     def outputs(self):
-        return [(i,*display) for i,t in self.live().items() if (display:=t.shown())]
+        return [(i,display[0],safe) for i,t in self.live().items() if (display:=t.shown())
+                and (safe:=clean(display[0].text,display[1]))]
 
     def reserved(self):
         return tuple(t.reading.box for t in self.live().values() if t.reading)+self.obstacles
@@ -695,23 +699,28 @@ class Pipeline:
             if error:
                 raise RuntimeError(error)
             for tickets,output in zip(submitted,values):
+                original=output
                 self.success+=int(bool(output))
                 for i,version in tickets:
+                    output=original
                     parent=live.get(i)
                     t=next((u for u in parent.parts or [parent] if u.ticket is version),None) if parent else None
                     if not t and not isinstance(version,tuple):
                         t=next((u for tr in live.values() for u in tr.parts or [tr]
                                 if u.ticket is version),None)
                     if isinstance(version,tuple) and parent and parent.preview==version and not parent.output:
+                        output=clean(version[1],output)
                         if output:
                             parent.preliminary=output.rstrip("。.!！…")+"…"
                             self.previews+=1
                     elif t:
+                        if output and isinstance(t.cache_key,tuple) and t.cache_key[1]=='entity':
+                            output=re.sub(r"\{([A-Za-z'-]+)\}",r"\1",output)
+                        output=clean(t.reading.text,output)
                         if output:
-                            if isinstance(t.cache_key,tuple) and t.cache_key[1]=="entity":
-                                output=re.sub(r"\{([A-Za-z'-]+)\}",r"\1",output)
                             t.accept(t.serial,dialogue_punctuation(t.reading.text,output))
                         else:
+                            self.invalid_outputs+=1
                             t.failed=True
                             t.requested=None
                     else:
@@ -732,6 +741,12 @@ class Pipeline:
                         bool(live[i].parts and not finished(text) and len(text)<3 and not item(text)))
             if t.fragment:
                 continue
+            # In a multi-clause track, do not publish a bare subject as a
+            # complete second sentence. A finished reply always bypasses this.
+            if (live[i].parts and not finished(text)
+                    and re.fullmatch(r"(?:there|it|he|she|we|they|you)(?:['’](?:s|re|ll|ve))?",text,re.I)
+                    and t.observations<3 and now-t.since<.36):
+                continue
             feed=self.names.protect(text)
             if feed!=text:
                 key=("en-zh/argos1.9/v23","entity",feed)
@@ -739,12 +754,15 @@ class Pipeline:
                 key=("en-zh/hy1.5/v23","menu" if self.menu else "dialogue",text)
             else:
                 key=text
+            if key in self.cache and not clean(text,self.cache[key]):
+                del self.cache[key]
+                self.invalid_outputs+=1
             if key in self.cache:
                 self.hits+=1
-                t.output=self.cache[key]
+                t.output=clean(text,self.cache[key])
                 self.cache.move_to_end(key)
             elif (match:=term(text) if self.menu else (contextual_label(text) if text.isupper() or " " in text else None) or item(text,immediate=True) or negative_clause(text)):
-                t.output=match
+                t.output=clean(text,match)
                 self.direct+=1
             elif (self.batch is None and (len(pending)<8 or feed in pending)
                   and self.ocr_started is None and self.due(t,now)):

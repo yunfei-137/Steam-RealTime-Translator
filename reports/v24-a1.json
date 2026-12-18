@@ -1,0 +1,1309 @@
+{
+  "total": {
+    "n": 32,
+    "on_time": 32,
+    "read": 32,
+    "shown": 32,
+    "wrong": 0,
+    "median": 166.0,
+    "p95": 377.7,
+    "mean_spare_ms": 827.1
+  },
+  "groups": {
+    "0.5": {
+      "n": 8,
+      "on_time": 8,
+      "read": 8,
+      "shown": 8,
+      "wrong": 0,
+      "median": 166.0,
+      "p95": 377.7,
+      "mean_spare_ms": 296.0
+    },
+    "0.8": {
+      "n": 8,
+      "on_time": 8,
+      "read": 8,
+      "shown": 8,
+      "wrong": 0,
+      "median": 157.5,
+      "p95": 262.8,
+      "mean_spare_ms": 649.6
+    },
+    "1.2": {
+      "n": 8,
+      "on_time": 8,
+      "read": 8,
+      "shown": 8,
+      "wrong": 0,
+      "median": 144.9,
+      "p95": 269.1,
+      "mean_spare_ms": 1032.1
+    },
+    "1.6": {
+      "n": 8,
+      "on_time": 8,
+      "read": 8,
+      "shown": 8,
+      "wrong": 0,
+      "median": 282.6,
+      "p95": 531.0,
+      "mean_spare_ms": 1330.9
+    }
+  },
+  "ready_ms": 3997.7,
+  "elapsed": 32.8,
+  "cpu_s": 3.797,
+  "peak_mib": 166.5,
+  "frames": 351,
+  "checks": 1071,
+  "ocr": 37,
+  "ocr_s": 2.202,
+  "translate_s": 1.463,
+  "paints": 57,
+  "stale_ticks": 0,
+  "blank_ticks": 0,
+  "transient_overlaps": 0,
+  "rows": [
+    {
+      "source": "Wait!",
+      "duration": 0.5,
+      "grab": 0.3,
+      "read": 165.2,
+      "at": 165.2,
+      "remaining": 334.8,
+      "zh": [
+        "等等！"
+      ],
+      "layers": [
+        "等等！"
+      ],
+      "raw": [
+        "Wait!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 1,
+        "frame": 1,
+        "tracks": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ocr_ms": 152.4,
+        "last_model_batch_ms": 0,
+        "after_read_ms": 0.0,
+        "layer_ms": 10.5,
+        "direct": 1,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Take the flashlight",
+      "duration": 0.8,
+      "grab": 86.8,
+      "read": 178.7,
+      "at": 178.7,
+      "remaining": 621.3,
+      "zh": [
+        "拿起手电筒"
+      ],
+      "layers": [
+        "等等！",
+        "拿起手电筒"
+      ],
+      "raw": [
+        "Wait!",
+        "Take the flashlight"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 5,
+        "frame": 5,
+        "tracks": [
+          [
+            1,
+            3
+          ]
+        ],
+        "ocr_ms": 83.6,
+        "last_model_batch_ms": 0,
+        "after_read_ms": 0.0,
+        "layer_ms": 6.2,
+        "direct": 2,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Where is the exit?",
+      "duration": 1.2,
+      "grab": 63.8,
+      "read": 134.3,
+      "at": 134.3,
+      "remaining": 1065.7,
+      "zh": [
+        "出口在哪儿？"
+      ],
+      "layers": [
+        "拿起手电筒",
+        "出口在哪儿？"
+      ],
+      "raw": [
+        "Take the flashlight",
+        "Where is the exit?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 11,
+        "frame": 11,
+        "tracks": [
+          [
+            1,
+            4
+          ]
+        ],
+        "ocr_ms": 67.0,
+        "last_model_batch_ms": 0,
+        "after_read_ms": 0.0,
+        "layer_ms": 2.5,
+        "direct": 3,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We need a spark plug.",
+      "duration": 1.6,
+      "grab": 84.3,
+      "read": 230.5,
+      "at": 230.5,
+      "remaining": 1369.5,
+      "zh": [
+        "我们需要火花塞。"
+      ],
+      "layers": [
+        "出口在哪儿？",
+        "我们需要火花塞。"
+      ],
+      "raw": [
+        "Where is the exit?",
+        "We need a",
+        "We need a spark plug."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 23,
+        "frame": 24,
+        "tracks": [
+          [
+            1,
+            6
+          ]
+        ],
+        "ocr_ms": 18.2,
+        "last_model_batch_ms": 0,
+        "after_read_ms": 0.0,
+        "layer_ms": 24.6,
+        "direct": 4,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Run!",
+      "duration": 0.5,
+      "grab": 121.2,
+      "read": 140.6,
+      "at": 140.6,
+      "remaining": 359.4,
+      "zh": [
+        "快跑！"
+      ],
+      "layers": [
+        "我们需要火花塞。",
+        "快跑！"
+      ],
+      "raw": [
+        "We need a spark plug.",
+        "Run!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 45,
+        "frame": 45,
+        "tracks": [
+          [
+            1,
+            7
+          ]
+        ],
+        "ocr_ms": 18.1,
+        "last_model_batch_ms": 0,
+        "after_read_ms": 0.0,
+        "layer_ms": 0.8,
+        "direct": 5,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Go back inside",
+      "duration": 0.8,
+      "grab": 35.2,
+      "read": 53.8,
+      "at": 262.8,
+      "remaining": 537.2,
+      "zh": [
+        "回到室内去。"
+      ],
+      "layers": [
+        "快跑！",
+        "回到室内去。"
+      ],
+      "raw": [
+        "Run!",
+        "Go back inside"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 50,
+        "frame": 50,
+        "tracks": [
+          [
+            1,
+            8
+          ]
+        ],
+        "ocr_ms": 18.1,
+        "last_model_batch_ms": 175.2,
+        "after_read_ms": 209.0,
+        "layer_ms": 1.4,
+        "direct": 5,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Open the gate.",
+      "duration": 1.2,
+      "grab": 56.0,
+      "read": 75.4,
+      "at": 75.4,
+      "remaining": 1124.6,
+      "zh": [
+        "打开大门。"
+      ],
+      "layers": [
+        "回到室内去。",
+        "打开大门。"
+      ],
+      "raw": [
+        "Go back inside",
+        "Open the gate."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 62,
+        "frame": 62,
+        "tracks": [
+          [
+            1,
+            9
+          ]
+        ],
+        "ocr_ms": 18.0,
+        "last_model_batch_ms": 175.2,
+        "after_read_ms": 0.0,
+        "layer_ms": 0.9,
+        "direct": 6,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Don't leave me here.",
+      "duration": 1.6,
+      "grab": 61.7,
+      "read": 80.0,
+      "at": 149.3,
+      "remaining": 1450.7,
+      "zh": [
+        "别把我丢在这儿。"
+      ],
+      "layers": [
+        "打开大门。",
+        "别把我丢在这儿。"
+      ],
+      "raw": [
+        "Open the gate.",
+        "Don't leave me here."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 80,
+        "frame": 80,
+        "tracks": [
+          [
+            1,
+            10
+          ]
+        ],
+        "ocr_ms": 17.9,
+        "last_model_batch_ms": 68.2,
+        "after_read_ms": 69.3,
+        "layer_ms": 1.3,
+        "direct": 6,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Spark Plug",
+      "duration": 0.5,
+      "grab": 131.0,
+      "read": 166.8,
+      "at": 166.8,
+      "remaining": 333.2,
+      "zh": [
+        "火花塞"
+      ],
+      "layers": [
+        "别把我丢在这儿。",
+        "火花塞"
+      ],
+      "raw": [
+        "Don't leave me here.",
+        "Spark Plug"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 102,
+        "frame": 102,
+        "tracks": [
+          [
+            1,
+            11
+          ]
+        ],
+        "ocr_ms": 34.2,
+        "last_model_batch_ms": 68.2,
+        "after_read_ms": 0.0,
+        "layer_ms": 0.6,
+        "direct": 7,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Look at the engine",
+      "duration": 0.8,
+      "grab": 45.2,
+      "read": 81.0,
+      "at": 81.0,
+      "remaining": 719.0,
+      "zh": [
+        "查看发动机"
+      ],
+      "layers": [
+        "火花塞",
+        "查看发动机"
+      ],
+      "raw": [
+        "Spark Plug",
+        "Look at the engine"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 107,
+        "frame": 107,
+        "tracks": [
+          [
+            1,
+            12
+          ]
+        ],
+        "ocr_ms": 34.0,
+        "last_model_batch_ms": 16.5,
+        "after_read_ms": 0.0,
+        "layer_ms": 1.0,
+        "direct": 8,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We should wait.",
+      "duration": 1.2,
+      "grab": 36.1,
+      "read": 87.5,
+      "at": 155.4,
+      "remaining": 1044.6,
+      "zh": [
+        "我们应该等待。"
+      ],
+      "layers": [
+        "查看发动机",
+        "我们应该等待。"
+      ],
+      "raw": [
+        "Look at the engine",
+        "We should wait."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 119,
+        "frame": 119,
+        "tracks": [
+          [
+            1,
+            13
+          ]
+        ],
+        "ocr_ms": 51.0,
+        "last_model_batch_ms": 67.3,
+        "after_read_ms": 67.9,
+        "layer_ms": 0.8,
+        "direct": 8,
+        "hits": 0
+      }
+    },
+    {
+      "source": "You can trust me.",
+      "duration": 1.6,
+      "grab": 39.4,
+      "read": 57.9,
+      "at": 75.7,
+      "remaining": 1524.3,
+      "zh": [
+        "你可以相信我。"
+      ],
+      "layers": [
+        "我们应该等待。",
+        "你可以相信我。"
+      ],
+      "raw": [
+        "We should wait.",
+        "You can trust me."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 137,
+        "frame": 137,
+        "tracks": [
+          [
+            1,
+            14
+          ]
+        ],
+        "ocr_ms": 17.7,
+        "last_model_batch_ms": 17.0,
+        "after_read_ms": 17.8,
+        "layer_ms": 1.3,
+        "direct": 8,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Not now.",
+      "duration": 0.5,
+      "grab": 18.0,
+      "read": 52.6,
+      "at": 136.1,
+      "remaining": 363.9,
+      "zh": [
+        "现在不行。"
+      ],
+      "layers": [
+        "你可以相信我。",
+        "现在不行。"
+      ],
+      "raw": [
+        "You can trust me.",
+        "Not now."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 159,
+        "frame": 159,
+        "tracks": [
+          [
+            1,
+            15
+          ]
+        ],
+        "ocr_ms": 34.0,
+        "last_model_batch_ms": 83.3,
+        "after_read_ms": 83.5,
+        "layer_ms": 0.6,
+        "direct": 8,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Check the battery",
+      "duration": 0.8,
+      "grab": 0.4,
+      "read": 52.1,
+      "at": 52.1,
+      "remaining": 747.9,
+      "zh": [
+        "检查电池"
+      ],
+      "layers": [
+        "现在不行。",
+        "检查电池"
+      ],
+      "raw": [
+        "Not now.",
+        "Check the battery"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 165,
+        "frame": 165,
+        "tracks": [
+          [
+            1,
+            16
+          ]
+        ],
+        "ocr_ms": 51.0,
+        "last_model_batch_ms": 83.3,
+        "after_read_ms": 0.0,
+        "layer_ms": 0.4,
+        "direct": 9,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We have to go.",
+      "duration": 1.2,
+      "grab": 13.2,
+      "read": 48.1,
+      "at": 99.8,
+      "remaining": 1100.2,
+      "zh": [
+        "我们得走了。"
+      ],
+      "layers": [
+        "检查电池",
+        "我们得走了。"
+      ],
+      "raw": [
+        "Check the battery",
+        "We have to go."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 177,
+        "frame": 177,
+        "tracks": [
+          [
+            1,
+            17
+          ]
+        ],
+        "ocr_ms": 34.5,
+        "last_model_batch_ms": 51.0,
+        "after_read_ms": 51.7,
+        "layer_ms": 1.1,
+        "direct": 9,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We have to stay.",
+      "duration": 1.6,
+      "grab": 19.9,
+      "read": 38.9,
+      "at": 110.1,
+      "remaining": 1489.9,
+      "zh": [
+        "我们必须留下来。"
+      ],
+      "layers": [
+        "我们得走了。",
+        "我们必须留下来。"
+      ],
+      "raw": [
+        "We have to go.",
+        "We have to stay."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 195,
+        "frame": 195,
+        "tracks": [
+          [
+            1,
+            18
+          ]
+        ],
+        "ocr_ms": 18.1,
+        "last_model_batch_ms": 70.0,
+        "after_read_ms": 71.2,
+        "layer_ms": 2.0,
+        "direct": 9,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Stop!",
+      "duration": 0.5,
+      "grab": 127.2,
+      "read": 222.6,
+      "at": 222.6,
+      "remaining": 277.4,
+      "zh": [
+        "停下！"
+      ],
+      "layers": [
+        "我们必须留下来。",
+        "停下！"
+      ],
+      "raw": [
+        "We have to stay.",
+        "Stop!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 217,
+        "frame": 217,
+        "tracks": [
+          [
+            1,
+            19
+          ]
+        ],
+        "ocr_ms": 86.6,
+        "last_model_batch_ms": 70.0,
+        "after_read_ms": 0.0,
+        "layer_ms": 7.5,
+        "direct": 10,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Fire Hydrant",
+      "duration": 0.8,
+      "grab": 22.5,
+      "read": 79.9,
+      "at": 79.9,
+      "remaining": 720.1,
+      "zh": [
+        "消防栓"
+      ],
+      "layers": [
+        "停下！",
+        "消防栓"
+      ],
+      "raw": [
+        "Stop!",
+        "Fire Hydrant"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 220,
+        "frame": 220,
+        "tracks": [
+          [
+            1,
+            20
+          ]
+        ],
+        "ocr_ms": 50.9,
+        "last_model_batch_ms": 70.0,
+        "after_read_ms": 0.0,
+        "layer_ms": 5.5,
+        "direct": 11,
+        "hits": 0
+      }
+    },
+    {
+      "source": "The door is locked.",
+      "duration": 1.2,
+      "grab": 16.3,
+      "read": 136.5,
+      "at": 265.5,
+      "remaining": 934.5,
+      "zh": [
+        "门被锁了。"
+      ],
+      "layers": [
+        "消防栓",
+        "门被锁了。"
+      ],
+      "raw": [
+        "Fire Hydrant",
+        "The door is locked."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 231,
+        "frame": 231,
+        "tracks": [
+          [
+            1,
+            21
+          ]
+        ],
+        "ocr_ms": 118.2,
+        "last_model_batch_ms": 122.5,
+        "after_read_ms": 129.0,
+        "layer_ms": 7.8,
+        "direct": 11,
+        "hits": 0
+      }
+    },
+    {
+      "source": "We need to find some water.",
+      "duration": 1.6,
+      "grab": 10.2,
+      "read": 359.4,
+      "at": 531.0,
+      "remaining": 1069.0,
+      "zh": [
+        "我们需要找到一些水。"
+      ],
+      "layers": [
+        "门被锁了。",
+        "我们需要找到",
+        "我们需要找到一些水。"
+      ],
+      "raw": [
+        "The door is locked.",
+        "We need to find",
+        "We need to find some water."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 240,
+        "frame": 242,
+        "tracks": [
+          [
+            1,
+            23
+          ]
+        ],
+        "ocr_ms": 84.1,
+        "last_model_batch_ms": 117.2,
+        "after_read_ms": 171.6,
+        "layer_ms": 55.5,
+        "direct": 11,
+        "hits": 0
+      }
+    },
+    {
+      "source": "Get out!",
+      "duration": 0.5,
+      "grab": 21.8,
+      "read": 158.5,
+      "at": 377.7,
+      "remaining": 122.3,
+      "zh": [
+        "滚出去！"
+      ],
+      "layers": [
+        "我们需要找到一些水。",
+        "滚出去！"
+      ],
+      "raw": [
+        "We need to find some water.",
+        "Get out!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 252,
+        "frame": 252,
+        "tracks": [
+          [
+            1,
+            24
+          ]
+        ],
+        "ocr_ms": 134.8,
+        "last_model_batch_ms": 131.1,
+        "after_read_ms": 219.2,
+        "layer_ms": 88.8,
+        "direct": 11,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Use a wrench.",
+      "duration": 0.8,
+      "grab": 43.6,
+      "read": 147.3,
+      "at": 147.3,
+      "remaining": 652.7,
+      "zh": [
+        "使用扳手。"
+      ],
+      "layers": [
+        "滚出去！",
+        "使用扳手。"
+      ],
+      "raw": [
+        "Get out!",
+        "Use a wrench."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 255,
+        "frame": 255,
+        "tracks": [
+          [
+            1,
+            25
+          ]
+        ],
+        "ocr_ms": 100.2,
+        "last_model_batch_ms": 131.1,
+        "after_read_ms": 0.0,
+        "layer_ms": 2.6,
+        "direct": 12,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Go back outside",
+      "duration": 1.2,
+      "grab": 25.1,
+      "read": 129.5,
+      "at": 236.7,
+      "remaining": 963.3,
+      "zh": [
+        "回到户外去"
+      ],
+      "layers": [
+        "使用扳手。",
+        "回到户外去"
+      ],
+      "raw": [
+        "Use a wrench.",
+        "Go back outside"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 261,
+        "frame": 261,
+        "tracks": [
+          [
+            1,
+            26
+          ]
+        ],
+        "ocr_ms": 101.5,
+        "last_model_batch_ms": 102.6,
+        "after_read_ms": 107.2,
+        "layer_ms": 6.7,
+        "direct": 12,
+        "hits": 4
+      }
+    },
+    {
+      "source": "She is safe now.",
+      "duration": 1.6,
+      "grab": 81.5,
+      "read": 170.7,
+      "at": 347.7,
+      "remaining": 1252.3,
+      "zh": [
+        "她现在安全了。"
+      ],
+      "layers": [
+        "回到户外去",
+        "她现在安全了。"
+      ],
+      "raw": [
+        "Go back outside",
+        "She is safe now."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 270,
+        "frame": 270,
+        "tracks": [
+          [
+            1,
+            27
+          ]
+        ],
+        "ocr_ms": 87.0,
+        "last_model_batch_ms": 171.7,
+        "after_read_ms": 177.0,
+        "layer_ms": 7.1,
+        "direct": 12,
+        "hits": 4
+      }
+    },
+    {
+      "source": "No!",
+      "duration": 0.5,
+      "grab": 122.7,
+      "read": 298.1,
+      "at": 298.1,
+      "remaining": 201.9,
+      "zh": [
+        "不！"
+      ],
+      "layers": [
+        "她现在安全了。",
+        "不！"
+      ],
+      "raw": [
+        "She is safe now.",
+        "NO!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 282,
+        "frame": 282,
+        "tracks": [
+          [
+            1,
+            28
+          ]
+        ],
+        "ocr_ms": 151.0,
+        "last_model_batch_ms": 171.7,
+        "after_read_ms": 0.0,
+        "layer_ms": 13.4,
+        "direct": 13,
+        "hits": 4
+      }
+    },
+    {
+      "source": "[E] Spark Plug",
+      "duration": 0.8,
+      "grab": 124.6,
+      "read": 233.4,
+      "at": 233.4,
+      "remaining": 566.6,
+      "zh": [
+        "[E] 火花塞"
+      ],
+      "layers": [
+        "不！",
+        "[E] 火花塞"
+      ],
+      "raw": [
+        "NO!",
+        "[E] spark Plug"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 285,
+        "frame": 285,
+        "tracks": [
+          [
+            1,
+            29
+          ]
+        ],
+        "ocr_ms": 101.0,
+        "last_model_batch_ms": 171.7,
+        "after_read_ms": 0.0,
+        "layer_ms": 6.6,
+        "direct": 14,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Can you hear me?",
+      "duration": 1.2,
+      "grab": 2.2,
+      "read": 118.9,
+      "at": 269.1,
+      "remaining": 930.9,
+      "zh": [
+        "你能听到我说话吗？"
+      ],
+      "layers": [
+        "[E] 火花塞",
+        "你能听到我说话吗？"
+      ],
+      "raw": [
+        "[E] spark Plug",
+        "Can you hear me?"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 290,
+        "frame": 290,
+        "tracks": [
+          [
+            1,
+            30
+          ]
+        ],
+        "ocr_ms": 103.7,
+        "last_model_batch_ms": 118.5,
+        "after_read_ms": 150.2,
+        "layer_ms": 32.6,
+        "direct": 14,
+        "hits": 4
+      }
+    },
+    {
+      "source": "He is waiting for us.",
+      "duration": 1.6,
+      "grab": 37.9,
+      "read": 226.6,
+      "at": 374.0,
+      "remaining": 1226.0,
+      "zh": [
+        "他在等我们。"
+      ],
+      "layers": [
+        "你能听到我说话吗？",
+        "他在等我们。"
+      ],
+      "raw": [
+        "Can you hear me?",
+        "He is waiting",
+        "He is waiting for us."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 299,
+        "frame": 300,
+        "tracks": [
+          [
+            1,
+            32
+          ]
+        ],
+        "ocr_ms": 51.0,
+        "last_model_batch_ms": 101.8,
+        "after_read_ms": 147.4,
+        "layer_ms": 11.4,
+        "direct": 14,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Help!",
+      "duration": 0.5,
+      "grab": 1.0,
+      "read": 125.1,
+      "at": 125.1,
+      "remaining": 374.9,
+      "zh": [
+        "救命！"
+      ],
+      "layers": [
+        "他在等我们。",
+        "救命！"
+      ],
+      "raw": [
+        "He is waiting for us.",
+        "Help!"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 319,
+        "frame": 319,
+        "tracks": [
+          [
+            1,
+            33
+          ]
+        ],
+        "ocr_ms": 116.4,
+        "last_model_batch_ms": 101.8,
+        "after_read_ms": 0.0,
+        "layer_ms": 6.7,
+        "direct": 15,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Take the car keys",
+      "duration": 0.8,
+      "grab": 93.4,
+      "read": 167.7,
+      "at": 167.7,
+      "remaining": 632.3,
+      "zh": [
+        "拿起车钥匙"
+      ],
+      "layers": [
+        "救命！",
+        "拿起车钥匙"
+      ],
+      "raw": [
+        "Help!",
+        "Take the car keys"
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 323,
+        "frame": 323,
+        "tracks": [
+          [
+            1,
+            34
+          ]
+        ],
+        "ocr_ms": 68.4,
+        "last_model_batch_ms": 101.8,
+        "after_read_ms": 0.0,
+        "layer_ms": 4.9,
+        "direct": 16,
+        "hits": 4
+      }
+    },
+    {
+      "source": "I don't trust him.",
+      "duration": 1.2,
+      "grab": 15.0,
+      "read": 106.9,
+      "at": 106.9,
+      "remaining": 1093.1,
+      "zh": [
+        "我不信任他。"
+      ],
+      "layers": [
+        "拿起车钥匙",
+        "我不信任他。"
+      ],
+      "raw": [
+        "Take the car keys",
+        "I don't trust him."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 330,
+        "frame": 330,
+        "tracks": [
+          [
+            1,
+            35
+          ]
+        ],
+        "ocr_ms": 86.7,
+        "last_model_batch_ms": 101.8,
+        "after_read_ms": 0.0,
+        "layer_ms": 4.0,
+        "direct": 17,
+        "hits": 4
+      }
+    },
+    {
+      "source": "Stay away from the window.",
+      "duration": 1.6,
+      "grab": 113.2,
+      "read": 209.8,
+      "at": 334.8,
+      "remaining": 1265.2,
+      "zh": [
+        "离窗户远点。"
+      ],
+      "layers": [
+        "我不信任他。",
+        "离窗户远点。"
+      ],
+      "raw": [
+        "I don't trust him.",
+        "Stay away from the window."
+      ],
+      "old_after_read": 0,
+      "blank_after_correct": 0,
+      "trace": {
+        "first_frame": 340,
+        "frame": 340,
+        "tracks": [
+          [
+            1,
+            36
+          ]
+        ],
+        "ocr_ms": 95.2,
+        "last_model_batch_ms": 118.6,
+        "after_read_ms": 125.0,
+        "layer_ms": 7.2,
+        "direct": 17,
+        "hits": 4
+      }
+    }
+  ],
+  "warm_replay": [
+    [
+      "Go back inside",
+      101.9
+    ],
+    [
+      "We should wait.",
+      118.9
+    ],
+    [
+      "You can trust me.",
+      50.8
+    ],
+    [
+      "Not now.",
+      35.3
+    ],
+    [
+      "We have to go.",
+      67.7
+    ],
+    [
+      "We have to stay.",
+      88.9
+    ],
+    [
+      "The door is locked.",
+      35.3
+    ],
+    [
+      "We need to find some water.",
+      51.9
+    ],
+    [
+      "Get out!",
+      49.8
+    ],
+    [
+      "Go back outside",
+      35.5
+    ],
+    [
+      "Can you hear me?",
+      33.8
+    ],
+    [
+      "He is waiting for us.",
+      66.7
+    ],
+    [
+      "Stay away from the window.",
+      120.5
+    ]
+  ]
+}

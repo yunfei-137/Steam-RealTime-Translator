@@ -1,0 +1,480 @@
+{
+  "rows": [
+    {
+      "first": "Stay alert.",
+      "second": "There's a stranger standing just outside the front door.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          2,
+          []
+        ],
+        [
+          83,
+          [
+            [
+              "Stay alert.",
+              "保持警觉。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          464,
+          [
+            [
+              "Stay alert.",
+              "保持警觉。",
+              85,
+              556
+            ],
+            [
+              "There's",
+              "这儿",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          483,
+          [
+            [
+              "Stay alert.",
+              "保持警觉。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1328,
+          []
+        ],
+        [
+          1528,
+          [
+            [
+              "There's a stranger standing just outside the front door.",
+              "有个陌生人站在正门外。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Keep quiet.",
+      "second": "We can get out of here if we follow the river.",
+      "full_ms": 1800,
+      "exit_ms": 2640,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          70,
+          [
+            [
+              "Keep quiet.",
+              "安静点。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1583,
+          [
+            [
+              "Keep quiet.",
+              "安静点。",
+              85,
+              556
+            ],
+            [
+              "We can get out of here if we follow",
+              "跟着我们就能逃走了",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1687,
+          []
+        ],
+        [
+          1898,
+          [
+            [
+              "We can get out of here if we follow the river.",
+              "如果我们沿着河走，我们就能逃脱。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Not yet.",
+      "second": "Before it gets dark we need to find a safe place.",
+      "full_ms": 1680,
+      "exit_ms": 2520,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          49,
+          [
+            [
+              "Not yet.",
+              "还不行。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1490,
+          [
+            [
+              "Not yet.",
+              "还不行。",
+              85,
+              556
+            ],
+            [
+              "Before it gets dark we need to find",
+              "在天黑之前我们得找到",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1567,
+          []
+        ],
+        [
+          1788,
+          [
+            [
+              "Before it gets dark we need to find a safe place.",
+              "天黑之前我们得找个安全的地方。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Wait here.",
+      "second": "We should get some medicine for the children.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          59,
+          [
+            [
+              "Wait here.",
+              "在这里等着。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1322,
+          []
+        ],
+        [
+          1524,
+          [
+            [
+              "We should get some medicine for the children.",
+              "我们应该给孩子们买点药。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Don't move!",
+      "second": "There might be another person behind the truck.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          1,
+          []
+        ],
+        [
+          58,
+          [
+            [
+              "Don't move!",
+              "别动！",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          452,
+          [
+            [
+              "Don't move!",
+              "别动！",
+              85,
+              556
+            ],
+            [
+              "There",
+              "那边",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          481,
+          [
+            [
+              "Don't move!",
+              "别动！",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1328,
+          []
+        ],
+        [
+          1531,
+          [
+            [
+              "There might be another person behind the truck.",
+              "卡车后面可能还有另一个人。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "It's cold.",
+      "second": "We will have to spend the night in the barn.",
+      "full_ms": 1680,
+      "exit_ms": 2520,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          76,
+          [
+            [
+              "It's cold.",
+              "已经很冷了。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1564,
+          []
+        ],
+        [
+          1766,
+          [
+            [
+              "We will have to spend the night in the barn.",
+              "我们得在谷仓里过夜。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "I know.",
+      "second": "We can only carry enough food for two more days.",
+      "full_ms": 1560,
+      "exit_ms": 2400,
+      "roll": true,
+      "events": [
+        [
+          1,
+          [
+            [
+              "I know.",
+              "我知道了。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1445,
+          []
+        ],
+        [
+          1645,
+          [
+            [
+              "We can only carry enough food for two more days.",
+              "我们只能携带两天的食物。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Listen!",
+      "second": "Do you think we should go back to the house?",
+      "full_ms": 1680,
+      "exit_ms": 2520,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          48,
+          [
+            [
+              "Listen!",
+              "听着！",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1562,
+          []
+        ],
+        [
+          1783,
+          [
+            [
+              "Do you think we should go back to the house?",
+              "你觉得我们该回家里去吗？",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "Come on!",
+      "second": "I don't want to leave without my brother.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          49,
+          [
+            [
+              "Come on!",
+              "来吧！",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1321,
+          []
+        ],
+        [
+          1512,
+          [
+            [
+              "I don't want to leave without my brother.",
+              "我不想抛弃我的兄弟。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "first": "We're safe.",
+      "second": "I think we should wait until the storm ends.",
+      "full_ms": 1440,
+      "exit_ms": 2280,
+      "roll": true,
+      "events": [
+        [
+          0,
+          []
+        ],
+        [
+          58,
+          [
+            [
+              "We're safe.",
+              "我们安全了。",
+              85,
+              556
+            ]
+          ]
+        ],
+        [
+          1329,
+          []
+        ],
+        [
+          1585,
+          [
+            [
+              "I think we should wait until the storm ends.",
+              "我觉得我们应该等到暴风雨结束。",
+              85,
+              556
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7126 @@
+{
+  "a": {
+    "median": 166.0,
+    "p95": 419.5,
+    "runs": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 166.0,
+        "p95": 377.7,
+        "mean_spare_ms": 827.1,
+        "ready": 3997.7,
+        "cpu": 3.797,
+        "peak": 166.5,
+        "warm": {
+          "n": 13,
+          "median": 51.9,
+          "p95": 120.5,
+          "worst": 120.5
+        },
+        "worst": 531.0,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 180.1,
+        "p95": 454.6,
+        "mean_spare_ms": 821.6,
+        "ready": 4926.9,
+        "cpu": 3.859,
+        "peak": 166.5,
+        "warm": {
+          "n": 13,
+          "median": 34.2,
+          "p95": 100.2,
+          "worst": 100.2
+        },
+        "worst": 489.0,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 156.1,
+        "p95": 419.5,
+        "mean_spare_ms": 827.5,
+        "ready": 3855.5,
+        "cpu": 4.188,
+        "peak": 166.5,
+        "warm": {
+          "n": 13,
+          "median": 49.8,
+          "p95": 183.6,
+          "worst": 183.6
+        },
+        "worst": 640.1,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      }
+    ]
+  },
+  "b": {
+    "median": 169.4,
+    "p95": 470.4,
+    "runs": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 169.4,
+        "p95": 470.4,
+        "mean_spare_ms": 822.6,
+        "ready": 4482.4,
+        "cpu": 4.406,
+        "peak": 166.6,
+        "warm": {
+          "n": 13,
+          "median": 50.7,
+          "p95": 164.0,
+          "worst": 164.0
+        },
+        "worst": 484.2,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 159.1,
+        "p95": 349.1,
+        "mean_spare_ms": 851.8,
+        "ready": 4218.9,
+        "cpu": 3.969,
+        "peak": 166.6,
+        "warm": {
+          "n": 13,
+          "median": 50.6,
+          "p95": 116.5,
+          "worst": 116.5
+        },
+        "worst": 595.2,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 177.4,
+        "p95": 524.5,
+        "mean_spare_ms": 814.2,
+        "ready": 4419.8,
+        "cpu": 3.781,
+        "peak": 157.7,
+        "warm": {
+          "n": 13,
+          "median": 34.1,
+          "p95": 129.6,
+          "worst": 129.6
+        },
+        "worst": 664.0,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      }
+    ]
+  },
+  "base": {
+    "median": 92.8,
+    "p95": 234.1,
+    "runs": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 89.5,
+        "p95": 234.1,
+        "mean_spare_ms": 920.2,
+        "ready": 543.8,
+        "cpu": 3.172,
+        "peak": 360.1,
+        "warm": {
+          "n": 13,
+          "median": 17.5,
+          "p95": 34.1,
+          "worst": 34.1
+        },
+        "worst": 239.8,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 92.8,
+        "p95": 232.8,
+        "mean_spare_ms": 917.3,
+        "ready": 552.4,
+        "cpu": 2.812,
+        "peak": 360.2,
+        "warm": {
+          "n": 13,
+          "median": 17.6,
+          "p95": 34.3,
+          "worst": 34.3
+        },
+        "worst": 302.1,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 103.5,
+        "p95": 250.8,
+        "mean_spare_ms": 913.6,
+        "ready": 543.9,
+        "cpu": 3.297,
+        "peak": 360.2,
+        "warm": {
+          "n": 13,
+          "median": 17.7,
+          "p95": 34.2,
+          "worst": 34.2
+        },
+        "worst": 290.0,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      }
+    ]
+  },
+  "final": {
+    "median": 103.5,
+    "p95": 244.4,
+    "runs": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 103.5,
+        "p95": 226.5,
+        "mean_spare_ms": 919.3,
+        "ready": 644.5,
+        "cpu": 2.844,
+        "peak": 365.5,
+        "warm": {
+          "n": 13,
+          "median": 17.5,
+          "p95": 34.1,
+          "worst": 34.1
+        },
+        "worst": 284.4,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 90.4,
+        "p95": 251.1,
+        "mean_spare_ms": 921.0,
+        "ready": 625.7,
+        "cpu": 2.938,
+        "peak": 365.3,
+        "warm": {
+          "n": 13,
+          "median": 17.6,
+          "p95": 34.5,
+          "worst": 34.5
+        },
+        "worst": 285.7,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 116.3,
+        "p95": 244.4,
+        "mean_spare_ms": 908.7,
+        "ready": 618.5,
+        "cpu": 3.0,
+        "peak": 364.8,
+        "warm": {
+          "n": 13,
+          "median": 17.7,
+          "p95": 34.0,
+          "worst": 34.0
+        },
+        "worst": 270.2,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      }
+    ]
+  },
+  "pair-old": {
+    "median": 96.2,
+    "p95": 239.7,
+    "runs": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 109.9,
+        "p95": 239.7,
+        "mean_spare_ms": 913.6,
+        "ready": 568.7,
+        "cpu": 3.078,
+        "peak": 360.5,
+        "warm": {
+          "n": 13,
+          "median": 17.5,
+          "p95": 33.9,
+          "worst": 33.9
+        },
+        "worst": 259.1,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 96.2,
+        "p95": 272.9,
+        "mean_spare_ms": 913.9,
+        "ready": 555.2,
+        "cpu": 2.938,
+        "peak": 360.1,
+        "warm": {
+          "n": 13,
+          "median": 17.3,
+          "p95": 34.2,
+          "worst": 34.2
+        },
+        "worst": 275.1,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 90.8,
+        "p95": 238.2,
+        "mean_spare_ms": 925.6,
+        "ready": 541.2,
+        "cpu": 2.953,
+        "peak": 360.2,
+        "warm": {
+          "n": 13,
+          "median": 18.0,
+          "p95": 34.0,
+          "worst": 34.0
+        },
+        "worst": 240.3,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      }
+    ]
+  },
+  "pair-new": {
+    "median": 91.2,
+    "p95": 243.2,
+    "runs": [
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 99.6,
+        "p95": 264.1,
+        "mean_spare_ms": 909.9,
+        "ready": 632.7,
+        "cpu": 2.859,
+        "peak": 364.6,
+        "warm": {
+          "n": 13,
+          "median": 17.6,
+          "p95": 34.2,
+          "worst": 34.2
+        },
+        "worst": 290.6,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 85.5,
+        "p95": 243.2,
+        "mean_spare_ms": 923.0,
+        "ready": 628.6,
+        "cpu": 2.719,
+        "peak": 365.2,
+        "warm": {
+          "n": 13,
+          "median": 17.7,
+          "p95": 34.5,
+          "worst": 34.5
+        },
+        "worst": 287.0,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      },
+      {
+        "n": 32,
+        "on_time": 32,
+        "read": 32,
+        "shown": 32,
+        "wrong": 0,
+        "median": 91.2,
+        "p95": 233.7,
+        "mean_spare_ms": 916.0,
+        "ready": 624.5,
+        "cpu": 2.719,
+        "peak": 365.0,
+        "warm": {
+          "n": 13,
+          "median": 17.7,
+          "p95": 34.6,
+          "worst": 34.6
+        },
+        "worst": 271.4,
+        "stale": 0,
+        "blank": 0,
+        "overlap": 0
+      }
+    ]
+  },
+  "original": {
+    "n": 60,
+    "accepted": 57,
+    "read": 60,
+    "holes": 0,
+    "gap_ms": 0,
+    "moves": 0,
+    "longest_ms": {
+      "n": 60,
+      "median": 763.0,
+      "p95": 2160,
+      "worst": 2160
+    },
+    "total_ms": {
+      "n": 60,
+      "median": 763.0,
+      "p95": 2160,
+      "worst": 2160
+    },
+    "cps": {
+      "n": 57,
+      "median": 4.83,
+      "p95": 16.67,
+      "worst": 21.36
+    },
+    "latency_ms": {
+      "n": 57,
+      "median": 98,
+      "p95": 300,
+      "worst": 325
+    },
+    "from_first_ms": {
+      "n": 57,
+      "median": 183,
+      "p95": 1243,
+      "worst": 1285
+    },
+    "items": [
+      {
+        "clip": 0,
+        "part": "first",
+        "source": "Wait!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 6,
+        "last_good_ms": 1200,
+        "outputs": [
+          "等等！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 6,
+        "from_first_ms": 6,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1194,
+        "total_ms": 1194,
+        "cps": 2.51
+      },
+      {
+        "clip": 0,
+        "part": "second",
+        "source": "We should go back to the farm.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1430,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们应该回农场去。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 110,
+        "from_first_ms": 1070,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 730,
+        "total_ms": 730,
+        "cps": 12.33
+      },
+      {
+        "clip": 1,
+        "part": "first",
+        "source": "Stop!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 1,
+        "last_good_ms": 1200,
+        "outputs": [
+          "停下！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1199,
+        "total_ms": 1199,
+        "cps": 2.5
+      },
+      {
+        "clip": 1,
+        "part": "second",
+        "source": "I think we can help the others.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1400,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我想我们可以帮助其他人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 80,
+        "from_first_ms": 1040,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 760,
+        "total_ms": 760,
+        "cps": 15.79
+      },
+      {
+        "clip": 2,
+        "part": "first",
+        "source": "Listen!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 49,
+        "last_good_ms": 1200,
+        "outputs": [
+          "听着！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 49,
+        "from_first_ms": 49,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1151,
+        "total_ms": 1151,
+        "cps": 2.61
+      },
+      {
+        "clip": 2,
+        "part": "second",
+        "source": "The kids are waiting for their parents.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1418,
+        "last_good_ms": 2160,
+        "outputs": [
+          "孩子们在等父母。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 98,
+        "from_first_ms": 1058,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 742,
+        "total_ms": 742,
+        "cps": 10.78
+      },
+      {
+        "clip": 3,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 1,
+        "last_good_ms": 1200,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1199,
+        "total_ms": 1199,
+        "cps": 4.17
+      },
+      {
+        "clip": 3,
+        "part": "second",
+        "source": "We need to talk about the plan.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1396,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们得谈谈计划。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 76,
+        "from_first_ms": 1036,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 764,
+        "total_ms": 764,
+        "cps": 10.47
+      },
+      {
+        "clip": 4,
+        "part": "first",
+        "source": "I'm sorry.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 77,
+        "last_good_ms": 1080,
+        "outputs": [
+          "对不起。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 77,
+        "from_first_ms": 77,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1003,
+        "total_ms": 1003,
+        "cps": 3.99
+      },
+      {
+        "clip": 4,
+        "part": "second",
+        "source": "He was looking for his sister.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1334,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他正在寻找他的妹妹。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 134,
+        "from_first_ms": 974,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 706,
+        "total_ms": 706,
+        "cps": 14.16
+      },
+      {
+        "clip": 5,
+        "part": "first",
+        "source": "Look out!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 49,
+        "last_good_ms": 1080,
+        "outputs": [
+          "当心！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 49,
+        "from_first_ms": 49,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1031,
+        "total_ms": 1031,
+        "cps": 2.91
+      },
+      {
+        "clip": 5,
+        "part": "second",
+        "source": "He ran out of the house.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1363,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他匆匆离开房子。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 163,
+        "from_first_ms": 1003,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 677,
+        "total_ms": 677,
+        "cps": 11.82
+      },
+      {
+        "clip": 6,
+        "part": "first",
+        "source": "No.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 8,
+        "last_good_ms": 1080,
+        "outputs": [
+          "不。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 8,
+        "from_first_ms": 8,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1072,
+        "total_ms": 1072,
+        "cps": 1.87
+      },
+      {
+        "clip": 6,
+        "part": "second",
+        "source": "We don't have enough clean water.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1453,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们没有足够的清洁水。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 253,
+        "from_first_ms": 1093,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 587,
+        "total_ms": 587,
+        "cps": 18.74
+      },
+      {
+        "clip": 7,
+        "part": "first",
+        "source": "Stay here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 165,
+        "last_good_ms": 1200,
+        "outputs": [
+          "呆在这里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 165,
+        "from_first_ms": 165,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1035,
+        "total_ms": 1035,
+        "cps": 4.83
+      },
+      {
+        "clip": 7,
+        "part": "second",
+        "source": "I left the keys in the truck.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1474,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我把钥匙忘在卡车里了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 154,
+        "from_first_ms": 1114,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 686,
+        "total_ms": 686,
+        "cps": 16.03
+      },
+      {
+        "clip": 8,
+        "part": "first",
+        "source": "Why?",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 183,
+        "last_good_ms": 1320,
+        "outputs": [
+          "为什么？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 183,
+        "from_first_ms": 183,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1137,
+        "total_ms": 1137,
+        "cps": 3.52
+      },
+      {
+        "clip": 8,
+        "part": "second",
+        "source": "The weather took a turn for the worse.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1606,
+        "last_good_ms": 2280,
+        "outputs": [
+          "天气越来越糟了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 166,
+        "from_first_ms": 1246,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 674,
+        "total_ms": 674,
+        "cps": 11.87
+      },
+      {
+        "clip": 9,
+        "part": "first",
+        "source": "Go now.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 8,
+        "last_good_ms": 1320,
+        "outputs": [
+          "马上走。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 8,
+        "from_first_ms": 8,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1312,
+        "total_ms": 1312,
+        "cps": 3.05
+      },
+      {
+        "clip": 9,
+        "part": "second",
+        "source": "Her condition took a turn for the better.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1603,
+        "last_good_ms": 2280,
+        "outputs": [
+          "她的病情有所改善。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 163,
+        "from_first_ms": 1243,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 677,
+        "total_ms": 677,
+        "cps": 13.29
+      },
+      {
+        "clip": 10,
+        "part": "first",
+        "source": "Help!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 3,
+        "last_good_ms": 2040,
+        "outputs": [
+          "救命！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 3,
+        "from_first_ms": 3,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2037,
+        "total_ms": 2037,
+        "cps": 1.47
+      },
+      {
+        "clip": 10,
+        "part": "second",
+        "source": "We are going to the station.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1323,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们要去车站。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 123,
+        "from_first_ms": 963,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 717,
+        "total_ms": 717,
+        "cps": 9.76
+      },
+      {
+        "clip": 11,
+        "part": "first",
+        "source": "Quiet!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 46,
+        "last_good_ms": 2040,
+        "outputs": [
+          "安静！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 46,
+        "from_first_ms": 46,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1994,
+        "total_ms": 1994,
+        "cps": 1.5
+      },
+      {
+        "clip": 11,
+        "part": "second",
+        "source": "There is someone behind the door.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1421,
+        "last_good_ms": 2040,
+        "outputs": [
+          "门后有人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 221,
+        "from_first_ms": 1061,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 619,
+        "total_ms": 619,
+        "cps": 8.08
+      },
+      {
+        "clip": 12,
+        "part": "first",
+        "source": "Thanks.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 7,
+        "last_good_ms": 2160,
+        "outputs": [
+          "谢谢。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 7,
+        "from_first_ms": 7,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2153,
+        "total_ms": 2153,
+        "cps": 1.39
+      },
+      {
+        "clip": 12,
+        "part": "second",
+        "source": "I have to check on my brother.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1527,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我得去看看我弟弟。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 207,
+        "from_first_ms": 1167,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 633,
+        "total_ms": 633,
+        "cps": 14.22
+      },
+      {
+        "clip": 13,
+        "part": "first",
+        "source": "Come on!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 106,
+        "last_good_ms": 2040,
+        "outputs": [
+          "来吧！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 106,
+        "from_first_ms": 106,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1934,
+        "total_ms": 1934,
+        "cps": 1.55
+      },
+      {
+        "clip": 13,
+        "part": "second",
+        "source": "They went back to the store.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1459,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他们回到了商店。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 259,
+        "from_first_ms": 1099,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 581,
+        "total_ms": 581,
+        "cps": 13.77
+      },
+      {
+        "clip": 14,
+        "part": "first",
+        "source": "Hurry!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 7,
+        "last_good_ms": 2160,
+        "outputs": [
+          "快点！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 7,
+        "from_first_ms": 7,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2153,
+        "total_ms": 2153,
+        "cps": 1.39
+      },
+      {
+        "clip": 14,
+        "part": "second",
+        "source": "We are running out of time.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1500,
+        "last_good_ms": 2160,
+        "outputs": [
+          "时间不多了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 180,
+        "from_first_ms": 1140,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 660,
+        "total_ms": 660,
+        "cps": 9.09
+      },
+      {
+        "clip": 15,
+        "part": "first",
+        "source": "It's late.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [
+          "时已来迟。"
+        ],
+        "read": true,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 15,
+        "part": "second",
+        "source": "She needs to get some sleep.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1473,
+        "last_good_ms": 2160,
+        "outputs": [
+          "她需要睡觉。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 153,
+        "from_first_ms": 1113,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 687,
+        "total_ms": 687,
+        "cps": 8.73
+      },
+      {
+        "clip": 16,
+        "part": "first",
+        "source": "Run!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 9,
+        "last_good_ms": 2040,
+        "outputs": [
+          "快跑！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 9,
+        "from_first_ms": 9,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2031,
+        "total_ms": 2031,
+        "cps": 1.48
+      },
+      {
+        "clip": 16,
+        "part": "second",
+        "source": "They are coming through the gate.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1364,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他们从大门过来了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 164,
+        "from_first_ms": 1004,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 676,
+        "total_ms": 676,
+        "cps": 13.31
+      },
+      {
+        "clip": 17,
+        "part": "first",
+        "source": "I'm fine.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 105,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我没事。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 105,
+        "from_first_ms": 105,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1935,
+        "total_ms": 1935,
+        "cps": 2.07
+      },
+      {
+        "clip": 17,
+        "part": "second",
+        "source": "The medicine is in the bag.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [
+          "药已入囊。"
+        ],
+        "read": true,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 18,
+        "part": "first",
+        "source": "Let's go!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 144,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们走！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 144,
+        "from_first_ms": 144,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2016,
+        "total_ms": 2016,
+        "cps": 1.98
+      },
+      {
+        "clip": 18,
+        "part": "second",
+        "source": "We must get out of this town.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1463,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们必须离开这个小镇。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 143,
+        "from_first_ms": 1103,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 697,
+        "total_ms": 697,
+        "cps": 15.78
+      },
+      {
+        "clip": 19,
+        "part": "first",
+        "source": "Stay here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "呆在这里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 2.45
+      },
+      {
+        "clip": 19,
+        "part": "second",
+        "source": "We should wait for the doctor.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1278,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们应该等待医生。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 78,
+        "from_first_ms": 918,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 762,
+        "total_ms": 762,
+        "cps": 11.81
+      },
+      {
+        "clip": 20,
+        "part": "first",
+        "source": "Go now.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "马上走。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.85
+      },
+      {
+        "clip": 20,
+        "part": "second",
+        "source": "We can stay here for a while",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1645,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们可以在这里呆一阵子"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 325,
+        "from_first_ms": 1285,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 515,
+        "total_ms": 515,
+        "cps": 21.36
+      },
+      {
+        "clip": 21,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 2.31
+      },
+      {
+        "clip": 21,
+        "part": "second",
+        "source": "We need a little more time",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1588,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们需要一点时间"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 268,
+        "from_first_ms": 1228,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 572,
+        "total_ms": 572,
+        "cps": 13.99
+      },
+      {
+        "clip": 22,
+        "part": "first",
+        "source": "Wait!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "等等！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.39
+      },
+      {
+        "clip": 22,
+        "part": "second",
+        "source": "I think we should leave now",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1586,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我觉得我们该走了"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 266,
+        "from_first_ms": 1226,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 574,
+        "total_ms": 574,
+        "cps": 13.94
+      },
+      {
+        "clip": 23,
+        "part": "first",
+        "source": "Help!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "救命！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.47
+      },
+      {
+        "clip": 23,
+        "part": "second",
+        "source": "She is still in the car",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1461,
+        "last_good_ms": 2040,
+        "outputs": [
+          "她还在车里"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 261,
+        "from_first_ms": 1101,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 579,
+        "total_ms": 579,
+        "cps": 8.64
+      },
+      {
+        "clip": 24,
+        "part": "first",
+        "source": "Stop!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "停下！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.47
+      },
+      {
+        "clip": 24,
+        "part": "second",
+        "source": "He doesn't have any food",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1504,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他没有食物"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 304,
+        "from_first_ms": 1144,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 536,
+        "total_ms": 536,
+        "cps": 9.33
+      },
+      {
+        "clip": 25,
+        "part": "first",
+        "source": "Look out!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 1,
+        "last_good_ms": 2160,
+        "outputs": [
+          "当心！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2159,
+        "total_ms": 2159,
+        "cps": 1.39
+      },
+      {
+        "clip": 25,
+        "part": "second",
+        "source": "The road is blocked by a tree.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [
+          "道被一树所阻。"
+        ],
+        "read": true,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 26,
+        "part": "first",
+        "source": "Why?",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "为什么？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.96
+      },
+      {
+        "clip": 26,
+        "part": "second",
+        "source": "We can't get across the river.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1500,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们无法渡过河流。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 300,
+        "from_first_ms": 1140,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 540,
+        "total_ms": 540,
+        "cps": 16.67
+      },
+      {
+        "clip": 27,
+        "part": "first",
+        "source": "No.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "不。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 0.98
+      },
+      {
+        "clip": 27,
+        "part": "second",
+        "source": "We can't leave without her.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1329,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们不能丢下她离开。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 129,
+        "from_first_ms": 969,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 711,
+        "total_ms": 711,
+        "cps": 14.06
+      },
+      {
+        "clip": 28,
+        "part": "first",
+        "source": "Thanks.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "谢谢。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.39
+      },
+      {
+        "clip": 28,
+        "part": "second",
+        "source": "She will be back in an hour.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1503,
+        "last_good_ms": 2160,
+        "outputs": [
+          "她一小时后回来。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 183,
+        "from_first_ms": 1143,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 657,
+        "total_ms": 657,
+        "cps": 12.18
+      },
+      {
+        "clip": 29,
+        "part": "first",
+        "source": "I'm sorry.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1920,
+        "first_good_ms": 0,
+        "last_good_ms": 1920,
+        "outputs": [
+          "对不起。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1920,
+        "total_ms": 1920,
+        "cps": 2.08
+      },
+      {
+        "clip": 29,
+        "part": "second",
+        "source": "We couldn't find your friend.",
+        "first_word_ms": 360,
+        "complete_ms": 1080,
+        "exit_ms": 1920,
+        "first_good_ms": 1167,
+        "last_good_ms": 1920,
+        "outputs": [
+          "我们找不到你的朋友。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 87,
+        "from_first_ms": 807,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 753,
+        "total_ms": 753,
+        "cps": 13.28
+      }
+    ]
+  },
+  "before_subject_fix": {
+    "n": 60,
+    "accepted": 60,
+    "read": 60,
+    "holes": 0,
+    "gap_ms": 0,
+    "moves": 1,
+    "longest_ms": {
+      "n": 60,
+      "median": 927.5,
+      "p95": 2160,
+      "worst": 2160
+    },
+    "total_ms": {
+      "n": 60,
+      "median": 927.5,
+      "p95": 2160,
+      "worst": 2160
+    },
+    "cps": {
+      "n": 60,
+      "median": 5.23,
+      "p95": 14.42,
+      "worst": 19.4
+    },
+    "latency_ms": {
+      "n": 60,
+      "median": 60.0,
+      "p95": 251,
+      "worst": 273
+    },
+    "from_first_ms": {
+      "n": 60,
+      "median": 424.5,
+      "p95": 1163,
+      "worst": 1233
+    },
+    "items": [
+      {
+        "clip": 0,
+        "part": "first",
+        "source": "Wait!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 5,
+        "last_good_ms": 1200,
+        "outputs": [
+          "等等！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 5,
+        "from_first_ms": 5,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1195,
+        "total_ms": 1195,
+        "cps": 2.51
+      },
+      {
+        "clip": 0,
+        "part": "second",
+        "source": "We should go back to the farm.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1409,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们应该回农场去。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 89,
+        "from_first_ms": 1049,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 751,
+        "total_ms": 751,
+        "cps": 11.98
+      },
+      {
+        "clip": 1,
+        "part": "first",
+        "source": "Stop!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 1,
+        "last_good_ms": 1200,
+        "outputs": [
+          "停下！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1199,
+        "total_ms": 1199,
+        "cps": 2.5
+      },
+      {
+        "clip": 1,
+        "part": "second",
+        "source": "I think we can help the others.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1395,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我想我们可以帮助其他人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 75,
+        "from_first_ms": 1035,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 765,
+        "total_ms": 765,
+        "cps": 15.69
+      },
+      {
+        "clip": 2,
+        "part": "first",
+        "source": "Listen!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 48,
+        "last_good_ms": 1200,
+        "outputs": [
+          "听着！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1152,
+        "total_ms": 1152,
+        "cps": 2.6
+      },
+      {
+        "clip": 2,
+        "part": "second",
+        "source": "The kids are waiting for their parents.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1405,
+        "last_good_ms": 2160,
+        "outputs": [
+          "孩子们在等父母。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 85,
+        "from_first_ms": 1045,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 755,
+        "total_ms": 755,
+        "cps": 10.6
+      },
+      {
+        "clip": 3,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 1,
+        "last_good_ms": 1200,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1199,
+        "total_ms": 1199,
+        "cps": 4.17
+      },
+      {
+        "clip": 3,
+        "part": "second",
+        "source": "We need to talk about the plan.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1386,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们得谈谈计划。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 66,
+        "from_first_ms": 1026,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 774,
+        "total_ms": 774,
+        "cps": 10.34
+      },
+      {
+        "clip": 4,
+        "part": "first",
+        "source": "I'm sorry.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 48,
+        "last_good_ms": 1080,
+        "outputs": [
+          "对不起。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1032,
+        "total_ms": 1032,
+        "cps": 3.88
+      },
+      {
+        "clip": 4,
+        "part": "second",
+        "source": "He was looking for his sister.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1315,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他正在寻找他的妹妹。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 115,
+        "from_first_ms": 955,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 725,
+        "total_ms": 725,
+        "cps": 13.79
+      },
+      {
+        "clip": 5,
+        "part": "first",
+        "source": "Look out!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 48,
+        "last_good_ms": 1080,
+        "outputs": [
+          "当心！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1032,
+        "total_ms": 1032,
+        "cps": 2.91
+      },
+      {
+        "clip": 5,
+        "part": "second",
+        "source": "He ran out of the house.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1283,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他匆匆离开房子。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 83,
+        "from_first_ms": 923,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 757,
+        "total_ms": 757,
+        "cps": 10.57
+      },
+      {
+        "clip": 6,
+        "part": "first",
+        "source": "No.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 1,
+        "last_good_ms": 1080,
+        "outputs": [
+          "不。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1079,
+        "total_ms": 1079,
+        "cps": 1.85
+      },
+      {
+        "clip": 6,
+        "part": "second",
+        "source": "We don't have enough clean water.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1274,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们没有足够的清洁水。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 74,
+        "from_first_ms": 914,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 766,
+        "total_ms": 766,
+        "cps": 14.36
+      },
+      {
+        "clip": 7,
+        "part": "first",
+        "source": "Stay here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 58,
+        "last_good_ms": 1200,
+        "outputs": [
+          "呆在这里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 58,
+        "from_first_ms": 58,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1142,
+        "total_ms": 1142,
+        "cps": 4.38
+      },
+      {
+        "clip": 7,
+        "part": "second",
+        "source": "I left the keys in the truck.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1397,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我把钥匙忘在卡车里了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 77,
+        "from_first_ms": 1037,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 763,
+        "total_ms": 763,
+        "cps": 14.42
+      },
+      {
+        "clip": 8,
+        "part": "first",
+        "source": "Why?",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 48,
+        "last_good_ms": 1320,
+        "outputs": [
+          "为什么？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1272,
+        "total_ms": 1272,
+        "cps": 3.14
+      },
+      {
+        "clip": 8,
+        "part": "second",
+        "source": "The weather took a turn for the worse.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1518,
+        "last_good_ms": 2280,
+        "outputs": [
+          "天气越来越糟了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 78,
+        "from_first_ms": 1158,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 762,
+        "total_ms": 762,
+        "cps": 10.5
+      },
+      {
+        "clip": 9,
+        "part": "first",
+        "source": "Go now.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 1,
+        "last_good_ms": 1320,
+        "outputs": [
+          "马上走。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1319,
+        "total_ms": 1319,
+        "cps": 3.03
+      },
+      {
+        "clip": 9,
+        "part": "second",
+        "source": "Her condition took a turn for the better.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1523,
+        "last_good_ms": 2280,
+        "outputs": [
+          "她的病情有所改善。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 83,
+        "from_first_ms": 1163,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 757,
+        "total_ms": 757,
+        "cps": 11.89
+      },
+      {
+        "clip": 10,
+        "part": "first",
+        "source": "Help!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 1,
+        "last_good_ms": 2040,
+        "outputs": [
+          "救命！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2039,
+        "total_ms": 2039,
+        "cps": 1.47
+      },
+      {
+        "clip": 10,
+        "part": "second",
+        "source": "We are going to the station.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1266,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们要去车站。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 66,
+        "from_first_ms": 906,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 774,
+        "total_ms": 774,
+        "cps": 9.04
+      },
+      {
+        "clip": 11,
+        "part": "first",
+        "source": "Quiet!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 1,
+        "last_good_ms": 2040,
+        "outputs": [
+          "安静！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 1,
+        "longest_ms": 2039,
+        "total_ms": 2039,
+        "cps": 1.47
+      },
+      {
+        "clip": 11,
+        "part": "second",
+        "source": "There is someone behind the door.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1278,
+        "last_good_ms": 2040,
+        "outputs": [
+          "门后有人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 78,
+        "from_first_ms": 918,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 762,
+        "total_ms": 762,
+        "cps": 6.56
+      },
+      {
+        "clip": 12,
+        "part": "first",
+        "source": "Thanks.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 1,
+        "last_good_ms": 2160,
+        "outputs": [
+          "谢谢。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2159,
+        "total_ms": 2159,
+        "cps": 1.39
+      },
+      {
+        "clip": 12,
+        "part": "second",
+        "source": "I have to check on my brother.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1408,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我得去看看我弟弟。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 88,
+        "from_first_ms": 1048,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 752,
+        "total_ms": 752,
+        "cps": 11.97
+      },
+      {
+        "clip": 13,
+        "part": "first",
+        "source": "Come on!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 48,
+        "last_good_ms": 2040,
+        "outputs": [
+          "来吧！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1992,
+        "total_ms": 1992,
+        "cps": 1.51
+      },
+      {
+        "clip": 13,
+        "part": "second",
+        "source": "They went back to the store.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1275,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他们回到了商店。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 75,
+        "from_first_ms": 915,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 765,
+        "total_ms": 765,
+        "cps": 10.46
+      },
+      {
+        "clip": 14,
+        "part": "first",
+        "source": "Hurry!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 1,
+        "last_good_ms": 2160,
+        "outputs": [
+          "快点！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2159,
+        "total_ms": 2159,
+        "cps": 1.39
+      },
+      {
+        "clip": 14,
+        "part": "second",
+        "source": "We are running out of time.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1392,
+        "last_good_ms": 2160,
+        "outputs": [
+          "时间不多了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 72,
+        "from_first_ms": 1032,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 768,
+        "total_ms": 768,
+        "cps": 7.81
+      },
+      {
+        "clip": 15,
+        "part": "first",
+        "source": "It's late.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 67,
+        "last_good_ms": 2160,
+        "outputs": [
+          "已经很晚了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 67,
+        "from_first_ms": 67,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2093,
+        "total_ms": 2093,
+        "cps": 2.87
+      },
+      {
+        "clip": 15,
+        "part": "second",
+        "source": "She needs to get some sleep.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1392,
+        "last_good_ms": 2160,
+        "outputs": [
+          "她需要睡觉。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 72,
+        "from_first_ms": 1032,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 768,
+        "total_ms": 768,
+        "cps": 7.81
+      },
+      {
+        "clip": 16,
+        "part": "first",
+        "source": "Run!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 1,
+        "last_good_ms": 2040,
+        "outputs": [
+          "快跑！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2039,
+        "total_ms": 2039,
+        "cps": 1.47
+      },
+      {
+        "clip": 16,
+        "part": "second",
+        "source": "They are coming through the gate.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1278,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他们从大门过来了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 78,
+        "from_first_ms": 918,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 762,
+        "total_ms": 762,
+        "cps": 11.81
+      },
+      {
+        "clip": 17,
+        "part": "first",
+        "source": "I'm fine.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 48,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我没事。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1992,
+        "total_ms": 1992,
+        "cps": 2.01
+      },
+      {
+        "clip": 17,
+        "part": "second",
+        "source": "The medicine is in the bag.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1217,
+        "last_good_ms": 2040,
+        "outputs": [
+          "药在包里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 17,
+        "from_first_ms": 857,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 823,
+        "total_ms": 823,
+        "cps": 6.08
+      },
+      {
+        "clip": 18,
+        "part": "first",
+        "source": "Let's go!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 38,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们走！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 38,
+        "from_first_ms": 38,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2122,
+        "total_ms": 2122,
+        "cps": 1.89
+      },
+      {
+        "clip": 18,
+        "part": "second",
+        "source": "We must get out of this town.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1397,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们必须离开这个小镇。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 77,
+        "from_first_ms": 1037,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 763,
+        "total_ms": 763,
+        "cps": 14.42
+      },
+      {
+        "clip": 19,
+        "part": "first",
+        "source": "Stay here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "呆在这里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 2.45
+      },
+      {
+        "clip": 19,
+        "part": "second",
+        "source": "We should wait for the doctor.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1276,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们应该等待医生。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 76,
+        "from_first_ms": 916,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 764,
+        "total_ms": 764,
+        "cps": 11.78
+      },
+      {
+        "clip": 20,
+        "part": "first",
+        "source": "Go now.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "马上走。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.85
+      },
+      {
+        "clip": 20,
+        "part": "second",
+        "source": "We can stay here for a while",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1593,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们可以在这里呆一阵子"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 273,
+        "from_first_ms": 1233,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 567,
+        "total_ms": 567,
+        "cps": 19.4
+      },
+      {
+        "clip": 21,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 2.31
+      },
+      {
+        "clip": 21,
+        "part": "second",
+        "source": "We need a little more time",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1574,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们需要一点时间"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 254,
+        "from_first_ms": 1214,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 586,
+        "total_ms": 586,
+        "cps": 13.65
+      },
+      {
+        "clip": 22,
+        "part": "first",
+        "source": "Wait!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "等等！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.39
+      },
+      {
+        "clip": 22,
+        "part": "second",
+        "source": "I think we should leave now",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1571,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我觉得我们该走了"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 251,
+        "from_first_ms": 1211,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 589,
+        "total_ms": 589,
+        "cps": 13.58
+      },
+      {
+        "clip": 23,
+        "part": "first",
+        "source": "Help!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "救命！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.47
+      },
+      {
+        "clip": 23,
+        "part": "second",
+        "source": "She is still in the car",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1451,
+        "last_good_ms": 2040,
+        "outputs": [
+          "她还在车里"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 251,
+        "from_first_ms": 1091,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 589,
+        "total_ms": 589,
+        "cps": 8.49
+      },
+      {
+        "clip": 24,
+        "part": "first",
+        "source": "Stop!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "停下！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.47
+      },
+      {
+        "clip": 24,
+        "part": "second",
+        "source": "He doesn't have any food",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1446,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他没有食物"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 246,
+        "from_first_ms": 1086,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 594,
+        "total_ms": 594,
+        "cps": 8.42
+      },
+      {
+        "clip": 25,
+        "part": "first",
+        "source": "Look out!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 1,
+        "last_good_ms": 2160,
+        "outputs": [
+          "当心！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2159,
+        "total_ms": 2159,
+        "cps": 1.39
+      },
+      {
+        "clip": 25,
+        "part": "second",
+        "source": "The road is blocked by a tree.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1405,
+        "last_good_ms": 2160,
+        "outputs": [
+          "有棵树挡住路了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 85,
+        "from_first_ms": 1045,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 755,
+        "total_ms": 755,
+        "cps": 10.6
+      },
+      {
+        "clip": 26,
+        "part": "first",
+        "source": "Why?",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "为什么？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.96
+      },
+      {
+        "clip": 26,
+        "part": "second",
+        "source": "We can't get across the river.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1280,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们无法渡过河流。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 80,
+        "from_first_ms": 920,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 760,
+        "total_ms": 760,
+        "cps": 11.84
+      },
+      {
+        "clip": 27,
+        "part": "first",
+        "source": "No.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "不。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 0.98
+      },
+      {
+        "clip": 27,
+        "part": "second",
+        "source": "We can't leave without her.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1267,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们不能丢下她离开。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 67,
+        "from_first_ms": 907,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 773,
+        "total_ms": 773,
+        "cps": 12.94
+      },
+      {
+        "clip": 28,
+        "part": "first",
+        "source": "Thanks.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "谢谢。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.39
+      },
+      {
+        "clip": 28,
+        "part": "second",
+        "source": "She will be back in an hour.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1391,
+        "last_good_ms": 2160,
+        "outputs": [
+          "她一小时后回来。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 71,
+        "from_first_ms": 1031,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 769,
+        "total_ms": 769,
+        "cps": 10.4
+      },
+      {
+        "clip": 29,
+        "part": "first",
+        "source": "I'm sorry.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1920,
+        "first_good_ms": 0,
+        "last_good_ms": 1920,
+        "outputs": [
+          "对不起。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1920,
+        "total_ms": 1920,
+        "cps": 2.08
+      },
+      {
+        "clip": 29,
+        "part": "second",
+        "source": "We couldn't find your friend.",
+        "first_word_ms": 360,
+        "complete_ms": 1080,
+        "exit_ms": 1920,
+        "first_good_ms": 1142,
+        "last_good_ms": 1920,
+        "outputs": [
+          "我们找不到你的朋友。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 62,
+        "from_first_ms": 782,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 778,
+        "total_ms": 778,
+        "cps": 12.85
+      }
+    ]
+  },
+  "current": {
+    "n": 60,
+    "accepted": 60,
+    "read": 60,
+    "holes": 0,
+    "gap_ms": 0,
+    "moves": 0,
+    "longest_ms": {
+      "n": 60,
+      "median": 925.5,
+      "p95": 2160,
+      "worst": 2160
+    },
+    "total_ms": {
+      "n": 60,
+      "median": 925.5,
+      "p95": 2160,
+      "worst": 2160
+    },
+    "cps": {
+      "n": 60,
+      "median": 5.24,
+      "p95": 14.4,
+      "worst": 19.64
+    },
+    "latency_ms": {
+      "n": 60,
+      "median": 59.5,
+      "p95": 255,
+      "worst": 280
+    },
+    "from_first_ms": {
+      "n": 60,
+      "median": 425.0,
+      "p95": 1165,
+      "worst": 1240
+    },
+    "items": [
+      {
+        "clip": 0,
+        "part": "first",
+        "source": "Wait!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 4,
+        "last_good_ms": 1200,
+        "outputs": [
+          "等等！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 4,
+        "from_first_ms": 4,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1196,
+        "total_ms": 1196,
+        "cps": 2.51
+      },
+      {
+        "clip": 0,
+        "part": "second",
+        "source": "We should go back to the farm.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1400,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们应该回农场去。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 80,
+        "from_first_ms": 1040,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 760,
+        "total_ms": 760,
+        "cps": 11.84
+      },
+      {
+        "clip": 1,
+        "part": "first",
+        "source": "Stop!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 1,
+        "last_good_ms": 1200,
+        "outputs": [
+          "停下！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1199,
+        "total_ms": 1199,
+        "cps": 2.5
+      },
+      {
+        "clip": 1,
+        "part": "second",
+        "source": "I think we can help the others.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1381,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我想我们可以帮助其他人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 61,
+        "from_first_ms": 1021,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 779,
+        "total_ms": 779,
+        "cps": 15.4
+      },
+      {
+        "clip": 2,
+        "part": "first",
+        "source": "Listen!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 39,
+        "last_good_ms": 1200,
+        "outputs": [
+          "听着！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 39,
+        "from_first_ms": 39,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1161,
+        "total_ms": 1161,
+        "cps": 2.58
+      },
+      {
+        "clip": 2,
+        "part": "second",
+        "source": "The kids are waiting for their parents.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1399,
+        "last_good_ms": 2160,
+        "outputs": [
+          "孩子们在等父母。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 79,
+        "from_first_ms": 1039,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 761,
+        "total_ms": 761,
+        "cps": 10.51
+      },
+      {
+        "clip": 3,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 1,
+        "last_good_ms": 1200,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1199,
+        "total_ms": 1199,
+        "cps": 4.17
+      },
+      {
+        "clip": 3,
+        "part": "second",
+        "source": "We need to talk about the plan.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1387,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们得谈谈计划。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 67,
+        "from_first_ms": 1027,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 773,
+        "total_ms": 773,
+        "cps": 10.35
+      },
+      {
+        "clip": 4,
+        "part": "first",
+        "source": "I'm sorry.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 48,
+        "last_good_ms": 1080,
+        "outputs": [
+          "对不起。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1032,
+        "total_ms": 1032,
+        "cps": 3.88
+      },
+      {
+        "clip": 4,
+        "part": "second",
+        "source": "He was looking for his sister.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1304,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他正在寻找他的妹妹。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 104,
+        "from_first_ms": 944,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 736,
+        "total_ms": 736,
+        "cps": 13.59
+      },
+      {
+        "clip": 5,
+        "part": "first",
+        "source": "Look out!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 49,
+        "last_good_ms": 1080,
+        "outputs": [
+          "当心！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 49,
+        "from_first_ms": 49,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1031,
+        "total_ms": 1031,
+        "cps": 2.91
+      },
+      {
+        "clip": 5,
+        "part": "second",
+        "source": "He ran out of the house.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1283,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他匆匆离开房子。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 83,
+        "from_first_ms": 923,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 757,
+        "total_ms": 757,
+        "cps": 10.57
+      },
+      {
+        "clip": 6,
+        "part": "first",
+        "source": "No.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1080,
+        "first_good_ms": 1,
+        "last_good_ms": 1080,
+        "outputs": [
+          "不。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1079,
+        "total_ms": 1079,
+        "cps": 1.85
+      },
+      {
+        "clip": 6,
+        "part": "second",
+        "source": "We don't have enough clean water.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1269,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们没有足够的清洁水。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 69,
+        "from_first_ms": 909,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 771,
+        "total_ms": 771,
+        "cps": 14.27
+      },
+      {
+        "clip": 7,
+        "part": "first",
+        "source": "Stay here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1200,
+        "first_good_ms": 58,
+        "last_good_ms": 1200,
+        "outputs": [
+          "呆在这里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 58,
+        "from_first_ms": 58,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1142,
+        "total_ms": 1142,
+        "cps": 4.38
+      },
+      {
+        "clip": 7,
+        "part": "second",
+        "source": "I left the keys in the truck.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1413,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我把钥匙忘在卡车里了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 93,
+        "from_first_ms": 1053,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 747,
+        "total_ms": 747,
+        "cps": 14.73
+      },
+      {
+        "clip": 8,
+        "part": "first",
+        "source": "Why?",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 40,
+        "last_good_ms": 1320,
+        "outputs": [
+          "为什么？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 40,
+        "from_first_ms": 40,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1280,
+        "total_ms": 1280,
+        "cps": 3.12
+      },
+      {
+        "clip": 8,
+        "part": "second",
+        "source": "The weather took a turn for the worse.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1525,
+        "last_good_ms": 2280,
+        "outputs": [
+          "天气越来越糟了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 85,
+        "from_first_ms": 1165,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 755,
+        "total_ms": 755,
+        "cps": 10.6
+      },
+      {
+        "clip": 9,
+        "part": "first",
+        "source": "Go now.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 1,
+        "last_good_ms": 1320,
+        "outputs": [
+          "马上走。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1319,
+        "total_ms": 1319,
+        "cps": 3.03
+      },
+      {
+        "clip": 9,
+        "part": "second",
+        "source": "Her condition took a turn for the better.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1520,
+        "last_good_ms": 2280,
+        "outputs": [
+          "她的病情有所改善。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 80,
+        "from_first_ms": 1160,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 760,
+        "total_ms": 760,
+        "cps": 11.84
+      },
+      {
+        "clip": 10,
+        "part": "first",
+        "source": "Help!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 1,
+        "last_good_ms": 2040,
+        "outputs": [
+          "救命！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2039,
+        "total_ms": 2039,
+        "cps": 1.47
+      },
+      {
+        "clip": 10,
+        "part": "second",
+        "source": "We are going to the station.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1269,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们要去车站。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 69,
+        "from_first_ms": 909,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 771,
+        "total_ms": 771,
+        "cps": 9.08
+      },
+      {
+        "clip": 11,
+        "part": "first",
+        "source": "Quiet!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 1,
+        "last_good_ms": 2040,
+        "outputs": [
+          "安静！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2039,
+        "total_ms": 2039,
+        "cps": 1.47
+      },
+      {
+        "clip": 11,
+        "part": "second",
+        "source": "There is someone behind the door.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1274,
+        "last_good_ms": 2040,
+        "outputs": [
+          "门后有人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 74,
+        "from_first_ms": 914,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 766,
+        "total_ms": 766,
+        "cps": 6.53
+      },
+      {
+        "clip": 12,
+        "part": "first",
+        "source": "Thanks.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 1,
+        "last_good_ms": 2160,
+        "outputs": [
+          "谢谢。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2159,
+        "total_ms": 2159,
+        "cps": 1.39
+      },
+      {
+        "clip": 12,
+        "part": "second",
+        "source": "I have to check on my brother.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1413,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我得去看看我弟弟。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 93,
+        "from_first_ms": 1053,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 747,
+        "total_ms": 747,
+        "cps": 12.05
+      },
+      {
+        "clip": 13,
+        "part": "first",
+        "source": "Come on!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 48,
+        "last_good_ms": 2040,
+        "outputs": [
+          "来吧！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1992,
+        "total_ms": 1992,
+        "cps": 1.51
+      },
+      {
+        "clip": 13,
+        "part": "second",
+        "source": "They went back to the store.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1271,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他们回到了商店。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 71,
+        "from_first_ms": 911,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 769,
+        "total_ms": 769,
+        "cps": 10.4
+      },
+      {
+        "clip": 14,
+        "part": "first",
+        "source": "Hurry!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 1,
+        "last_good_ms": 2160,
+        "outputs": [
+          "快点！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2159,
+        "total_ms": 2159,
+        "cps": 1.39
+      },
+      {
+        "clip": 14,
+        "part": "second",
+        "source": "We are running out of time.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1390,
+        "last_good_ms": 2160,
+        "outputs": [
+          "时间不多了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 70,
+        "from_first_ms": 1030,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 770,
+        "total_ms": 770,
+        "cps": 7.79
+      },
+      {
+        "clip": 15,
+        "part": "first",
+        "source": "It's late.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 67,
+        "last_good_ms": 2160,
+        "outputs": [
+          "已经很晚了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 67,
+        "from_first_ms": 67,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2093,
+        "total_ms": 2093,
+        "cps": 2.87
+      },
+      {
+        "clip": 15,
+        "part": "second",
+        "source": "She needs to get some sleep.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1393,
+        "last_good_ms": 2160,
+        "outputs": [
+          "她需要睡觉。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 73,
+        "from_first_ms": 1033,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 767,
+        "total_ms": 767,
+        "cps": 7.82
+      },
+      {
+        "clip": 16,
+        "part": "first",
+        "source": "Run!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 1,
+        "last_good_ms": 2040,
+        "outputs": [
+          "快跑！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2039,
+        "total_ms": 2039,
+        "cps": 1.47
+      },
+      {
+        "clip": 16,
+        "part": "second",
+        "source": "They are coming through the gate.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1270,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他们从大门过来了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 70,
+        "from_first_ms": 910,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 770,
+        "total_ms": 770,
+        "cps": 11.69
+      },
+      {
+        "clip": 17,
+        "part": "first",
+        "source": "I'm fine.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 48,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我没事。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1992,
+        "total_ms": 1992,
+        "cps": 2.01
+      },
+      {
+        "clip": 17,
+        "part": "second",
+        "source": "The medicine is in the bag.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1220,
+        "last_good_ms": 2040,
+        "outputs": [
+          "药在包里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 20,
+        "from_first_ms": 860,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 820,
+        "total_ms": 820,
+        "cps": 6.1
+      },
+      {
+        "clip": 18,
+        "part": "first",
+        "source": "Let's go!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 49,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们走！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 49,
+        "from_first_ms": 49,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2111,
+        "total_ms": 2111,
+        "cps": 1.89
+      },
+      {
+        "clip": 18,
+        "part": "second",
+        "source": "We must get out of this town.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1396,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们必须离开这个小镇。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 76,
+        "from_first_ms": 1036,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 764,
+        "total_ms": 764,
+        "cps": 14.4
+      },
+      {
+        "clip": 19,
+        "part": "first",
+        "source": "Stay here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "呆在这里。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 2.45
+      },
+      {
+        "clip": 19,
+        "part": "second",
+        "source": "We should wait for the doctor.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1278,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们应该等待医生。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 78,
+        "from_first_ms": 918,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 762,
+        "total_ms": 762,
+        "cps": 11.81
+      },
+      {
+        "clip": 20,
+        "part": "first",
+        "source": "Go now.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "马上走。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.85
+      },
+      {
+        "clip": 20,
+        "part": "second",
+        "source": "We can stay here for a while",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1600,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们可以在这里呆一阵子"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 280,
+        "from_first_ms": 1240,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 560,
+        "total_ms": 560,
+        "cps": 19.64
+      },
+      {
+        "clip": 21,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 2.31
+      },
+      {
+        "clip": 21,
+        "part": "second",
+        "source": "We need a little more time",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1577,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我们需要一点时间"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 257,
+        "from_first_ms": 1217,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 583,
+        "total_ms": 583,
+        "cps": 13.72
+      },
+      {
+        "clip": 22,
+        "part": "first",
+        "source": "Wait!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "等等！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.39
+      },
+      {
+        "clip": 22,
+        "part": "second",
+        "source": "I think we should leave now",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1580,
+        "last_good_ms": 2160,
+        "outputs": [
+          "我觉得我们该走了"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 260,
+        "from_first_ms": 1220,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 580,
+        "total_ms": 580,
+        "cps": 13.79
+      },
+      {
+        "clip": 23,
+        "part": "first",
+        "source": "Help!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "救命！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.47
+      },
+      {
+        "clip": 23,
+        "part": "second",
+        "source": "She is still in the car",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1455,
+        "last_good_ms": 2040,
+        "outputs": [
+          "她还在车里"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 255,
+        "from_first_ms": 1095,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 585,
+        "total_ms": 585,
+        "cps": 8.55
+      },
+      {
+        "clip": 24,
+        "part": "first",
+        "source": "Stop!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "停下！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.47
+      },
+      {
+        "clip": 24,
+        "part": "second",
+        "source": "He doesn't have any food",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1449,
+        "last_good_ms": 2040,
+        "outputs": [
+          "他没有食物"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 249,
+        "from_first_ms": 1089,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 591,
+        "total_ms": 591,
+        "cps": 8.46
+      },
+      {
+        "clip": 25,
+        "part": "first",
+        "source": "Look out!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "当心！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.39
+      },
+      {
+        "clip": 25,
+        "part": "second",
+        "source": "The road is blocked by a tree.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1413,
+        "last_good_ms": 2160,
+        "outputs": [
+          "有棵树挡住路了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 93,
+        "from_first_ms": 1053,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 747,
+        "total_ms": 747,
+        "cps": 10.71
+      },
+      {
+        "clip": 26,
+        "part": "first",
+        "source": "Why?",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "为什么？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 1.96
+      },
+      {
+        "clip": 26,
+        "part": "second",
+        "source": "We can't get across the river.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1281,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们无法渡过河流。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 81,
+        "from_first_ms": 921,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 759,
+        "total_ms": 759,
+        "cps": 11.86
+      },
+      {
+        "clip": 27,
+        "part": "first",
+        "source": "No.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2040,
+        "first_good_ms": 0,
+        "last_good_ms": 2040,
+        "outputs": [
+          "不。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2040,
+        "total_ms": 2040,
+        "cps": 0.98
+      },
+      {
+        "clip": 27,
+        "part": "second",
+        "source": "We can't leave without her.",
+        "first_word_ms": 360,
+        "complete_ms": 1200,
+        "exit_ms": 2040,
+        "first_good_ms": 1279,
+        "last_good_ms": 2040,
+        "outputs": [
+          "我们不能丢下她离开。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 79,
+        "from_first_ms": 919,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 761,
+        "total_ms": 761,
+        "cps": 13.14
+      },
+      {
+        "clip": 28,
+        "part": "first",
+        "source": "Thanks.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 2160,
+        "first_good_ms": 0,
+        "last_good_ms": 2160,
+        "outputs": [
+          "谢谢。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 2160,
+        "total_ms": 2160,
+        "cps": 1.39
+      },
+      {
+        "clip": 28,
+        "part": "second",
+        "source": "She will be back in an hour.",
+        "first_word_ms": 360,
+        "complete_ms": 1320,
+        "exit_ms": 2160,
+        "first_good_ms": 1391,
+        "last_good_ms": 2160,
+        "outputs": [
+          "她一小时后回来。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 71,
+        "from_first_ms": 1031,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 769,
+        "total_ms": 769,
+        "cps": 10.4
+      },
+      {
+        "clip": 29,
+        "part": "first",
+        "source": "I'm sorry.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1920,
+        "first_good_ms": 0,
+        "last_good_ms": 1920,
+        "outputs": [
+          "对不起。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 0,
+        "from_first_ms": 0,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1920,
+        "total_ms": 1920,
+        "cps": 2.08
+      },
+      {
+        "clip": 29,
+        "part": "second",
+        "source": "We couldn't find your friend.",
+        "first_word_ms": 360,
+        "complete_ms": 1080,
+        "exit_ms": 1920,
+        "first_good_ms": 1143,
+        "last_good_ms": 1920,
+        "outputs": [
+          "我们找不到你的朋友。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 63,
+        "from_first_ms": 783,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 777,
+        "total_ms": 777,
+        "cps": 12.87
+      }
+    ]
+  },
+  "long_old": {
+    "n": 20,
+    "accepted": 14,
+    "read": 18,
+    "holes": 0,
+    "gap_ms": 0,
+    "moves": 0,
+    "longest_ms": {
+      "n": 20,
+      "median": 733.0,
+      "p95": 1512,
+      "worst": 1582
+    },
+    "total_ms": {
+      "n": 20,
+      "median": 733.0,
+      "p95": 1512,
+      "worst": 1582
+    },
+    "cps": {
+      "n": 14,
+      "median": 4.625,
+      "p95": 23.58,
+      "worst": 23.58
+    },
+    "latency_ms": {
+      "n": 14,
+      "median": 111.0,
+      "p95": 331,
+      "worst": 331
+    },
+    "from_first_ms": {
+      "n": 14,
+      "median": 177.5,
+      "p95": 1514,
+      "worst": 1514
+    },
+    "items": [
+      {
+        "clip": 0,
+        "part": "first",
+        "source": "Stay alert.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 199,
+        "last_good_ms": 1320,
+        "outputs": [
+          "保持警觉。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 199,
+        "from_first_ms": 199,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1121,
+        "total_ms": 1121,
+        "cps": 4.46
+      },
+      {
+        "clip": 0,
+        "part": "second",
+        "source": "There's a stranger standing just outside the front door.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [],
+        "read": false,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 1,
+        "part": "first",
+        "source": "Keep quiet.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1680,
+        "first_good_ms": 98,
+        "last_good_ms": 1680,
+        "outputs": [
+          "安静点。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 98,
+        "from_first_ms": 98,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1582,
+        "total_ms": 1582,
+        "cps": 2.53
+      },
+      {
+        "clip": 1,
+        "part": "second",
+        "source": "We can get out of here if we follow the river.",
+        "first_word_ms": 360,
+        "complete_ms": 1800,
+        "exit_ms": 2640,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [
+          "随河而出能出。"
+        ],
+        "read": true,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 2,
+        "part": "first",
+        "source": "Not yet.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1560,
+        "first_good_ms": 156,
+        "last_good_ms": 1560,
+        "outputs": [
+          "还不行。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 156,
+        "from_first_ms": 156,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1404,
+        "total_ms": 1404,
+        "cps": 2.85
+      },
+      {
+        "clip": 2,
+        "part": "second",
+        "source": "Before it gets dark we need to find a safe place.",
+        "first_word_ms": 360,
+        "complete_ms": 1680,
+        "exit_ms": 2520,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [],
+        "read": false,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 3,
+        "part": "first",
+        "source": "Wait here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 318,
+        "last_good_ms": 1320,
+        "outputs": [
+          "在这里等着。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 318,
+        "from_first_ms": 318,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1002,
+        "total_ms": 1002,
+        "cps": 5.99
+      },
+      {
+        "clip": 3,
+        "part": "second",
+        "source": "We should get some medicine for the children.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1771,
+        "last_good_ms": 2280,
+        "outputs": [
+          "我们应该给孩子们买点药。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 331,
+        "from_first_ms": 1411,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 509,
+        "total_ms": 509,
+        "cps": 23.58
+      },
+      {
+        "clip": 4,
+        "part": "first",
+        "source": "Don't move!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 111,
+        "last_good_ms": 1320,
+        "outputs": [
+          "别动！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 111,
+        "from_first_ms": 111,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1209,
+        "total_ms": 1209,
+        "cps": 2.48
+      },
+      {
+        "clip": 4,
+        "part": "second",
+        "source": "There might be another person behind the truck.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1699,
+        "last_good_ms": 2280,
+        "outputs": [
+          "卡车后面可能还有另一个人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 259,
+        "from_first_ms": 1339,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 581,
+        "total_ms": 581,
+        "cps": 22.38
+      },
+      {
+        "clip": 5,
+        "part": "first",
+        "source": "It's cold.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1560,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [
+          "寒热相克。"
+        ],
+        "read": true,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 5,
+        "part": "second",
+        "source": "We will have to spend the night in the barn.",
+        "first_word_ms": 360,
+        "complete_ms": 1680,
+        "exit_ms": 2520,
+        "first_good_ms": 1874,
+        "last_good_ms": 2520,
+        "outputs": [
+          "我们得在谷仓里过夜。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 194,
+        "from_first_ms": 1514,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 646,
+        "total_ms": 646,
+        "cps": 15.48
+      },
+      {
+        "clip": 6,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1440,
+        "first_good_ms": 13,
+        "last_good_ms": 1440,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 13,
+        "from_first_ms": 13,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1427,
+        "total_ms": 1427,
+        "cps": 3.5
+      },
+      {
+        "clip": 6,
+        "part": "second",
+        "source": "We can only carry enough food for two more days.",
+        "first_word_ms": 360,
+        "complete_ms": 1560,
+        "exit_ms": 2400,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [
+          "我们只能再带两天足够的食物。"
+        ],
+        "read": true,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 7,
+        "part": "first",
+        "source": "Listen!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1560,
+        "first_good_ms": 48,
+        "last_good_ms": 1560,
+        "outputs": [
+          "听着！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1512,
+        "total_ms": 1512,
+        "cps": 1.98
+      },
+      {
+        "clip": 7,
+        "part": "second",
+        "source": "Do you think we should go back to the house?",
+        "first_word_ms": 360,
+        "complete_ms": 1680,
+        "exit_ms": 2520,
+        "first_good_ms": 1791,
+        "last_good_ms": 2520,
+        "outputs": [
+          "你觉得我们该回家里去吗？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 111,
+        "from_first_ms": 1431,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 729,
+        "total_ms": 729,
+        "cps": 16.46
+      },
+      {
+        "clip": 8,
+        "part": "first",
+        "source": "Come on!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 48,
+        "last_good_ms": 1320,
+        "outputs": [
+          "来吧！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1272,
+        "total_ms": 1272,
+        "cps": 2.36
+      },
+      {
+        "clip": 8,
+        "part": "second",
+        "source": "I don't want to leave without my brother.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": null,
+        "last_good_ms": null,
+        "outputs": [
+          "我不想离开没有我的兄弟。"
+        ],
+        "read": true,
+        "accepted": false,
+        "latency_ms": null,
+        "from_first_ms": null,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 0,
+        "total_ms": 0,
+        "cps": null
+      },
+      {
+        "clip": 9,
+        "part": "first",
+        "source": "We're safe.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 67,
+        "last_good_ms": 1320,
+        "outputs": [
+          "我们安全了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 67,
+        "from_first_ms": 67,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1253,
+        "total_ms": 1253,
+        "cps": 4.79
+      },
+      {
+        "clip": 9,
+        "part": "second",
+        "source": "I think we should wait until the storm ends.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1543,
+        "last_good_ms": 2280,
+        "outputs": [
+          "我觉得我们应该等到暴风雨结束。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 103,
+        "from_first_ms": 1183,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 737,
+        "total_ms": 737,
+        "cps": 20.35
+      }
+    ]
+  },
+  "long_new": {
+    "n": 20,
+    "accepted": 20,
+    "read": 20,
+    "holes": 0,
+    "gap_ms": 0,
+    "moves": 0,
+    "longest_ms": {
+      "n": 20,
+      "median": 1004.5,
+      "p95": 1512,
+      "worst": 1631
+    },
+    "total_ms": {
+      "n": 20,
+      "median": 1004.5,
+      "p95": 1512,
+      "worst": 1631
+    },
+    "cps": {
+      "n": 20,
+      "median": 8.875,
+      "p95": 20.55,
+      "worst": 22.04
+    },
+    "latency_ms": {
+      "n": 20,
+      "median": 78.5,
+      "p95": 114,
+      "worst": 144
+    },
+    "from_first_ms": {
+      "n": 20,
+      "median": 615.5,
+      "p95": 1430,
+      "worst": 1554
+    },
+    "items": [
+      {
+        "clip": 0,
+        "part": "first",
+        "source": "Stay alert.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 80,
+        "last_good_ms": 1320,
+        "outputs": [
+          "保持警觉。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 80,
+        "from_first_ms": 80,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1240,
+        "total_ms": 1240,
+        "cps": 4.03
+      },
+      {
+        "clip": 0,
+        "part": "second",
+        "source": "There's a stranger standing just outside the front door.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1584,
+        "last_good_ms": 2280,
+        "outputs": [
+          "有个陌生人站在正门外。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 144,
+        "from_first_ms": 1224,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 696,
+        "total_ms": 696,
+        "cps": 15.8
+      },
+      {
+        "clip": 1,
+        "part": "first",
+        "source": "Keep quiet.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1680,
+        "first_good_ms": 49,
+        "last_good_ms": 1680,
+        "outputs": [
+          "安静点。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 49,
+        "from_first_ms": 49,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1631,
+        "total_ms": 1631,
+        "cps": 2.45
+      },
+      {
+        "clip": 1,
+        "part": "second",
+        "source": "We can get out of here if we follow the river.",
+        "first_word_ms": 360,
+        "complete_ms": 1800,
+        "exit_ms": 2640,
+        "first_good_ms": 1914,
+        "last_good_ms": 2640,
+        "outputs": [
+          "如果我们沿着河走，我们就能逃脱。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 114,
+        "from_first_ms": 1554,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 726,
+        "total_ms": 726,
+        "cps": 22.04
+      },
+      {
+        "clip": 2,
+        "part": "first",
+        "source": "Not yet.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1560,
+        "first_good_ms": 48,
+        "last_good_ms": 1560,
+        "outputs": [
+          "还不行。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1512,
+        "total_ms": 1512,
+        "cps": 2.65
+      },
+      {
+        "clip": 2,
+        "part": "second",
+        "source": "Before it gets dark we need to find a safe place.",
+        "first_word_ms": 360,
+        "complete_ms": 1680,
+        "exit_ms": 2520,
+        "first_good_ms": 1790,
+        "last_good_ms": 2520,
+        "outputs": [
+          "天黑之前我们得找个安全的地方。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 110,
+        "from_first_ms": 1430,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 730,
+        "total_ms": 730,
+        "cps": 20.55
+      },
+      {
+        "clip": 3,
+        "part": "first",
+        "source": "Wait here.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 58,
+        "last_good_ms": 1320,
+        "outputs": [
+          "在这里等着。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 58,
+        "from_first_ms": 58,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1262,
+        "total_ms": 1262,
+        "cps": 4.75
+      },
+      {
+        "clip": 3,
+        "part": "second",
+        "source": "We should get some medicine for the children.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1528,
+        "last_good_ms": 2280,
+        "outputs": [
+          "我们应该给孩子们买点药。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 88,
+        "from_first_ms": 1168,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 752,
+        "total_ms": 752,
+        "cps": 15.96
+      },
+      {
+        "clip": 4,
+        "part": "first",
+        "source": "Don't move!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 58,
+        "last_good_ms": 1320,
+        "outputs": [
+          "别动！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 58,
+        "from_first_ms": 58,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1262,
+        "total_ms": 1262,
+        "cps": 2.38
+      },
+      {
+        "clip": 4,
+        "part": "second",
+        "source": "There might be another person behind the truck.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1533,
+        "last_good_ms": 2280,
+        "outputs": [
+          "卡车后面可能还有另一个人。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 93,
+        "from_first_ms": 1173,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 747,
+        "total_ms": 747,
+        "cps": 17.4
+      },
+      {
+        "clip": 5,
+        "part": "first",
+        "source": "It's cold.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1560,
+        "first_good_ms": 77,
+        "last_good_ms": 1560,
+        "outputs": [
+          "已经很冷了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 77,
+        "from_first_ms": 77,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1483,
+        "total_ms": 1483,
+        "cps": 4.05
+      },
+      {
+        "clip": 5,
+        "part": "second",
+        "source": "We will have to spend the night in the barn.",
+        "first_word_ms": 360,
+        "complete_ms": 1680,
+        "exit_ms": 2520,
+        "first_good_ms": 1774,
+        "last_good_ms": 2520,
+        "outputs": [
+          "我们得在谷仓里过夜。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 94,
+        "from_first_ms": 1414,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 746,
+        "total_ms": 746,
+        "cps": 13.4
+      },
+      {
+        "clip": 6,
+        "part": "first",
+        "source": "I know.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1440,
+        "first_good_ms": 1,
+        "last_good_ms": 1440,
+        "outputs": [
+          "我知道了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 1,
+        "from_first_ms": 1,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1439,
+        "total_ms": 1439,
+        "cps": 3.47
+      },
+      {
+        "clip": 6,
+        "part": "second",
+        "source": "We can only carry enough food for two more days.",
+        "first_word_ms": 360,
+        "complete_ms": 1560,
+        "exit_ms": 2400,
+        "first_good_ms": 1644,
+        "last_good_ms": 2400,
+        "outputs": [
+          "我们只能携带两天的食物。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 84,
+        "from_first_ms": 1284,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 756,
+        "total_ms": 756,
+        "cps": 15.87
+      },
+      {
+        "clip": 7,
+        "part": "first",
+        "source": "Listen!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1560,
+        "first_good_ms": 48,
+        "last_good_ms": 1560,
+        "outputs": [
+          "听着！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1512,
+        "total_ms": 1512,
+        "cps": 1.98
+      },
+      {
+        "clip": 7,
+        "part": "second",
+        "source": "Do you think we should go back to the house?",
+        "first_word_ms": 360,
+        "complete_ms": 1680,
+        "exit_ms": 2520,
+        "first_good_ms": 1771,
+        "last_good_ms": 2520,
+        "outputs": [
+          "你觉得我们该回家里去吗？"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 91,
+        "from_first_ms": 1411,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 749,
+        "total_ms": 749,
+        "cps": 16.02
+      },
+      {
+        "clip": 8,
+        "part": "first",
+        "source": "Come on!",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 48,
+        "last_good_ms": 1320,
+        "outputs": [
+          "来吧！"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 48,
+        "from_first_ms": 48,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1272,
+        "total_ms": 1272,
+        "cps": 2.36
+      },
+      {
+        "clip": 8,
+        "part": "second",
+        "source": "I don't want to leave without my brother.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1511,
+        "last_good_ms": 2280,
+        "outputs": [
+          "我不想抛弃我的兄弟。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 71,
+        "from_first_ms": 1151,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 769,
+        "total_ms": 769,
+        "cps": 13.0
+      },
+      {
+        "clip": 9,
+        "part": "first",
+        "source": "We're safe.",
+        "first_word_ms": 0,
+        "complete_ms": 0,
+        "exit_ms": 1320,
+        "first_good_ms": 57,
+        "last_good_ms": 1320,
+        "outputs": [
+          "我们安全了。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 57,
+        "from_first_ms": 57,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 1263,
+        "total_ms": 1263,
+        "cps": 4.75
+      },
+      {
+        "clip": 9,
+        "part": "second",
+        "source": "I think we should wait until the storm ends.",
+        "first_word_ms": 360,
+        "complete_ms": 1440,
+        "exit_ms": 2280,
+        "first_good_ms": 1530,
+        "last_good_ms": 2280,
+        "outputs": [
+          "我觉得我们应该等到暴风雨结束。"
+        ],
+        "read": true,
+        "accepted": true,
+        "latency_ms": 90,
+        "from_first_ms": 1170,
+        "holes": 0,
+        "gap_ms": 0,
+        "moves": 0,
+        "longest_ms": 750,
+        "total_ms": 750,
+        "cps": 20.0
+      }
+    ]
+  },
+  "semantic_old": {
+    "n": 60,
+    "read": 60,
+    "ok": 54,
+    "timed": false,
+    "items": [
+      {
+        "source": "New Game",
+        "output": "新游戏",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "DELETE",
+        "output": "删除",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Delete",
+        "output": "删除",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Episode 2",
+        "output": "第2集",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Game 3",
+        "output": "存档 3",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "SAVE",
+        "output": "保存",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Chapter 9",
+        "output": "第9章",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "New Name",
+        "output": "新名称",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "New Gang",
+        "output": "新帮",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "SODA FOUNTAIN",
+        "output": "汽水饮料台",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Kenny, Katjaa, and Duck",
+        "output": "Kenny、Katjaa和Duck",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Talk To Alex and Duck",
+        "output": "与Alex和Duck交谈",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Ask Sam",
+        "output": "询问Sam",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Open the door.",
+        "output": "开门。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Talk to the guard",
+        "output": "和警卫说话",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Look at the window",
+        "output": "看着窗子",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Check the car",
+        "output": "检查车",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Wait for us.",
+        "output": "等着我们。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Follow her.",
+        "output": "跟着她。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I saw a duck.",
+        "output": "我看见一只鸭子。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Duck!",
+        "output": "快躲开！",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The weather took a turn for the worse.",
+        "output": "天气越来越糟了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "His condition took a turn for the better.",
+        "output": "他的病情有所改善。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Tell me if she gets worse.",
+        "output": "如果她变得更糟，就告诉我。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Please turn around.",
+        "output": "请转身。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It's your turn.",
+        "output": "轮到你了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Take a break.",
+        "output": "休息一下。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We are going to rest for a bit.",
+        "output": "我们将休息一段时间。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She has a broken radio.",
+        "output": "她的无线电故障了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The car broke down.",
+        "output": "车坏了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He does not know her.",
+        "output": "他不认识她。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Don't open the door.",
+        "output": "不要开门。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We have 11 bottles.",
+        "output": "我们有11个瓶子。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I can't hear him.",
+        "output": "我听不见他说话。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Turn left.",
+        "output": "左转。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We need a new tire.",
+        "output": "我们需要一个新的轮胎。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I will come back.",
+        "output": "我会回来的。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Please come inside.",
+        "output": "请进。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "They have no food.",
+        "output": "他们没有食物。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The shop is closed.",
+        "output": "店已经关门了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Slot 6",
+        "output": "存档位 6",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Continue",
+        "output": "继续",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Are you sure?",
+        "output": "你确定吗？",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Cancel",
+        "output": "取消",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Speak with Max and Rose",
+        "output": "与Max和Rose交谈",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Help Jack",
+        "output": "帮助Jack",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "A rose for you.",
+        "output": "给你一朵玫瑰。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The crane is broken.",
+        "output": "起鹤已断。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "Press the button twice.",
+        "output": "按下按钮两次。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He isn't my brother.",
+        "output": "他不是我的哥哥，他不会的。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "Don't move!",
+        "output": "别动！",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We have two minutes left.",
+        "output": "只剩两分钟了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She didn't take it.",
+        "output": "她没有接受。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "I have your back.",
+        "output": "我背着你。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "You can count on me.",
+        "output": "你可以信赖我。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "This is getting out of hand.",
+        "output": "这已经失控了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It's getting dark.",
+        "output": "渐入黑道。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "The power is out.",
+        "output": "电已出。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "He is running out of time.",
+        "output": "他快没时间了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The keys are on the table.",
+        "output": "钥匙在桌子上。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      }
+    ]
+  },
+  "semantic_new": {
+    "n": 60,
+    "read": 60,
+    "ok": 58,
+    "timed": false,
+    "items": [
+      {
+        "source": "New Game",
+        "output": "新游戏",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "DELETE",
+        "output": "删除",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Delete",
+        "output": "删除",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Episode 2",
+        "output": "第2集",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Game 3",
+        "output": "存档 3",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "SAVE",
+        "output": "保存",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Chapter 9",
+        "output": "第9章",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "New Name",
+        "output": "新名称",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "New Gang",
+        "output": "新帮",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "SODA FOUNTAIN",
+        "output": "汽水饮料台",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Kenny, Katjaa, and Duck",
+        "output": "Kenny、Katjaa和Duck",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Talk To Alex and Duck",
+        "output": "与Alex和Duck交谈",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Ask Sam",
+        "output": "询问Sam",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Open the door.",
+        "output": "开门。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Talk to the guard",
+        "output": "和警卫说话",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Look at the window",
+        "output": "看着窗子",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Check the car",
+        "output": "检查车",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Wait for us.",
+        "output": "等着我们。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Follow her.",
+        "output": "跟着她。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I saw a duck.",
+        "output": "我看见一只鸭子。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Duck!",
+        "output": "快躲开！",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The weather took a turn for the worse.",
+        "output": "天气越来越糟了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "His condition took a turn for the better.",
+        "output": "他的病情有所改善。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Tell me if she gets worse.",
+        "output": "如果她变得更糟，就告诉我。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Please turn around.",
+        "output": "请转身。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It's your turn.",
+        "output": "轮到你了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Take a break.",
+        "output": "休息一下。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We are going to rest for a bit.",
+        "output": "我们将休息一段时间。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She has a broken radio.",
+        "output": "她的无线电故障了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The car broke down.",
+        "output": "车坏了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He does not know her.",
+        "output": "他不认识她。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Don't open the door.",
+        "output": "不要开门。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We have 11 bottles.",
+        "output": "我们有11个瓶子。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I can't hear him.",
+        "output": "我听不见他说话。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Turn left.",
+        "output": "左转。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We need a new tire.",
+        "output": "我们需要一个新的轮胎。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I will come back.",
+        "output": "我会回来的。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Please come inside.",
+        "output": "请进。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "They have no food.",
+        "output": "他们没有食物。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The shop is closed.",
+        "output": "店已经关门了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Slot 6",
+        "output": "存档位 6",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Continue",
+        "output": "继续",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Are you sure?",
+        "output": "你确定吗？",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Cancel",
+        "output": "取消",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Speak with Max and Rose",
+        "output": "与Max和Rose交谈",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Help Jack",
+        "output": "帮助Jack",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "A rose for you.",
+        "output": "给你一朵玫瑰。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The crane is broken.",
+        "output": "起鹤已断。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "Press the button twice.",
+        "output": "按下按钮两次。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He isn't my brother.",
+        "output": "他不是我的兄弟。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Don't move!",
+        "output": "别动！",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We have two minutes left.",
+        "output": "只剩两分钟了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She didn't take it.",
+        "output": "她没有接受。",
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "I have your back.",
+        "output": "我会支持你的。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "You can count on me.",
+        "output": "你可以信赖我。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "This is getting out of hand.",
+        "output": "这已经失控了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It's getting dark.",
+        "output": "天快黑了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The power is out.",
+        "output": "停电了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He is running out of time.",
+        "output": "他快没时间了。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The keys are on the table.",
+        "output": "钥匙在桌子上。",
+        "read": true,
+        "visible": true,
+        "ok": true
+      }
+    ]
+  },
+  "hold_old": {
+    "n": 20,
+    "read": 19,
+    "ok": 15,
+    "timed": true,
+    "items": [
+      {
+        "source": "I can't afford to fail.",
+        "output": [
+          "我不能失败。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Please keep the heater on.",
+        "output": [
+          "请保持加热器。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "She isn't their mother.",
+        "output": [
+          "她不是他们的母亲。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "You have our back.",
+        "output": [
+          "你支持我们。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It is getting cold outside.",
+        "output": [
+          "外面越来越冷了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The lights went out.",
+        "output": [
+          "灯光熄灭。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He needs a hand.",
+        "output": [
+          "他需要帮忙。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It's all over now.",
+        "output": [
+          "这是都结束了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "Don't count on it.",
+        "output": [
+          "别指望它。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I'm running low on fuel.",
+        "output": [],
+        "read": false,
+        "visible": false,
+        "ok": false
+      },
+      {
+        "source": "We are not alone.",
+        "output": [
+          "我们并非孤立无援。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "He left the keys upstairs.",
+        "output": [
+          "他把钥匙留在楼上了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Wait until the sun comes up.",
+        "output": [
+          "等太阳出。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "I'm not taking any chances.",
+        "output": [
+          "我不会冒险的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Turn the fan off!",
+        "output": [
+          "关掉风扇！"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The first floor is empty.",
+        "output": [
+          "一楼为空。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "There is no way out.",
+        "output": [
+          "没有出路。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "How long will it take?",
+        "output": [
+          "还要多久？"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She won't let us go.",
+        "output": [
+          "她不会让我们走的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Tell me when he arrives.",
+        "output": [
+          "等他来了，就告诉我。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      }
+    ]
+  },
+  "hold_first": {
+    "n": 20,
+    "read": 19,
+    "ok": 16,
+    "timed": true,
+    "items": [
+      {
+        "source": "I can't afford to fail.",
+        "output": [
+          "我不能失败。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Please keep the heater on.",
+        "output": [
+          "让暖气开着。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She isn't their mother.",
+        "output": [
+          "她不是他们的母亲。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "You have our back.",
+        "output": [
+          "你会支持我们的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It is getting cold outside.",
+        "output": [
+          "外面越来越冷了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The lights went out.",
+        "output": [
+          "灯灭了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He needs a hand.",
+        "output": [
+          "他需要帮忙。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It's all over now.",
+        "output": [
+          "都结束了。",
+          "这是都结束了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "Don't count on it.",
+        "output": [
+          "别指望它。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I'm running low on fuel.",
+        "output": [],
+        "read": false,
+        "visible": false,
+        "ok": false
+      },
+      {
+        "source": "We are not alone.",
+        "output": [
+          "我们并非孤立无援。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "He left the keys upstairs.",
+        "output": [
+          "他把钥匙留在楼上了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Wait until the sun comes up.",
+        "output": [
+          "等太阳出。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "I'm not taking any chances.",
+        "output": [
+          "我不会冒险的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Turn the fan off!",
+        "output": [
+          "关掉风扇！"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The first floor is empty.",
+        "output": [
+          "一楼为空。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "There is no way out.",
+        "output": [
+          "没有出路。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "How long will it take?",
+        "output": [
+          "还要多久？"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She won't let us go.",
+        "output": [
+          "她不会让我们走的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Tell me when he arrives.",
+        "output": [
+          "等他来了，就告诉我。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      }
+    ]
+  },
+  "hold_retest": {
+    "n": 20,
+    "read": 20,
+    "ok": 17,
+    "timed": true,
+    "items": [
+      {
+        "source": "I can't afford to fail.",
+        "output": [
+          "我不能失败。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Please keep the heater on.",
+        "output": [
+          "让暖气开着。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She isn't their mother.",
+        "output": [
+          "她不是他们的母亲。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "You have our back.",
+        "output": [
+          "你会支持我们的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It is getting cold outside.",
+        "output": [
+          "外面越来越冷了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The lights went out.",
+        "output": [
+          "灯灭了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "He needs a hand.",
+        "output": [
+          "他需要帮忙。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "It's all over now.",
+        "output": [
+          "都结束了。",
+          "这是都结束了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "Don't count on it.",
+        "output": [
+          "别指望它。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "I'm running low on fuel.",
+        "output": [
+          "我几乎没有燃料了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "We are not alone.",
+        "output": [
+          "我们并非孤立无援。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "He left the keys upstairs.",
+        "output": [
+          "他把钥匙留在楼上了。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Wait until the sun comes up.",
+        "output": [
+          "等日出时。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": false
+      },
+      {
+        "source": "I'm not taking any chances.",
+        "output": [
+          "我不会冒险的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Turn the fan off!",
+        "output": [
+          "关掉风扇！"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "The first floor is empty.",
+        "output": [
+          "一楼为空。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "There is no way out.",
+        "output": [
+          "没有出路。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "How long will it take?",
+        "output": [
+          "还要多久？"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "She won't let us go.",
+        "output": [
+          "她不会让我们走的。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      },
+      {
+        "source": "Tell me when he arrives.",
+        "output": [
+          "等他来了，就告诉我。"
+        ],
+        "read": true,
+        "visible": true,
+        "ok": true
+      }
+    ]
+  }
+}

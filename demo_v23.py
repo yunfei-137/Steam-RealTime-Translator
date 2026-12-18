@@ -73,7 +73,7 @@ def audit():
             summary.append(dict(mode=mode,size=[w,h],missing=missing,overlap=hits,outside=outside,
                                 positions=positions,max_shift=shift))
     print([(r['mode'],r['missing'],r['overlap'],r['max_shift']) for r in summary])
-    Path("reports/v23-layout.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
+    Path("reports/v24-layout.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
 
 
 def demo():

@@ -116,8 +116,9 @@ def arrange(items,reserved,size,px,alpha,previous=None):
             start=max(2,min(l-10,w-img.width-3))
             if i in previous:
                 (_,x,y),(a,u,c,v),style=previous[i]
+                follows=bool(style[0]) and text.startswith(style[0]) and min(r,c)>max(l,a)
                 if (style[1:]==(px,alpha) and abs(t-u)<max(44,(b-t)*1.1)
-                        and min(abs(a-l),abs(a+c-l-r)/2)<max(24,b-t)
+                        and (follows or min(abs(a-l),abs(a+c-l-r)/2)<max(24,b-t))
                         and fits(x,y,img)):
                     out[i]=(img,x,y)
                     continue
@@ -192,6 +193,8 @@ class Layers:
             image,x,y=plans[i]
             if i not in self.windows:
                 self.windows[i]=self.spare.pop() if self.spare else d.Overlay()
+                if getattr(self,"record",False):
+                    self.windows[i].recordable(True)
             x,y=x+origin[0],y+origin[1]
             target=(id(image),x,y)
             if target!=self.drawn.get(i):

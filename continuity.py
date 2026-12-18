@@ -9,7 +9,7 @@ def enabled(feature):
     return feature in os.getenv("YINGCI_MODE","BC").upper()
 
 
-OPEN=re.compile(r"\b(?:for|at|to|into|in|with|by|about|of|from|the|a|an|on|through|behind|enough|without|under|over|some|any|because|until|before|after|your|our|my|their|his|her)$",re.I)
+OPEN=re.compile(r"\b(?:for|at|to|into|in|with|by|about|outside|inside|beside|near|toward|towards|of|from|the|a|an|on|through|behind|enough|without|under|over|some|any|because|until|before|after|your|our|my|their|his|her)$",re.I)
 INDEPENDENT=re.compile(r"^(?:i|you|he|she|we|they|it|no|yes|wait|why|run|stop|go|what|where|when|who|how)\b",re.I)
 
 
@@ -42,9 +42,12 @@ def splice(prev,s):
             (not terminal(prev.raw) and len(s)>len(prev.raw) and
              prev.raw.startswith(s[:min(4,len(prev.raw))]))):
         return prev.prefix
-    head=sentences(prev.full)[-1]
-    object_tail=(re.search(r"\b(help|find|see|meet|save|follow|bring|take)\Z",head,re.I)
-                 and re.match(r"^(the|my|his|her|our|their)\b",s))
+    parts=sentences(prev.full)
+    if not parts:
+        return ''
+    head=parts[-1]
+    object_tail=(re.search(r"\b(help|find|see|meet|save|follow|bring|take|carry|open|reach|cross|check|protect|visit|hold|close|repair)\Z",head,re.I)
+                 and re.match(r"^(the|a|an|my|his|her|our|their)\b",s))
     if (prev.count<2 or not (unfinished(head) or object_tail) or not re.match("[a-z]",s)
             or INDEPENDENT.search(s) or s.endswith("?") or len(s)>len(head)*1.25):
         return ""

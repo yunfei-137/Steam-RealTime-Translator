@@ -14,6 +14,7 @@ from vocabulary import fix_key, item, with_terms, RETAIL
 from text_rules import PAIR, reconcile_quotes
 from contextual import contextual_label, naturalize, condition
 from local_mt import backend
+from quality24 import clean as checked,spoken
 
 
 @dataclass(frozen=True)
@@ -322,6 +323,8 @@ def term(text,words=None,*,menu_only=False):
     key=clean.casefold()
     if key in words:
         return words[key]
+    if not menu_only and clean.endswith(('.','!')) and (phrase:=spoken(clean)):
+        return phrase
     contextual=contextual_label(clean,menu_only)
     if contextual:
         return contextual
@@ -370,6 +373,8 @@ class Translator:
                                    compute_type="int8",intra_threads=3)
 
         self.words=glossary()
+        # Initialise CPU kernels before signalling readiness.
+        self.infer(['The light is still on.'],isolate=True)
 
     def infer(self, texts, *, isolate=False):
         pieces=[self.tokenizer.encode(t,out_type=str) for t in texts]
@@ -445,6 +450,9 @@ class Translator:
 
     def finish(self,result,meta):
         body,source,mapping,prefix,order=meta
+        result=checked(body,result)
+        if not result:
+            raise RuntimeError('译文包含异常字符，正在复核。')
         if peek:=PEEK.fullmatch(body):
             return prefix+"探头看看"+result.rstrip("。")+"另一边"+(peek[2] or "")
         negative=negative_clause(body)
@@ -547,7 +555,7 @@ class Translator:
             chosen=backend.choose(future,out[n],text[n])
             if chosen:
                 out[n]=dialogue_punctuation(text[n],chosen)
-        return out
+        return [checked(s,z) for s,z in zip(text,out)]
 
 
 # HUD icons sometimes look like a capital A. Only strip one in a

@@ -159,7 +159,10 @@ class LocalMT:
         try:
             if self.server.poll() is not None:
                 raise OSError()
-            zh=self.generate(text)
+            from quality24 import clean
+            zh=clean(text,self.generate(text))
+            if not zh:
+                raise ValueError('invalid glyphs')
             if (not re.search("[一-鿿]",zh) or len(zh)>max(24,len(text)*1.6)
                     or (re.search(r"\b(?:a|an|one)\b",text,re.I) and re.search("一副|一双|一对",zh)
                         and not re.search(r"\b(pair|set|glasses|shoes|gloves)\b",text,re.I))

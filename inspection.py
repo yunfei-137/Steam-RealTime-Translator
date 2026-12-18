@@ -9,6 +9,11 @@ def show_frame(app,frame,results):
     app.close_viewer()
     popup=app.viewer=tk.Toplevel(app.root)
     popup.title("单帧诊断 · 仅本机预览")
+    popup.update_idletasks()
+    if not d.user.SetWindowDisplayAffinity(d.handle(popup),0x11):
+        app.close_viewer()
+        app.status("无法保护诊断窗口，已取消显示单帧。")
+        return
     popup.configure(bg="white")
     popup.protocol("WM_DELETE_WINDOW",app.close_viewer)
     popup.bind("<Escape>",lambda e:app.close_viewer())

@@ -1,0 +1,122 @@
+[
+  {
+    "seconds": 60.01,
+    "cpu_seconds": 2.547,
+    "peak_mib": 418.8,
+    "frames": 60,
+    "ocr": 60,
+    "cache": 19,
+    "hits": 26,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 120.0,
+    "cpu_seconds": 3.812,
+    "peak_mib": 418.8,
+    "frames": 120,
+    "ocr": 120,
+    "cache": 19,
+    "hits": 70,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 180.06,
+    "cpu_seconds": 5.016,
+    "peak_mib": 418.8,
+    "frames": 180,
+    "ocr": 180,
+    "cache": 19,
+    "hits": 109,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 240.05,
+    "cpu_seconds": 6.344,
+    "peak_mib": 418.8,
+    "frames": 240,
+    "ocr": 240,
+    "cache": 19,
+    "hits": 153,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 300.03,
+    "cpu_seconds": 7.453,
+    "peak_mib": 418.8,
+    "frames": 300,
+    "ocr": 300,
+    "cache": 19,
+    "hits": 196,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 360.05,
+    "cpu_seconds": 8.578,
+    "peak_mib": 418.8,
+    "frames": 360,
+    "ocr": 360,
+    "cache": 19,
+    "hits": 236,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 420.05,
+    "cpu_seconds": 9.734,
+    "peak_mib": 418.8,
+    "frames": 420,
+    "ocr": 420,
+    "cache": 19,
+    "hits": 280,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 480.05,
+    "cpu_seconds": 10.906,
+    "peak_mib": 418.8,
+    "frames": 480,
+    "ocr": 480,
+    "cache": 19,
+    "hits": 326,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 540.01,
+    "cpu_seconds": 12.109,
+    "peak_mib": 418.8,
+    "frames": 540,
+    "ocr": 540,
+    "cache": 19,
+    "hits": 371,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  },
+  {
+    "seconds": 600.01,
+    "cpu_seconds": 13.266,
+    "peak_mib": 418.8,
+    "frames": 600,
+    "ocr": 600,
+    "cache": 19,
+    "hits": 415,
+    "translations": 19,
+    "discarded": 0,
+    "queue": 0
+  }
+]
