@@ -15,6 +15,7 @@ class WindowFrame:
     previous: object
     partial: bool
     cut: bool
+    walking: bool=False
 
 
 def band(scene,size):
@@ -62,11 +63,20 @@ def matches_band(block,area):
 
 
 def quality(s):
-    return (len(re.findall(r"[A-Za-z]{2,}",s)) + int(s.endswith(("!","?",".")))
+    return (sum(len(word) for word in re.findall(r"[A-Za-z]{2,}",s))
+            - 3*len(re.findall(r"\b[b-hj-z]\b",s)) + int(s.endswith(("!","?",".")))
             - 2*len(re.findall(r"[^\x00-\x7f]|[a-z]\d|\d[a-z]",s)))
 
 
 async def recognize(engine,job):
+    scene=await standard(engine,job)
+    if job.walking:
+        from game_ink import refine
+        return await refine(engine,job,scene)
+    return scene
+
+
+async def standard(engine,job):
     from engines import Reading
     from difflib import SequenceMatcher
     gray=job.gray

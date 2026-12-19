@@ -61,7 +61,7 @@ class Timeline:
         events="\n".join(f"+{t-self.since:5.1f}s    {label}" for t,label in list(self.events)[-limit:])
         from local_mt import backend
         from quality32 import counts
-        return ("映词 v3.2    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
+        return ("映词 v4.0    "+("全局" if p.global_mode else "手动")+"   "+self.area+"\n"+summary+
                 f"\n{backend.label()}   增强采用 {backend.used} 超时/忙 {backend.late} 回退 {backend.fallbacks}"+
                 f"\n备选 {counts['alternate']} 拒绝 {counts['rejected']} 重译 {counts['retry']} 补回 {counts['rescued']} 无结果 {counts['empty']}"+
                 "\n\n最近一次前台采集\n"+(self.last_good or "尚无有效帧")+

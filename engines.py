@@ -24,6 +24,10 @@ class Reading:
     box: tuple[int,int,int,int]
 
 
+class ChoiceReading(Reading):
+    """Layout-only row with the protected width of its entire choice group."""
+
+
 def combine(lines, scale):
     from regions import normalize_punctuation
     # The user selects one dialogue block, not a whole menu.

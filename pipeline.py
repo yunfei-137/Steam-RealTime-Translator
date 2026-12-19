@@ -206,7 +206,9 @@ def unique_sources(rows):
             l,t,z,v=other.box
             if (min(v,u)-max(y,t)>.65*min(v-t,u-y)
                     and min(z,r)-max(x,l)>.7*min(z-l,r-x)
-                    and (same_words(row.text,other.text) or reflow(row,other))):
+                    and (same_words(row.text,other.text) or reflow(row,other)
+                         or (v-t>1.45*(u-y) and x>=l-4 and r<=z+4
+                             and len(row.text)>=6 and row.text in other.text))):
                 break
         else:
             result.append(row)
@@ -232,6 +234,19 @@ class Track(Dialogue):
         self.failed=False
 
     def update(self,value,now):
+        # Ignore a missing glyph splitting one already confirmed word.
+        # Do this before splitting sentences, which would discard the child ticket.
+        if self.reading and self.output and self.missing is None and adjacent_row(self.reading.box,value.box):
+            old=self.reading.text
+            if len(old)==len(value.text) and old!=value.text:
+                diff=[i for i,(x,y) in enumerate(zip(old,value.text)) if x!=y]
+                if len(diff)==1:
+                    i=diff[0]
+                    if (value.text[i]==" " and i>=2 and old[i-2:i+3].isalpha()
+                            and len(old[i-2:i+3])==5 and old[i].islower()):
+                        self.observations+=1
+                        self.reading=Reading(old,value.box)
+                        return
         # Keep one layout anchor, but give each sentence its own lifetime.
         # A shallow copy transfers the first outstanding ticket on A -> A+B.
         if FLOW and not self.parts and self.reading and self.observations>=2:
@@ -430,6 +445,7 @@ class Pipeline:
     def __init__(self):
         self.continuous=enabled("B")
         self.local_ocr=enabled("C")
+        self.walking=False
         self.rgb=self.local_ocr
         self.recognize=Worker(Recognizer,"文字识别")
         self.translate=Worker(Translator,"本地翻译")
@@ -472,6 +488,8 @@ class Pipeline:
         self.blocks=self.filtered=0
         self.last=self.ocr_started=self.black_since=self.batch=None
         self.dialogue.reset()
+        self.choice_ids=set()
+        self.choice_span=None
         self.tracks={}
         self.obstacles=()
         self.recheck=False
@@ -537,7 +555,7 @@ class Pipeline:
                         else:
                             partial=False
                     self.thumbnail=thumb
-                    sample=WindowFrame(image,rgb,hints[:2],self.previous_scene,partial,cut)
+                    sample=WindowFrame(image,rgb,hints[:2],self.previous_scene,partial,cut,self.walking)
                     if not partial:
                         self.full_at=now
             self.recognize.send(self.epoch,sample)
@@ -576,8 +594,19 @@ class Pipeline:
         return self.tracks if self.global_mode else {0:self.dialogue}
 
     def outputs(self):
-        return [(i,display[0],safe) for i,t in self.live().items() if (display:=t.shown())
-                and (safe:=clean(display[0].text,display[1]))]
+        result=[]
+        for i,t in self.live().items():
+            display=t.shown()
+            if not display:
+                continue
+            row,z=display
+            if self.global_mode and i in self.choice_ids and self.choice_span:
+                left,right=self.choice_span
+                from engines import ChoiceReading
+                row=ChoiceReading(row.text,(left,row.box[1],right,row.box[3]))
+            if safe:=clean(row.text,z):
+                result.append((i,row,safe))
+        return result
 
     def reserved(self):
         return tuple(t.reading.box for t in self.live().values() if t.reading)+self.obstacles
@@ -629,6 +658,31 @@ class Pipeline:
                     blocks.append(block)
             if FLOW and len(blocks)>1:
                 blocks=unique_sources(blocks)
+            choices=[]
+            if getattr(self,"walking",False) and self.last:
+                from game_ink import row_group,broken
+                w,h=self.last.size
+                group=row_group(blocks,(w,h))
+                if group:
+                    radius=max([.14*w]+[abs(r.box[k]-w/2) for r in group for k in (0,2)])
+                    self.choice_span=(int(w/2-radius),int(w/2+radius))
+                    bottom=max(row.box[3] for row in group)
+                    self.obstacles+=((self.choice_span[0],bottom,self.choice_span[1],h),)
+                # Reserve the entire row even when only one end was recognised.
+                for row in group:
+                    x,y,z,b=row.box
+                    self.obstacles+=((int(w/2-radius),y,int(w/2+radius),b),)
+                    if abs(x+z-w)>.055*w or broken(row.text):
+                        blocks.remove(row)
+                    else:
+                        choices.append(row)
+                if not choices and (group or not value.local):
+                    for i in self.choice_ids:
+                        self.tracks.pop(i,None)
+                    self.choice_ids.clear()
+                    self.choice_span=None
+                if group and not choices:
+                    self.check_label=True
             self.blocks=len(blocks)
             self.small_labels=self.new_labels
             self.menu=any(" " in block.text and term(block.text,menu_only=True) for block in blocks)
@@ -687,6 +741,13 @@ class Pipeline:
                     self.next_id+=1
                     track=self.tracks[self.next_id]=Track(self.cache)
                     track.update(block,now)
+            if choices:
+                fresh={i for i,t in self.tracks.items() if t.missing is None and
+                       any(adjacent_row(t.reading.box,row.box) and
+                           abs(t.reading.box[1]-row.box[1])<12 for row in choices)}
+                for i in self.choice_ids-fresh:
+                    self.tracks.pop(i,None)
+                self.choice_ids=fresh
             for old_id,read,ticket,submitted in transfers:
                 units=[(i,u) for i,tr in self.tracks.items() if tr.missing is None
                        for u in tr.parts or [tr]]

@@ -3,6 +3,9 @@ import os
 import re
 
 LABELS={
+    "loading":"加载中","exit game":"退出游戏","oh no.":"糟了。","oh no!":"糟了！",
+    "click to continue":"点击继续","press to continue":"按键继续",
+    "look at alley":"查看小巷","alley":"小巷",
     "delete":"删除","save":"保存","load":"读取","overwrite":"覆盖","rename":"重命名",
     "new slot":"新存档位","empty slot":"空存档位","restart":"重新开始","select":"选择",
     "save slot":"存档位","soda fountain":"汽水饮料台","soft drinks":"软饮料",
@@ -15,7 +18,7 @@ ACTIONS={"talk to":"与{}交谈","talk with":"与{}交谈","speak to":"与{}交�
          "speak with":"与{}交谈","ask":"询问{}","help":"帮助{}","find":"寻找{}",
          "follow":"跟着{}","wait for":"等{}","look at":"看向{}"}
 NAME=re.compile(r"[A-Z][a-zA-Z'-]{1,20}")
-EXCLUDE={"The","A","My","Your","This","You","Her","Them","He","She","Me","We","Us","Him",
+EXCLUDE={"Alley","The","A","My","Your","This","You","Her","Them","He","She","Me","We","Us","Him",
          "Game","New","Inside","Outside","Left","Right","Up","Down","Away","Back","To",
          "Door","Window","House","Car","Gate","Truck","Water","Food","Radio","Exit","Map","Key"}
 LIST=re.compile(r",\s*(?:and\s+)?|\s+(?:and|&)\s+")
@@ -68,7 +71,7 @@ def pair_interactions(blocks):
         l,t,r,b=row.box
         h=b-t
         options=[s for s in result if s!=row and 0<=s.box[1]-b<h and
-                 abs(s.box[0]-l)<h and people(s.text,True)]
+                 abs(s.box[0]-l)<h and (people(s.text,True) or row.text.casefold()+" "+s.text.casefold() in LABELS)]
         if len(options)==1:
             obj=options[0]
             x,y,z,v=obj.box

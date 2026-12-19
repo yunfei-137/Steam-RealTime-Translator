@@ -38,6 +38,7 @@ def cached_panel(text,px,alpha,width):
 
 def arrange(items,reserved,size,px,alpha,previous=None):
     """Pack captions near the source. Keep neighbours fixed across local changes."""
+    from engines import ChoiceReading
     w,h=size
     occupied=[(l-4,t-4,r+4,b+4) for l,t,r,b in reserved]
     previous=previous or {}
@@ -66,7 +67,7 @@ def arrange(items,reserved,size,px,alpha,previous=None):
         else:
             groups.append([item])
     for group in groups:
-        if len(group)<3:
+        if len(group)<3 and not all(isinstance(row,ChoiceReading) for _,row,_ in group):
             continue
         left=min(it[1].box[0] for it in group)
         right=max(it[1].box[2] for it in group)

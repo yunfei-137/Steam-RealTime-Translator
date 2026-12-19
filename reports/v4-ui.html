@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映词 · 4.0 交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0ef;color:#192e35;font:15px/1.6 "Microsoft YaHei UI",sans-serif}main{max-width:890px;margin:auto;padding:28px 20px}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:2px}h2{font-size:17px;margin-bottom:12px}small,p{font-size:13px;color:#52676c}header{margin-bottom:20px}header b{color:#01695c;background:#d6eee7;padding:5px 13px;border-radius:30px}article{display:grid;grid-template-columns:1fr 1fr;gap:14px}section,footer{background:white;padding:22px;border-radius:15px;border:1px solid #dce5e3}section+section{min-width:0}select,button{font:inherit;border:1px solid #cddbd7;border-radius:8px;background:#fff;color:inherit;padding:9px;cursor:pointer;max-width:100%}select{width:100%}label{display:block;padding:8px 0}input{accent-color:#007363}hr{border:0;border-top:1px solid #e5ecea;margin:18px 0}.preview{background:linear-gradient(125deg,#182e37,#415e58);border-radius:10px;padding:22px 8px;text-align:center;color:white;min-height:148px;display:grid;place-content:center;gap:8px}.preview span{font:600 17px Georgia}.preview b{border-radius:6px;padding:3px 9px;background:rgba(6,14,24,.78);font-size:26px}input[type=range]{width:100%}output{float:right;font-weight:bold}summary{cursor:pointer;font-weight:bold;padding:13px 0}details{border-top:1px solid #dde6e4;margin-top:14px}footer{margin-top:14px}#start{background:#006c5e;color:white;font-weight:bold;padding:12px 36px;border:none}#start:disabled{background:#6b7979;cursor:default}button:hover{box-shadow:0 0 0 2px #73b4a7}aside{margin-top:15px;color:#52676c;font-size:13px}@media(max-width:700px){article{grid-template-columns:1fr}main{padding:14px}}
+</style>
+<main><header><h1>映词 <small>4.0　/　交互原型</small></h1><b>英语 → 简体中文　·　本地翻译</b></header>
+<article><section><h2>游戏窗口</h2><select id="game" aria-label="选择游戏"><option>The Walking Dead · Telltale Games</option><option>字幕练习场</option><option>未选择窗口</option></select>
+<hr><h2>翻译范围</h2>
+<label><input type="radio" name="area" id="auto" checked> 自动识别整个游戏窗口</label><p>同时翻译对白、选项和物品提示。</p>
+<label><input type="radio" name="area" id="manual"> 只翻译框选区域</label>
+<div id="pick" hidden><button id="draw">模拟框选对白区</button><p>区域外的选项不会翻译。</p></div>
+<hr><h2>录屏时显示什么？</h2>
+<select id="rec" aria-label="录屏内容"><option>只录游戏，自己仍能看中文</option><option>允许录屏软件录入中文</option></select>
+<p id="hint"></p></section>
+<section><h2>字幕预览</h2><div class="preview"><span>Watch your fingers!</span><b id="zh">小心夹手！</b></div>
+<label>中文字号 <output id="px"></output><input id="size" type="range" min="16" max="44" value="26"></label>
+<label>背景不透明度 <output id="alpha"></output><input id="opacity" type="range" min="25" max="95" value="78"></label>
+<details><summary>窗口、输入与兼容性</summary>
+<label><input type="checkbox" id="compat"> 改用桌面采集</label><p>仅在窗口采集失败时使用。请保持游戏无遮挡，录屏将排除中文。</p>
+<label><input type="checkbox"> 游戏在前台时请求切到英文键盘</label><p>游戏可能拒绝。需要中文聊天时请关闭。</p></details>
+<details><summary>快捷键与故障排查</summary><p>Ctrl + F8　暂停或继续<br>Ctrl + F9　试显示中文字幕<br>Ctrl + F10　检查当前画面<br>看不到中文时，先确认游戏在前台，再试显示。</p></details></section></article>
+<footer><div aria-live="polite"><strong id="status"></strong><p id="next"></p></div><button id="start">开始翻译</button></footer>
+<aside>仅演示界面状态，不读取屏幕、不启动录制、不改变键盘或游戏设置。</aside></main>
+<script>
+const el=id=>document.getElementById(id)
+let running=false,selected=false,paused=false
+function render(){
+ const manual=el('manual').checked,compat=el('compat').checked
+ el('pick').hidden=!manual
+ el('rec').disabled=compat
+ if(compat)el('rec').selectedIndex=0
+ el('hint').textContent=compat?'桌面采集下无法录入中文。':el('rec').selectedIndex?'请在 EV 中录制游戏所在屏幕区域，先回看 10 秒样片。':'映词会请求录屏软件排除译文，请用短片确认。'
+ const need=el('game').selectedIndex===2?'请选择游戏窗口':manual&&!selected?'请先框选对白区':''
+ el('start').disabled=!!need
+ el('start').textContent=running?'暂停翻译':paused?'继续翻译':'开始翻译'
+ el('status').textContent=need||(running?'正在翻译':paused?'已暂停':'准备就绪')
+ el('next').textContent=need?'完成后即可开始':running?'切回游戏查看中文 · Ctrl + F8 暂停':paused?'确认当前设置后继续':'开始后自动切回游戏'
+}
+function preview(){
+ let n=el('size').value,a=el('opacity').value
+ el('px').textContent=n+' px';el('alpha').textContent=a+'%'
+ el('zh').style.fontSize=n+'px';el('zh').style.background='rgba(6,14,24,'+a/100+')'
+}
+for(let id of ['game','auto','manual','rec','compat'])el(id).onchange=()=>{
+ if(id==='game'||id==='auto'){selected=false;el('draw').textContent='模拟框选对白区'}
+ paused=paused||running;running=false;render()
+}
+el('draw').onclick=()=>{selected=true;paused=paused||running;running=false;el('draw').textContent='已选 1280 × 240 · 重选';render()}
+el('start').onclick=()=>{paused=running;running=!running;render()}
+el('size').oninput=el('opacity').oninput=preview
+render();preview()
+</script></html>

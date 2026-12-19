@@ -22,7 +22,12 @@ out=[]
 try:
     for mode in (None,'录入双语','只录游戏','录入双语','桌面安全模式'):
         if mode:
-            next(w for w in widgets(root) if isinstance(w,tk.Radiobutton) and w.cget('text')==mode).invoke()
+            if hasattr(app,"compat") and mode=="桌面安全模式":
+                app.compat.set(True)
+                app.change_source()
+            else:
+                next(w for w in widgets(root) if isinstance(w,tk.Radiobutton) and w.cget('value')==mode).invoke()
+            assert app.record_mode.get()==mode
         app.overlay.show(d.panel("离屏检查",20,80,320),-30000,-30000)
         row=dict(mode=app.record_mode.get(),manual=flag(app.overlay),layers=[])
         app.overlay.hide()
@@ -38,4 +43,4 @@ try:
         print(row)
 finally:
     app.close()
-Path(f"reports/v32-affinity-{sys.argv[2]}.json").write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf8")
+Path(f"reports/v40-affinity-{sys.argv[2]}.json").write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf8")

@@ -61,9 +61,9 @@ class App:
 
     def ui(self):
         root = self.root
-        root.title("映词 v3.2  ·  Steam实时翻译工具")
+        root.title("映词 v4.0  ·  Steam实时翻译工具")
         root.configure(bg=BG)
-        root.resizable(False,False)
+        root.minsize(600,min(700,root.winfo_screenheight()-80))
         root.option_add("*Font", "{Microsoft YaHei UI} -15")
         root.option_add("*TCombobox*Listbox.font", "{Microsoft YaHei UI} -15")
         style = ttk.Style()
@@ -88,17 +88,30 @@ class App:
                 cursor="hand2",padx=16,pady=8)
         self.sidebar=tk.Frame(root,bg="white")
         root=tk.Frame(root,bg=BG)
-        root.pack(side="left",fill="y")
+        root.pack(side="left",fill="both",expand=True)
         title = row(root,"#15323d")
         label(title,"映词",27,"#f6faf9",True,side="left",padx=(23,12),pady=14)
         label(title,"游戏实时翻译   /   EN → 简中",15,"#c5d9dc",side="left")
         self.ready_label=label(title,"正在加载…",14,"#94e6cf",side="right",padx=22)
-        card = row(root,"white",padx=18,pady=(16,0))
+        footer=tk.Frame(root,bg=BG)
+        footer.pack(side="bottom",fill="x")
+        style.configure("TNotebook",background=BG,borderwidth=0)
+        style.configure("TNotebook.Tab",padding=(20,9),font=("Microsoft YaHei UI",-15,"bold"))
+        style.map("TNotebook.Tab",foreground=[("selected",GREEN)],background=[("selected","white")])
+        tabs=ttk.Notebook(root)
+        tabs.pack(fill="both",expand=True,padx=18,pady=(14,0))
+        home=tk.Frame(tabs,bg="white")
+        advanced=tk.Frame(tabs,bg="white")
+        tabs.add(home,text="游戏翻译")
+        tabs.add(advanced,text="窗口与快捷键")
+        detail=tk.Frame(tabs,bg="white")
+        tabs.add(detail,text="故障排查")
+        card = row(home,"white")
         head = row(card,"white",padx=17,pady=(14,9))
         label(head,"01    选择窗口",17,bold=True,side="left")
         button(head,"打开练习场",self.open_practice).pack(side="right")
         choose = row(card,"white",padx=17,pady=(0,10))
-        self.combo = ttk.Combobox(choose,state="readonly",width=51,
+        self.combo = ttk.Combobox(choose,state="readonly",width=43,
                                    font=("Microsoft YaHei UI",-15))
         self.combo.pack(side="left",fill="x",expand=True,padx=(0,9))
         self.combo.bind("<<ComboboxSelected>>",self.select)
@@ -108,62 +121,75 @@ class App:
         label(area,"02    翻译范围",17,bold=True,side="left")
         self.region_label=label(area,"整个游戏窗口",14,MUTED,side="right")
         modes=row(card,"white",padx=17,pady=(0,10))
-        for value,name in (("global","全局自动识别"),("manual","手动框选对白")):
+        for value,name in (("global","自动识别整个窗口"),("manual","只翻译框选区域")):
             tk.Radiobutton(modes,text=name,variable=self.mode,value=value,command=self.select,
                 bg="white",fg=INK,activebackground="white",selectcolor="#d2eee6",
                 cursor="hand2").pack(side="left",padx=(0,16))
-        tk.Checkbutton(modes,text="实时诊断",variable=self.stats,command=self.diagnostics,
-               bg="white",fg=MUTED,activebackground="white").pack(side="right")
+        self.area_hint=label(modes,"含对白、选项和物品",13,MUTED,side="right")
         self.picks=picks = row(card,"white",padx=17,pady=(0,15))
         picks.pack_forget()
         self.pick_btn = button(picks,"框选 / 重选对白",self.pick)
         self.pick_btn.pack(side="left",fill="x",expand=True)
-        self.reserve_btn = button(picks,"设置备用字幕区（可选）",lambda:self.pick(True))
+        self.reserve_btn = button(picks,"译文放不下时显示在这里",lambda:self.pick(True))
         self.reserve_btn.pack(side="left",fill="x",expand=True,padx=(10,0))
-        modebar=row(card,"white",padx=17,pady=(0,10))
-        self.window_btn=button(modebar,"无边框全屏",self.switch_window)
+        label(advanced,"游戏窗口",17,bold=True,padx=18,pady=14,anchor="w",fill="x")
+        tools=row(advanced,"white",padx=18)
+        modebar=row(advanced,"white",padx=18,pady=16)
+        self.window_btn=button(tools,"铺满屏幕",self.switch_window)
         self.window_btn.pack(side="left")
-        tk.Checkbutton(modebar,text="游戏前台英文布局",variable=self.english,
+        tk.Checkbutton(tools,text="游戏在前台时请求切到英文键盘",variable=self.english,
                        activebackground="white",bg="white",fg=INK).pack(side="left",padx=(7,3))
         label(modebar,"快捷键",14,MUTED,side="left",padx=(4,4))
         choice=ttk.Combobox(modebar,state="readonly",width=9,textvariable=self.preset,
                             values=("Ctrl+F8","Ctrl+F5","Alt+F8","Alt+F5","关闭"))
         choice.bind("<MouseWheel>",lambda event:"break")
         choice.pack(side="left")
-        button(modebar,"默认",lambda:self.preset.set("Ctrl+F8")).pack(side="right")
-        capturebar=row(card,"white",padx=17,pady=(0,8))
-        label(capturebar,"EV 录屏",14,INK,side="left")
-        for mode in ("只录游戏","录入双语","桌面安全模式"):
-            tk.Radiobutton(capturebar,text=mode,value=mode,variable=self.record_mode,
-                           command=self.switch_capture,bg="white",fg=INK).pack(side="left",padx=5)
-        look = row(root,"white",padx=18,pady=(12,0))
-        line = row(look,"white",padx=17,pady=(9,5))
+        button(modebar,"恢复默认快捷键",lambda:self.preset.set("Ctrl+F8")).pack(side="right")
+        label(advanced,"游戏可能拒绝切换。需要中文聊天时请关闭此项。",14,MUTED,padx=18,anchor="w",fill="x")
+        self.compat=tk.BooleanVar(value=False)
+        tk.Checkbutton(advanced,text="改用桌面采集（仅在窗口采集失败时使用）",variable=self.compat,
+                       command=self.change_source,bg="white",fg=INK).pack(anchor="w",padx=18,pady=(20,4))
+        label(advanced,"请保持游戏无遮挡。桌面采集会排除中文录制。",14,MUTED,padx=18,anchor="w",fill="x")
+        capturebar=row(home,"white",padx=17,pady=(0,4))
+        label(capturebar,"03    录屏内容",17,INK,True,side="left")
+        self.capture_buttons=[]
+        for mode,caption in (("只录游戏","只录游戏"),("录入双语","允许录入中文")):
+            radio=tk.Radiobutton(capturebar,text=caption,value=mode,variable=self.record_mode,
+                            command=self.switch_capture,bg="white",fg=INK,activebackground="white")
+            radio.pack(side="left",padx=10)
+            self.capture_buttons.append(radio)
+        self.capture_hint=label(home,"",13,MUTED,padx=18,anchor="w",fill="x")
+        self.capture_help()
+        look = row(home,"white")
+        line = row(look,"white",padx=17,pady=(7,5))
         self.px,self.alpha = tk.IntVar(value=26),tk.IntVar(value=78)
-        for name,var,low,high in (("字号",self.px,16,44),("底色浓度 %",self.alpha,25,95)):
+        for name,var,low,high in (("字号",self.px,16,44),("背景不透明度 %",self.alpha,25,95)):
             label(line,name,14,MUTED,side="left")
             tk.Scale(line,from_=low,to=high,variable=var,orient="horizontal",
                      highlightthickness=0,bg="white",fg=INK,troughcolor="#cde2df",
-                     activebackground=GREEN,bd=0,length=152,sliderlength=16,width=10,
+                     activebackground=GREEN,bd=0,length=135,sliderlength=16,width=10,
                      command=self.preview).pack(side="left",expand=True)
         self.sample = tk.Label(look,bg="#364759",anchor="w",padx=12)
         self.sample.pack(fill="x",padx=17,pady=(0,14))
-        tk.Label(self.sample,text="样式示例",bg="#364759",fg="#d2e6e9",
+        tk.Label(self.sample,text="预览",bg="#364759",fg="#d2e6e9",
                  font=("Microsoft YaHei UI",-13)).place(relx=1,x=-12,y=8,anchor="ne")
         self.preview()
-        actions = row(root,padx=18,pady=(16,8))
-        self.start_btn = button(actions,"开始全局翻译",self.toggle,True)
+        actions = row(footer,padx=18,pady=(16,8))
+        self.start_btn = button(actions,"开始翻译",self.toggle,True)
         self.start_btn.pack(side="left",fill="x",expand=True)
-        button(actions,"退出",self.close).pack(side="right",padx=(10,0))
-        checks=row(root,padx=18,pady=(0,6))
-        self.check_button=button(checks,"单帧诊断",self.check_click)
+        label(detail,"看不到中文？先试显示，再检查当前画面。",16,INK,True,padx=18,pady=16,anchor="w",fill="x")
+        checks=row(detail,"white",padx=18,pady=8)
+        self.check_button=button(checks,"检查当前画面",self.check_click)
         self.check_button.pack(side="left")
-        button(checks,"测试蒙版",lambda:self.probe("test")).pack(side="left",padx=8)
-        tk.Checkbutton(checks,text="游戏内状态条",variable=self.hud_enabled,
-                       bg=BG,fg=INK,activebackground=BG).pack(side="left")
-        button(checks,"复制脱敏报告",self.copy_report).pack(side="right")
-        self.status_text = label(root,"",14,GREEN,True,fill="x",padx=18,pady=(3,4))
-        self.status_text.configure(wraplength=510,justify="left")
-        self.key_label=label(root,"",
+        button(checks,"试显示中文字幕",lambda:self.probe("test")).pack(side="left",padx=8)
+        button(checks,"复制诊断摘要",self.copy_report).pack(side="left")
+        for caption,var,action in (("查看运行详情",self.stats,self.diagnostics),
+                                   ("在游戏里显示运行状态",self.hud_enabled,None)):
+            tk.Checkbutton(detail,text=caption,variable=var,command=action,bg="white",fg=INK).pack(anchor="w",padx=18,pady=6)
+        label(detail,"诊断摘要不含窗口标题、游戏台词或截图。",14,MUTED,padx=18,anchor="w",fill="x")
+        self.status_text = label(footer,"",14,GREEN,True,fill="x",padx=18,pady=(3,4))
+        self.status_text.configure(wraplength=555,justify="left")
+        self.key_label=label(footer,"",
                              13,MUTED,fill="x",padx=18,pady=(0,16))
         self.key_hint()
         self.preset.trace_add("write",self.key_hint)
@@ -192,13 +218,23 @@ class App:
 
     def preview(self,*args):
         from PIL import Image,ImageTk
-        back = Image.new("RGBA",(460,84),"#364759")
+        from PIL import ImageDraw,ImageFont
+        back = Image.new("RGBA",(460,88),"#364759")
+        draw=ImageDraw.Draw(back)
+        try:
+            font=ImageFont.truetype("segoeui.ttf",16)
+        except OSError:
+            font=ImageFont.load_default()
+        draw.text((16,4),"Hold [E] to open the gate.",font=font,fill="white")
         card = d.panel("按住 [E] 打开大门。", self.px.get(),self.alpha.get(),460)
-        back.alpha_composite(card,(0,(84-card.height)//2))
+        back.alpha_composite(card,(8,max(23,88-card.height)))
         self.preview_image=ImageTk.PhotoImage(back)
         self.sample.configure(image=self.preview_image)
 
     def status(self,text):
+        if hasattr(self,"start_btn"):
+            ready=self.valid() and (self.pipe.global_mode or self.region)
+            self.start_btn.configure(state="normal" if ready or self.running else "disabled")
         if self.status_text["text"] != text:
             self.status_text.configure(text=text)
 
@@ -227,12 +263,14 @@ class App:
         self.paint_count=0
         self.size=self.region=self.reserve=None
         self.region_label.configure(text="尚未框选")
-        self.reserve_btn.configure(text="设置备用字幕区（可选）")
+        self.reserve_btn.configure(text="译文放不下时显示在这里")
+        self.pipe.walking="walkingdead101.exe" in self.combo.get().lower()
         self.pipe.global_mode=self.mode.get()=="global"
+        self.area_hint.configure(text="含对白、选项和物品" if self.pipe.global_mode else "框外内容不会翻译")
         self.pipe.new_session()
         if self.pipe.global_mode:
             self.picks.pack_forget()
-            self.start_btn.configure(text="开始全局翻译")
+            self.start_btn.configure(text="开始翻译")
             self.region_label.configure(text="整个游戏窗口")
             self.status("点击开始后切回游戏，自动翻译对白、选项和菜单。")
         else:
@@ -268,7 +306,7 @@ class App:
             self.assign(AREA,False)
             self.status("练习区已预选。点「开始翻译」后，在练习窗口按空格换句。")
         else:
-            self.status("点「开始全局翻译」。练习窗中按空格换布局，按 1–4 换选项。")
+            self.status("点「开始翻译」。练习窗中按空格换布局，按 1–4 换选项。")
 
     def valid(self):
         return self.target and d.user.IsWindow(self.target) and d.pid(self.target)==self.process
@@ -324,12 +362,12 @@ class App:
     def invalidate(self):
         self.region=self.reserve=self.size=None
         self.region_label.configure(text="需要重选")
-        self.reserve_btn.configure(text="设置备用字幕区（可选）")
+        self.reserve_btn.configure(text="译文放不下时显示在这里")
         self.pause("窗口大小已改变，请重新框选对白。")
 
     def window_label(self):
         self.window_btn.configure(text="还原窗口" if self.border.matches(self.target,self.process)
-                                  else "无边框全屏")
+                                  else "铺满屏幕")
 
     def switch_window(self):
         if self.selector or not self.valid():
@@ -349,14 +387,14 @@ class App:
                 msg=f"已按比例调整为 {w} × {h}。可随时点「还原窗口」。"
             self.region=self.reserve=self.size=None
             if self.mode.get()=="global":
-                self.start_btn.configure(text="开始全局翻译")
+                self.start_btn.configure(text="开始翻译")
                 if resume:
                     self.toggle()  # revalidate the selected process and acquire a fresh client area
                 else:
                     self.status(msg+" 点开始翻译。")
             else:
                 self.region_label.configure(text="请重新框选")
-                self.reserve_btn.configure(text="设置备用字幕区（可选）")
+                self.reserve_btn.configure(text="译文放不下时显示在这里")
                 self.status(msg+" 请重新框选。")
         except RuntimeError as exc:
             self.status(str(exc))
@@ -427,11 +465,11 @@ class App:
             if p.last is not None and p.ocr_started is None:
                 self.snapshot=(p.last.copy(),results)
                 self.snapshot_until=now+60
-                self.check_button.configure(text="查看单帧")
+                self.check_button.configure(text="查看上次检查")
 
     def clear_snapshot(self):
         self.snapshot=None
-        self.check_button.configure(text="单帧诊断")
+        self.check_button.configure(text="检查当前画面")
 
     def check_click(self):
         if self.snapshot:
@@ -474,9 +512,26 @@ class App:
         self.layers.clear()
         self.rendered=None
 
+    def change_source(self):
+        self.record_mode.set("桌面安全模式" if self.compat.get() else "只录游戏")
+        self.switch_capture()
+
+    def capture_help(self):
+        mode=self.record_mode.get()
+        desktop=mode=="桌面安全模式"
+        self.compat.set(desktop)
+        for radio in self.capture_buttons:
+            radio.configure(state="disabled" if desktop else "normal")
+        self.capture_hint.configure(text={
+            "只录游戏":"自己仍能看到中文。映词会请求录屏软件排除译文。",
+            "录入双语":"请在 EV 录制游戏所在屏幕区域，回看 10 秒短片确认中文。",
+            "桌面安全模式":"桌面采集只录游戏。请在「窗口与快捷键」中切回窗口采集。"
+        }[mode])
+
     def switch_capture(self):
+        self.capture_help()
         self.ev_status.last=None
-        self.pause("模式已切换，请重新开始。录入双语需 EV 录制游戏所在屏幕区域。")
+        self.pause("设置已更改，请确认后继续翻译。")
         self.clear_snapshot()
         self.layers.close()
         self.layers=Layers()
@@ -488,6 +543,7 @@ class App:
             self.overlay.close()
             self.overlay=d.Overlay()
             self.record_mode.set("只录游戏")
+            self.capture_help()
             self.status("切换失败，已恢复排除录屏。")
 
     def stop_feed(self):
@@ -514,8 +570,7 @@ class App:
         self.language.release()
         self.timeline.change("pause",time.perf_counter())
         self.suspend()
-        self.start_btn.configure(text="继续翻译" if self.region else
-                                 "开始全局翻译" if self.pipe.global_mode else "开始翻译")
+        self.start_btn.configure(text="继续翻译" if self.region or self.pipe.global_mode and self.valid() else "开始翻译")
         self.status(why)
 
     def close_viewer(self):
@@ -587,11 +642,11 @@ class App:
         if p.black_since is not None:
             code,msg="black","游戏画面为黑屏，请切换窗口化模式。"
         elif any(t.failed for t in p.live().values()):
-            code,msg="failed","部分译文未通过检查，已保留英文。请点单帧诊断。"
+            code,msg="failed","部分译文未通过检查，已保留英文。请点检查当前画面。"
         elif n<total:
             code,msg="layout",f"已译 {total} 条，仅放下 {n} 条。请减小字号。"
         elif n:
-            code,msg="live",f"已提交 {n} 条译文。看不到时请点「测试蒙版」。"
+            code,msg="live",f"已绘制 {n} 条译文。看不到时请点「试显示中文字幕」。"
         elif p.batch is not None:
             code,msg="translate","已识别英文，正在本机翻译。"
         elif p.waiting_signs:
@@ -601,9 +656,9 @@ class App:
         elif p.last is None or not p.returned:
             code,msg="ocr","已采集画面，正在识别英文。"
         elif p.filtered:
-            code,msg="filtered","只读到数字或短标记。若有对白请点「单帧诊断」。"
+            code,msg="filtered","只读到数字或短标记。若有对白请点「检查当前画面」。"
         else:
-            code,msg="empty","画面已采集，未读到英文。有字幕时请点「单帧诊断」。"
+            code,msg="empty","画面已采集，未读到英文。有字幕时请点「检查当前画面」。"
         count=sum(bool(t.output) for tr in p.live().values() if tr.parts and not tr.output for t in tr.parts)
         if code=="live" and count:
             msg=f"已完成 {count} 句，下一句识别中。"
@@ -682,7 +737,7 @@ class App:
             elif d.covered_by(self.target,area,d.handle(self.root)):
                 self.blocked("tool","面板挡住游戏。请收起映词并切回游戏。")
             elif d.covering_layer(self.target,area,exceptions):
-                self.blocked("full_cover","整个区域被覆盖。请收起悬浮层，或将游戏切为窗口化再点「无边框全屏」。")
+                self.blocked("full_cover","整个区域被覆盖。请收起悬浮层，或将游戏切为窗口化再点「铺满屏幕」。")
             else:
                 self.blocked("covered","有窗口遮挡采集区。请收起悬浮窗或改用手动框选。")
             return
