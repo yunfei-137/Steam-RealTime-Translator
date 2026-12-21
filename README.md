@@ -1,5 +1,7 @@
 # Steam实时翻译工具 · 映词 v2.1
 
+**映词 v3.0：** [发布与下载](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v3.0) · [EV 录屏使用说明](https://github.com/yunfei-137/Steam-RealTime-Translator/blob/v3.0/README.md#和-ev-录屏一起使用)。下方说明适用于 v2.1。
+
 在 Windows 上选择一个游戏窗口，点击 **开始全局翻译**。映词在本机识别英文，将简体中文放在对应原文旁边。一次可以翻译多处对白、选项和菜单。无需账号或翻译 API 密钥。
 
 **[下载 v2.1 Windows 源码包](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/download/v2.1/Yingci-v2.1-Windows.zip)** · [v2.1 发布说明](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2.1) · [v2](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v2) · [v1.1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1.1) · [v1](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v1) · [v0](https://github.com/yunfei-137/Steam-RealTime-Translator/releases/tag/v0)
